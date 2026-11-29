@@ -218,7 +218,8 @@ def main():
     prog = open(os.path.join(dd, "SLPS_029.52"), "rb").read()
     names = name_table(prog)
     tr = load_tsv()
-    d0 = bytearray(open(os.path.join(dd, "D", "DATA00.DAT"), "rb").read())
+    import title3                          # English title logo (pictures in DATA00)
+    d0 = bytearray(title3.patch(open(os.path.join(dd, "D", "DATA00.DAT"), "rb").read()))
     d3 = bytearray(enfont.patch(open(os.path.join(dd, "D", "DATA03.DAT"), "rb").read()))
     ja_msgs = {f: [o for o, _ in v] for f, v in json.load(open(os.path.join(paths.ROOT, "work", "messages.json"))).items()}
     problems = []

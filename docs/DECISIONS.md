@@ -12,3 +12,8 @@ Decisions made while working unattended, each with how to reverse it. Decisions 
 | 2026-11-28 | All slow typing loops (76) set to Iscandar's pace, not only the ones in translated scenes | user asked for the first games' rate; most of the game already used it | TYPE_WAIT / type_speed() in tools/insert.py |
 | 2026-11-28 | Punctuation/digits in font cells 754-766 (Saraba used 712-724) | 712-724 hold kanji in this font; 754-766 are empty boxes | FREE in tools/enfont.py |
 | 2026-11-28 | "Wave-motion engine", "Large Magellanic Cloud", "our galaxy" in Jura's prologue | Iscandar glossary (Wave-Motion Gun); plain astronomy terms | script/en/DATA0Z.tsv |
+| 2026-11-29 | Names: Mela (メラ), "the Siren Planet" (サイレンの星/惑星), Sirenians (サイレン人), Ishizato/Matsuzaki/Moriyama/Yamada/Fujikawa (Okita's dead) | Japanese readings; "Siren" fits the Ulysses line | script/en/DATA0Z.tsv, DATA00.txt |
+| 2026-11-29 | Gallery (Iscandar scenes) drawn with Iscandar's letters and English, unchanged | same scenes as the approved Iscandar translation | script/en/gallery.json overrides |
+| 2026-11-29 | Gallery messages two letters per cell up to 200 different pairs (Iscandar: 60) | 160 pairs drew clean here; single letters didn't fit | YM_PAIRS / PAIR_LIMIT in tools/gallery.py |
+| 2026-11-29 | 11 full gallery pieces moved to the end of DATA05 (references in DATA00/DATA05 updated) | not enough room inside them | GROW / movable rule in tools/gallery.py |
+| 2026-11-29 | Title logo text "The Tracks of Heroes" in DejaVu Serif Bold, one line | fits the old logo's space | TEXT/SERIF in tools/title3.py |

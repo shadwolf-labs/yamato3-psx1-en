@@ -140,3 +140,20 @@ MODE2/2352 data track, no CD audio, 739,878,048 bytes (314,574 sectors), md5 f71
 ## Jura story order
 - The DATA00 table ($122160, 27 entries) is played in order by a counter: NEW GAME = entry 0, then 1, 2 ...
   Test discs (--start N) put blocks N and N+1 into entries 0 and 1. The first battle follows block 11.
+
+## Gallery placement, final (2026-11-29)
+- The DATA00/DATA05 tables load some pieces with one sector MORE than their size word says (data00.piece_refs
+  slack=1 for DATA05): that sector is usable room. All 1,684 gallery messages placed; 11 full pieces copied to the
+  end of DATA05 with room to spare, their 3 references each (2 DATA00 tables, 1 DATA05 table) updated. Checked
+  in Redux: a moved piece (first gallery scene) plays correctly.
+- Glyph cache for the kanji-font path: a message with 160 different letter pairs drew cleanly (captures/c1);
+  PAIR_LIMIT 200 (largest real message: Starsha's, 174 pairs - to look at in review).
+
+## Title screen (2026-11-29, tools/title3.py)
+- Title sheet: DATA00 sector 5853 (.vrm, 4 images at video memory (0..446, 256)). Image 2 (192,256) 8-bit: the
+  英雄の軌跡 logo in rows 0-38, pixels 64-251, drawn additively (index 0 black = nothing). Redrawn as
+  "The Tracks of Heroes" (DejaVu Serif Bold) with the logo's own indices by brightness. Checked on screen.
+- Image 4 (0,256) 4-bit: copyright, menu words (映像集, 資料集, セーブデータ作成, 永遠のジュラ編), button bars,
+  宇宙戦艦/ヤマト series logo (kept). The two subtitle lines (永遠のジュラ編 / 遥かなる星イスカンダル映像集) are in
+  image 4 rows 24-48 as interleaved slices (shimmer effect?): layout to decode before redrawing.
+- After the logo is gone, a bit of the ship's mast shows right of "Heroes" (it was under the old logo).

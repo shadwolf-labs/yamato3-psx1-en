@@ -77,3 +77,25 @@ menus); then the first review: Jura prologue.
 - Check movie subtitles on screen; battle screens (first battle after scene 11); DATA0Y callouts (20).
 - Pictures: title logo + "The Tracks of Heroes", menus, gallery menu, Jura intro caption; save titles.
 - Disk space: 28 GB free; keep few test discs.
+
+## 2026-11-29 - Overnight, part 2
+
+**Finished**
+- Movie gallery fully English: all 1,684 Iscandar-scene messages (your approved Iscandar English), checked in Redux.
+- Movie subtitles checked on screen (C22: lines appear on time, Iscandar style).
+- DATA0Y battle/warp/mining callouts (20) translated and inserted.
+- Title logo: "The Tracks of Heroes" replaces 英雄の軌跡 (checked on screen).
+- First review disc: test_review1/Yamato3_review1.cue (cold boot checked: title, Jura title, intro, narration).
+
+**Didn't work / open**
+- Title subtitle lines and the four menu buttons: still Japanese (slice layout to decode); credit line not yet.
+- Gallery menu, "make save data" header, Jura intro caption, reference library title: pictures, not done.
+- 97 DATA00 item/weapon list texts still Japanese (no unique pointer).
+- First battle not yet seen in English (play-through reached scene 11; the run was stopped).
+- Save-file titles (Shift-JIS headers) not translated yet.
+
+**Needs the user**
+- Review 1: test_review1 - main title (logo wording/size), then Jura chapter NEW GAME: scenes 0 and 1
+  (Jura's prologue and Kodai's dream of his brother). Also confirm the names Mela and "the Siren Planet".
+
+**Next step**: title subtitle lines, menu buttons and credit; first battle; remaining DATA00 lists; other pictures.
