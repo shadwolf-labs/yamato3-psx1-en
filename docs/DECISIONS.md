@@ -9,3 +9,6 @@ Decisions made while working unattended, each with how to reverse it. Decisions 
 | 2026-11-28 | Emulators, BIOS, ffmpeg, Ghidra, Whisper used from the shared installs (tools/paths.py) | same as Iscandar/Saraba | set YM_EXT |
 | 2026-11-28 | PCSX-Redux runs use the US BIOS (SCPH1001) | Redux hangs with SCPH1000 | --bios option of tools/redux.py |
 | 2026-11-28 | Dummy directory entries (LBA 0) are not extracted | they point at the start of the disc, not at real files | tools/disc.py extract (lba == 0 check) |
+| 2026-11-28 | All slow typing loops (76) set to Iscandar's pace, not only the ones in translated scenes | user asked for the first games' rate; most of the game already used it | TYPE_WAIT / type_speed() in tools/insert.py |
+| 2026-11-28 | Punctuation/digits in font cells 754-766 (Saraba used 712-724) | 712-724 hold kanji in this font; 754-766 are empty boxes | FREE in tools/enfont.py |
+| 2026-11-28 | "Wave-motion engine", "Large Magellanic Cloud", "our galaxy" in Jura's prologue | Iscandar glossary (Wave-Motion Gun); plain astronomy terms | script/en/DATA0Z.tsv |

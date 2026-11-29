@@ -1,15 +1,16 @@
-"""Write the English script into one disc (NOTES.md "Chapter archives and insertion").
+"""Write the English script into a test disc (NOTES.md "Jura story"; Saraba's method).
 
-  python -X utf8 tools/insert.py DISCNO [NAME]      (needs Pillow, so no -I)     builds test_NAME (default "en") for that disc
+  python -X utf8 tools/insert.py [NAME]      builds test_NAME (default "en")
 
 Translations: script/en/*.tsv, lines "FILE<TAB>OFFSET<TAB>English" (# = comment). In the English, "▼" = page
-break (wait for a button; must match the Japanese count), "/" = forced new line; lines wrap to the box width.
+break (wait for a button; must match the Japanese count), "/" = forced new line; lines wrap to the box width
+(narrow box with a portrait, or the wide narration box - chosen from the Japanese message's widest line).
 
 For every scene block with a translated message: the block's main part gets the English messages appended
 (offset table entries repointed, size word updated), the main part is appended to DATA03 (sector aligned) and
 the DATA00 scene table entries {file, sector, count} for that block now point there. DATA03 grows and moves
-into the disc's padding; the chapter files themselves are not changed. Also: English letters in the font
-(tools/enfont.py) and the program changes (tools/progpatch.py).
+into the disc's padding; DATA0Z itself only gets the typing-speed change. Also: English letters in the font
+(tools/enfont.py), the program change (tools/progpatch.py), typing at Iscandar's pace (2 frames per letter).
 """
 import glob
 import os
@@ -23,11 +24,13 @@ import build_disc
 import enfont
 import entext
 import progpatch
-import titlelogo
 
-PAGE_LINES = 3      # lines visible in the box (a 4th line scrolls the box)
-TYPE_WAIT = 1       # ticks (2 frames each) between typed letters; game: 4. User chose Iscandar's pace (review 1)
-TYPE_LOOP = re.compile(rb"\x40\x06\xa8\x00\x0c\x04\x00\x02\x00\x00\x00\x00..\x00\x00\x00\x00\x04\x00", re.S)
+PAGE_LINES = 4      # lines visible in the box (Japanese pages have up to 4)
+WIDE_W = 250        # narration box without portrait (Japanese lines up to 21 characters = 252 px)
+WIDE_JA = 204       # a Japanese message wider than this is in the wide box
+TYPE_WAIT = 1       # ticks (2 frames each) between typed letters = Iscandar's pace (user). Game: mostly 1, some 4
+TYPE_LOOP = re.compile(rb"\x40\x06\xa8\x00\x0c\x04\x00\x02\x00\x00\x00\x00..\x00\x00\x00\x00[\x01-\x10]\x00", re.S)
+NAME_TABLE = 0x6B490  # program offset of the file-name table (24-byte entries)
 
 
 def type_speed(data):
@@ -35,8 +38,9 @@ def type_speed(data):
     d = bytearray(data)
     n = 0
     for m in TYPE_LOOP.finditer(data):
-        d[m.end() - 2] = TYPE_WAIT
-        n += 1
+        if d[m.end() - 2] != TYPE_WAIT:
+            d[m.end() - 2] = TYPE_WAIT
+            n += 1
     return bytes(d), n
 
 
@@ -52,8 +56,9 @@ def load_tsv():
     return out
 
 
-def wrap(text):
+def wrap(text, box_w=None):
     """English -> the dump's form: pages joined by "▼" at the start of a line, lines by "/"."""
+    box_w = box_w or entext.BOX_W
     pages = []
     for page in text.split("▼"):
         lines = []
@@ -61,7 +66,7 @@ def wrap(text):
             cur = ""
             for w in forced.split():
                 t = (cur + " " + w) if cur else w
-                if entext.width(t) <= entext.BOX_W or not cur:
+                if entext.width(t) <= box_w or not cur:
                     cur = t
                 else:
                     lines.append(cur)
@@ -71,8 +76,8 @@ def wrap(text):
     return "/".join(("▼" if i else "") + "/".join(ls) for i, ls in enumerate(pages)), pages
 
 
-def name_table(prog, disc):
-    o = {1: 0x81D50, 2: 0x82230, 3: 0x82710}[disc]
+def name_table(prog):
+    o = NAME_TABLE
     names = []
     while struct.unpack_from("<I", prog, o)[0] in (1, 2):
         names.append(prog[o + 4:o + 24].split(b"\0")[0].decode().split("\\")[-1])
@@ -81,7 +86,7 @@ def name_table(prog, disc):
 
 
 def blocks(d):
-    """[(offset, main size)] of the scene blocks in a chapter file."""
+    """[(offset, main size)] of the scene blocks in a story file."""
     out = []
     for s in range(len(d) // 2048):
         a, b, c = struct.unpack_from("<III", d, s * 2048)
@@ -100,22 +105,34 @@ def table_entries(d0, fidx, sector, count):
     return hits
 
 
+def ja_shape(ja):
+    """(lines per page, widest line in pixels) of a Japanese message."""
+    end = ja.find(b"\xff\xff\x00\x00")
+    lines, w = [], 0
+    for k in range(0, end, 12):
+        fl, _, x = struct.unpack_from("<HHh", ja, k)
+        if k == 0 or fl & 0x20:
+            lines.append(0)
+        if k == 0 or fl & 0x10:
+            lines[-1] += 1
+        w = max(w, x + 12)
+    return lines, w
+
+
 def main():
-    disc = int(sys.argv[1])
-    name = sys.argv[2] if len(sys.argv) > 2 else "en"
-    dd = paths.discdir(disc)
-    prog = open(os.path.join(dd, "SLPS_027.6%d" % disc), "rb").read()
-    names = name_table(prog, disc)
+    name = sys.argv[1] if len(sys.argv) > 1 else "en"
+    dd = paths.DISCDIR
+    prog = open(os.path.join(dd, "SLPS_029.52"), "rb").read()
+    names = name_table(prog)
     tr = load_tsv()
-    d0 = bytearray(type_speed(titlelogo.build(open(os.path.join(dd, "D", "DATA00.DAT"), "rb").read()))[0])
+    d0 = bytearray(open(os.path.join(dd, "D", "DATA00.DAT"), "rb").read())
     d3 = bytearray(enfont.patch(open(os.path.join(dd, "D", "DATA03.DAT"), "rb").read()))
     problems = []
     nmsg = nblk = 0
+    files = {}
     for fname in sorted({f for f, _ in tr}):
         p = os.path.join(dd, "D", fname)
-        if not os.path.exists(p):
-            continue
-        d = type_speed(open(p, "rb").read())[0]
+        d = open(p, "rb").read()
         fidx = names.index(fname)
         for bo, size in blocks(d):
             mine = sorted((o, v) for (f, o), v in tr.items() if f == fname and bo <= o < bo + size)
@@ -124,18 +141,10 @@ def main():
             main_ = bytearray(d[bo:bo + size])
             for o, (en, where) in mine:
                 rel = o - bo
-                ja = d[o:o + 4096]
-                ja_lines = []    # lines per Japanese page
-                for k in range(0, ja.find(b"\xff\xff\x00\x00"), 12):
-                    fl = struct.unpack_from("<H", ja, k)[0]
-                    if k == 0 or fl & 0x20:
-                        ja_lines.append(0)
-                    if k == 0 or fl & 0x10:
-                        ja_lines[-1] += 1
-                ja_pages = len(ja_lines)
-                text, pages = wrap(en)
-                if len(pages) != ja_pages:
-                    problems.append("%s %s: %d pages, Japanese has %d" % (where, fname, len(pages), ja_pages))
+                ja_lines, ja_w = ja_shape(d[o:o + 8192])
+                text, pages = wrap(en, WIDE_W if ja_w > WIDE_JA else None)
+                if len(pages) != len(ja_lines):
+                    problems.append("%s %s: %d pages, Japanese has %d" % (where, fname, len(pages), len(ja_lines)))
                 for k, pg in enumerate(pages):
                     if len(pg) > PAGE_LINES and len(pg) > (ja_lines[k] if k < len(ja_lines) else 0):
                         problems.append("%s: a page has %d lines: %s" % (where, len(pg), " / ".join(pg)))
@@ -146,6 +155,7 @@ def main():
                 struct.pack_into("<I", main_, ptr[0], len(main_))
                 main_ += entext.records(text)
                 nmsg += 1
+            main_ = bytearray(type_speed(bytes(main_))[0])
             struct.pack_into("<I", main_, 0, len(main_))
             old_cnt = (size + 2047) // 2048
             ents = table_entries(d0, fidx, bo // 2048, old_cnt)
@@ -161,24 +171,20 @@ def main():
                   % (fname, bo, len(mine), size, len(main_), sec, len(ents)))
     for pr in problems:
         print("PROBLEM", pr)
-    out = os.path.join(paths.ROOT, "work", "en", "disc%d" % disc)
-    os.makedirs(out, exist_ok=True)
-    files = {"D/DATA00.DAT": bytes(d0), "D/DATA03.DAT": bytes(d3),
-             "SLPS_027.6%d" % disc: progpatch.patch(prog)}
+    files.update({"D/DATA00.DAT": bytes(d0), "D/DATA03.DAT": bytes(d3), "SLPS_029.52": progpatch.patch(prog)})
     nloops = 0
-    for p in sorted(glob.glob(os.path.join(dd, "D", "DATA0*.DAT"))):   # typing speed in every script file
-        b = os.path.basename(p)
-        if "D/" + b in files:
-            continue
-        data, n = type_speed(open(p, "rb").read())
+    for b in ("DATA0Z.DAT", "DATA0Y.DAT"):   # typing speed in the story/callout files (Japanese text left)
+        data, n = type_speed(open(os.path.join(dd, "D", b), "rb").read())
         if n:
             files["D/" + b] = data
             nloops += n
-    print("typing speed: %d loops in other files" % nloops)
+    print("typing speed: %d loops changed to %d" % (nloops, TYPE_WAIT))
+    out = os.path.join(paths.ROOT, "work", "en")
+    os.makedirs(out, exist_ok=True)
     for k, v in files.items():
         open(os.path.join(out, os.path.basename(k)), "wb").write(v)
     print(nmsg, "messages in", nblk, "blocks")
-    print(build_disc.build(name, disc, files))
+    print(build_disc.build(name, files))
 
 
 if __name__ == "__main__":

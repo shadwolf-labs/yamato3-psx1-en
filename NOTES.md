@@ -78,3 +78,28 @@ MODE2/2352 data track, no CD audio, 739,878,048 bytes (314,574 sectors), md5 f71
 - PCSX-Redux headless with --bios us: boots to the title in ~40 s (Bandai logo ~30 s). States:
   captures/lib/title.sstate (title menu). Plans: tools/redux/plans/boot.lua (shot every 5 s), library.lua
   (title -> reference library, YM_KEYS presses).
+
+## Disc rebuild (phase 1, 2026-11-28)
+- tools/build_disc.py NAME [--put P=F] [--move P] [--all]: --all rewrites every data file unchanged -> md5 equal to
+  the original (checked). Moving DATA03 + DATA0Z into the ZZZZ3MIN padding: the game still finds them (Redux:
+  title, Jura chapter title, intro, prologue text all fine; captures/jura_mv).
+
+## Jura chapter flow (seen 2026-11-28, tools/redux/plans/jura.lua)
+- Main title, DOWN x3, Circle -> Jura title screen (picture: ヤマト logo + ～永遠のジュラ編～; NEW GAME / LOAD GAME /
+  OPTION / EXIT already English) -> intro caption picture (このゲームは、2000年5月2日に発売された「さらば宇宙戦艦ヤマト～
+  愛の戦士たち～」のゲームシステムを使用して「永遠のジュラ編」を制作したものです - to translate, phase 11) -> block 0
+  (Jura's narration) -> "Episode of Jura, the Eternal daughter" (English already) -> Jura on her ship.
+
+## English letters and first English text (phase 3, 2026-11-28)
+- tools/enfont.py: Saraba's letters (DejaVu Sans Bold 10, grey edges, shadow). A-Z / a-z in the full-width Latin
+  cells 198-251 (219, 241 skipped); punctuation and narrow digits in placeholder cells 18-20, 258-262, 754-766
+  (Saraba used 712-724, which hold kanji in this font). Full-width Latin used by Japanese text (YesNo, HELP, HP...)
+  now draws narrow until translated.
+- Program fix (tools/progpatch.py): page re-layout after a button wait is the loop $80112110..; $8011214C lw -> lh
+  v0,18(sp) and $80112154 sw -> sh v0,6(a3) (y only). Checked: later pages keep proportional spacing.
+- Boxes: portrait box lines up to 192 px (English wraps at 196), narration box (no portrait) 252 px (English 250),
+  4 lines per page. tools/insert.py picks the width from the Japanese message's widest line.
+- Typing speed: all 76 slow loops (DATA0Z 12, DATA0Y 64, plus those in moved scene parts) set to 1 tick.
+  Measured on test_a1 (captures/a1rate): 2 frames per letter, spaces free.
+- tools/insert.py [NAME]: Saraba's insertion (scene part + English appended to DATA03, DATA00 table entries at
+  $122160/$3096A8 repointed). Checked on test_a1: Jura block 0 (6 messages) in English, captures/a1/sheet.png.

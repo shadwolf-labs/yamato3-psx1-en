@@ -1,8 +1,8 @@
 """English letters for the game's 12x12 font (DATA03), drawn proportionally (each letter has its own width).
 
 The letters replace glyphs English never needs: the full-width A-Z / a-z cells (198-251) get narrow letters
-in the same order, punctuation and narrow digits go into the font's empty placeholder cells (boxes). Glyphs 0-768
-are the same in all 22 chapter fonts, so every copy is patched; the file keeps its size (no memory change).
+in the same order, punctuation and narrow digits go into the font's empty placeholder cells (boxes). Game 3 has
+one font (DATA03); the file keeps its size (no memory change).
 The game's full-width digits 0-9 (glyphs 1-10) stay as they are: number displays use them.
 
 Letters are rendered from DejaVu Sans Bold with grey edges (palette $3820 is a grey ramp, index 14 brightest) and
@@ -23,7 +23,8 @@ JSON = os.path.join(HERE, "fonts", "enfont.json")
 
 UPPER = [g for g in range(198, 225) if g != 219]   # A-Z (219 is a junk cell)
 LOWER = [g for g in range(225, 252) if g != 241]   # a-z (241 junk)
-FREE = [18, 19, 20, 258, 259, 260, 261, 262] + list(range(712, 725)) + [767, 768]  # placeholder boxes
+# Placeholder boxes in this game's font (Game 3): 18-20, 258-262, 754-768, 805-812 (712-724 hold kanji here)
+FREE = [18, 19, 20, 258, 259, 260, 261, 262] + list(range(754, 767))
 EXTRA = ".,'\"!?-:;()0123456789"
 SPACE = 3          # width of a space in pixels
 GAP = 1            # pixels between letters (shadow column)
@@ -83,14 +84,11 @@ def load():
 
 
 def patch(data03):
-    """Return DATA03 with the English letters written into all 22 chapter fonts."""
-    import fonts
+    """Return DATA03 with the English letters written into the font."""
     d = bytearray(data03)
     for c, e in load()["letters"].items():
-        cb = cell_bytes(e["pix"])
-        for s, n in fonts.SECTORS:
-            o = s * 2048 + e["glyph"] * 72
-            d[o:o + 72] = cb
+        o = e["glyph"] * 72
+        d[o:o + 72] = cell_bytes(e["pix"])
     return bytes(d)
 
 

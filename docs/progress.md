@@ -30,3 +30,22 @@
 **Needs the user**: reference library notes (PLAN open decision 1).
 
 **Next step**: phase 1 (rebuilt disc identical) and phase 3 (first English Jura line).
+
+## 2026-11-28 - Phase 1 (disc rebuild) and phase 3 (first English text) - done
+
+**Finished**
+- Disc rebuild: identical to the original (same md5); moved files are found by the game (checked in Redux).
+- English letters in the game's font (same style as Saraba, which the user approved there), the page-spacing
+  program fix found again in this program, insertion tool adapted, typing at Iscandar's pace.
+- First English: the Jura prologue (block 0, 6 messages) on test_a1, played in Redux from a cold boot:
+  narration box and portrait box both fine, later pages spaced correctly, typing measured at 2 frames per letter.
+- User decision: reference library sketches stay as they are.
+
+**Learned**
+- The Jura chapter has its own title screen (menu already English) and a Japanese intro caption picture.
+- The two box widths: 196 px with a portrait, 250 px without; 4 lines per page.
+
+**Didn't work**: first English draft of two pages was 5 lines long (the tool flagged it); shortened.
+
+**Next step**: phase 5 (jumps to each Jura scene and movie for review) and phase 4 (rest of the Jura story,
+menus); then the first review: Jura prologue.
