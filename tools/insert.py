@@ -167,7 +167,8 @@ def insert_data00(tr, d0, d3, problems, fname="DATA00.DAT", fidx=0, own=None):
     orig = open(os.path.join(paths.DISCDIR, "D", fname), "rb").read()
     src = data00.sources()
     refs = data00.piece_refs(orig, src, fidx)
-    res = data00.resolve(orig, refs, sorted(mine))
+    known = [o for o, _ in json.load(open(os.path.join(paths.ROOT, "work", "messages.json"))).get(fname, [])]
+    res = data00.resolve_all(orig, refs, sorted(mine), known or None)   # no guessing (see data00.resolve_all)
     by_piece = {}
     for o, (en, where) in sorted(mine.items()):
         r = res[o]

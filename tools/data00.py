@@ -84,6 +84,42 @@ def resolve(d, refs, msgs):
     return out
 
 
+def resolve_all(d, refs, msgs, known=None):
+    """Like resolve(), but looks at every candidate pointer (all nesting levels) and does not guess.
+    A word equal to (message - block start) can be a coincidence: with several candidates, the one inside a table
+    (a neighbour word also points at a known message start, same block) wins; still ambiguous -> None.
+    (resolve() took the innermost block's hit: in the first battle's piece $122800 that overwrote other data with
+    message offsets and the battle never started.)"""
+    known = set(known or msgs)
+    pieces = sorted({(s * 2048, u32(d, s * 2048)) for s, c in refs})
+    nested = {}
+    out = {}
+    for o in msgs:
+        own = [(s, z) for s, z in pieces if s <= o < s + z]
+        hits = []
+        for ps, pz in own:
+            if ps not in nested:
+                nested[ps] = blocks_in(d, ps, pz)
+            for bs, bz in [(ps, pz)] + [b for b in nested[ps] if b[0] <= o < b[0] + b[1]]:
+                rel = struct.pack("<I", o - bs)
+                hits += [(ps, pz, bs, k) for k in range(bs, bs + bz, 4) if d[k:k + 4] == rel]
+        hits = sorted(set(hits))
+        if len(hits) == 1:
+            out[o] = hits[0]
+            continue
+
+        def score(h):
+            ps, pz, bs, k = h
+            n = 0
+            for dk in (-8, -4, 4, 8):
+                if ps <= k + dk < ps + pz - 4 and bs + u32(d, k + dk) in known and bs + u32(d, k + dk) != o:
+                    n += 1
+            return n
+        sc = sorted(((score(h), h) for h in hits), reverse=True)
+        out[o] = sc[0][1] if sc and sc[0][0] > 0 and (len(sc) == 1 or sc[1][0] < sc[0][0]) else None
+    return out
+
+
 def main():
     d = open(D00, "rb").read()
     refs = piece_refs(d, sources())

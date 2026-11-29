@@ -5,6 +5,7 @@
 --   { frame = N, dump = "name" }                 save main memory (name.ram) and video memory (name.vram)
 --   { frame = N, peek = 0x80123456, len = 16 }   print memory bytes (hex) at that address
 --   { frame = N, state = "name" }                save a PCSX-Redux save state (name.sstate, gzip, loadable in the GUI)
+--   { frame = N, pc = true }                    print pc, ra, sp, v0, a0
 --   { frame = N, poke = 0x80123456, value = V, size = 2 }  write memory (little-endian)
 --   { frame = N, bp = ADDR, max = N, a0bytes = N }  log calls (registers; a0bytes: memory at a0, or at register `reg`); needs -debugger
 --   { frame = N, quit = true }                   stop
@@ -78,6 +79,12 @@ ym_drive = PCSX.Events.createEventListener("GPU::Vsync", function()
                     save(s.state .. ".sstate.pb", PCSX.createSaveState())
                 end)
                 print(string.format("F%d state %s %s", frame, s.state, ok and "ok" or tostring(err)))
+            end
+            if s.pc then
+                -- where the CPU is (pc, ra, sp): sample several in a row to find a loop
+                local r = PCSX.getRegisters()
+                print(string.format("F%d pc=%08x ra=%08x sp=%08x v0=%08x a0=%08x", frame, tonumber(r.pc),
+                    tonumber(r.GPR.n.ra), tonumber(r.GPR.n.sp), tonumber(r.GPR.n.v0), tonumber(r.GPR.n.a0)))
             end
             if s.poke then
                 local mem = ffi.cast("uint8_t*", PCSX.getMemPtr())

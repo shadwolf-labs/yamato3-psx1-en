@@ -111,6 +111,15 @@ MODE2/2352 data track, no CD audio, 739,878,048 bytes (314,574 sectors), md5 f71
 - Insertion (tools/insert.py insert_data00): English appended at the end of the piece, pointer rewritten (offset
   may point past the nested block's end: works), piece moved to the end of DATA03, references in DATA00/program
   repointed {3, sector, count}. Checked: memory-card screen of "make save data" (captures/m1).
+- WRONG POINTERS FROZE THE FIRST BATTLE (found 2026-11-29): the old rule took the innermost block's unique hit,
+  but a word equal to (message - block start) can be a coincidence. In battle piece $122800 the command menu
+  (Main Gun 1-3, Sec. Gun 1-2, Full Salvo) has one table of six pointers (piece-relative, $14560..$14574); for
+  three items a stray word in a nested block also matched, was "repointed" (overwriting battle data) and the real
+  entry was left alone: the battle loaded to a black screen forever. Found by splitting the piece's changes on
+  test discs (references only: fine; message pointers only: frozen; then halves of those).
+  Now data00.resolve_all: all candidates at every nesting level; several -> the one in a table (a neighbour word
+  points at another known message, same base) wins; still unclear -> not inserted (78 messages, PROBLEM lines).
+  It also changed 161 earlier choices (memory card messages, mission names...: they now hit neat tables).
 - 97 messages have no unique pointer (item/weapon lists, some menu entries): left Japanese for now; to trace in
   the emulator (read breakpoint on the record) - probably reached by walking a list.
 - English keyed by the Japanese: script/en/DATA00.txt ("JAPANESE<TAB>English"); every copy gets the same English.
