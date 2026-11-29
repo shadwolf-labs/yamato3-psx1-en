@@ -1,0 +1,80 @@
+# Uchuu Senkan Yamato - Eiyuu no Kiseki (PS1, Japan, SLPS-02952) - technical notes
+
+Original disc (read-only, in this folder): `Uchuu Senkan Yamato - Eiyuu no Kiseki (Japan).bin/.cue`, one
+MODE2/2352 data track, no CD audio, 739,878,048 bytes (314,574 sectors), md5 f716bef3c3ff2dbf722d9a62bf2930ba
+(compare with Redump before release). (c) Bandai 2000. Volume ID SPACE_BATTLE_SHIP_YAMATO_FUNDIS ("fan disc").
+
+## What the game is (seen in the emulator 2026-11-28, captures/boot, captures/lib)
+- Title menu (pictures): 映像集 movie gallery (Iscandar's movies), 資料集 reference library (production
+  sketches), セーブデータ作成 make save data (ready-made saves for Iscandar and Saraba), 永遠のジュラ編 the
+  playable "Eternal Jura" chapter (story scenes + tactical battles). Title subtitle lines (pictures):
+  永遠のジュラ編 / 遥かなる星イスカンダル映像集.
+- Attract demo after ~35 s on the title: a battle with an English HUD (Navi / Weapon / Item, HP, ENERGY).
+- Reference library: pencil design sheets with the artists' handwritten Japanese notes; page counter, ZOOM IN/OUT,
+  Window ON/OFF, EXIT are already English.
+
+## Same engine as Saraba (Game 2)
+- Program SLPS_029.52 (PS-X EXE, load $80100000, entry $80163928). Files opened BY NAME through a table of 24-byte
+  entries (u32 type 1 = data / 2 = movie, then the name) at program offset $6B490: 0 DATA00, 1 DATA01, 2 DATA02,
+  3 DATA03, 4 DATA04, 5 DATA0Y, 6 DATA0V, 7 DATA0Z, 8 V_STR, 9 Y_STR, 10 \LOGO00.STR and 11 \OPEN00.STR (names not
+  on this disc: Saraba leftovers), 12 DATA05 ... 19 DATA12, 20-64 the 45 movies, 65 JJ_STR, 66 DATADD.
+- Directory entries at LBA 0 (not real files): DATA02.DAT, DATA0B.DAT, DATA0D.DAT, DATA0N.DAT, DATA05.EQU.
+  DATA0B/0D/0N/EQU are not in the program's table. DATA02 is (index 2) but its entry points at sector 0: probably
+  never opened (to confirm with a breakpoint if it matters). tools/disc.py skips LBA-0 entries.
+- ZZZZ3MIN.BIN (27.6 MB, bytes 00 01 02 ...) = padding at the end: free space for grown files.
+- Y_STR.DAT is byte-identical to Saraba's (warp callouts). V_STR differs from Saraba's.
+- work/disc = every file extracted (tools/disc.py; STR files as raw 2352-byte sectors).
+
+## Text (2026-11-28)
+- Saraba's format exactly: 12-byte records {u16 flags ($00 char, $10 new line, $30 new line after a button wait),
+  u16 code = glyph x 18, s16 x, s16 y, u8 u, u8 v (0 on disc), u16 palette $3820}, end FFFF 0000.
+  Unlike Saraba, many menu messages start at x/y other than 0 (tools/msgscan.py accepts any start).
+- Font: DATA03.DAT = ONE font of 995 glyphs (12x12, 4-bit, 72 bytes), same order as Saraba's chapter fonts.
+  890 glyphs equal Saraba glyphs (script/chars.json, copied from Saraba, keyed by glyph content); 105 differ
+  (other kanji in reused cells); the 60 used by the text were read by eye and added. Every character decodes.
+- All text records on the disc are in DATA00, DATA0Y, DATA0Z (checked: no $3820 record anywhere else, and every one
+  is inside a found message). No Shift-JIS text except memory-card headers.
+- Size: 1,569 messages / 21,689 characters; 877 different texts / 14,878 characters:
+  DATA00 1,315 (639 different, 7,715 chars) menus, battle, crew, items, save/memory card, stage and movie titles;
+  DATA0Y 20 (528) battle/warp callouts; DATA0Z 234 (218, 6,635) the Jura story.
+- Dump: work/script_ja.txt (tools/dumpscript.py), script/Yamato3_script.xlsx (tools/export_script.py).
+
+## Jura story (DATA0Z)
+- 27 scene blocks like Saraba's chapter main parts (u32 size, u32 5, u32 header size, (sector, size) voice clip
+  pairs, script, message offset table, messages). Located by a DATA00 table of {u32 file 7, u16 sector, u16 count}
+  at DATA00 $122160 (second copy $3096A8) - Saraba's insertion route applies (enlarged main parts moved, table
+  repointed).
+- Only blocks 0, 25, 26 list voice clips (12 + 15 + 6 = 33) = the 33 clips of \V\JJ_STR.DAT (SPU-ADPCM, ~6 min).
+  The other 24 blocks are text only.
+
+## Typing speed
+- Saraba's typing loop (40 06 A8 00 ... wait N ticks) exists: DATA0Z 96 copies at N=1 (2 frames per letter =
+  Iscandar's pace) and 12 at N=4; DATA0Y 180 at 1 and 64 at 4. tools/insert.py type_speed() can set them.
+
+## Voice
+- \V\JJ_STR 33 clips (~6.1 min, Jura scenes with text), \V\V_STR 542 clips (~35.7 min, battle voices: whether
+  they show text to check in play), \V\Y_STR 21 clips (= Saraba's warp callouts; DATA0Y holds warp texts).
+
+## Movies
+- 45 STR movies (not 46): A3 A8 B2 B3 B6 B7_1 B12 B14 B16 C2 C8_1 C8_2 C21 C22 C24D E8 E12 E19 F5F F9 F10 F13 F17
+  F18C F22 G3 G5 G10 G11_1-4 G15 G16 G16B G18 G19 G20 G23_1-3 OPEN00 END00 WARP LOGO.
+- 44 are identical to Iscandar's (user data compared sector by sector, 2026-11-28); LOGO.STR differs (company
+  logo). Iscandar's checked English subtitles: script/movies_iscandar.json (17 voiced movies). The movie player
+  code of this program is still to be found (Iscandar's was $80146574; Saraba's ported version in Game 2).
+- DATA00 $890BF0..: movie gallery titles (冥王星会戦～火星 ... エンディングロール).
+
+## Save data
+- Own saves BISLPS-02952-FNO<n>, title "宇宙戦艦ヤマト　〜永遠のジュラ編〜　　ＦＩＬＥ" (DATA00 $37AE4 and 5 more copies).
+- "Make save data" writes whole ready-made saves for Iscandar (BISLPS-01900-SYSTEM, title at DATA00 $893810 and
+  $A6E818..) and Saraba (BISLPS-02733-FNO, titles at DATA00 $8A0018.., 51,200 bytes apart). They must stay
+  loadable by our translated Iscandar/Saraba; their header titles can match those translations' save names.
+
+## Pictures
+- Same .vrm chunk format as Iscandar/Saraba ($1C/$1B/$16). Rough count of picture files: DATADD 66 (391 images,
+  probably the reference library), DATA0V 115, DATA11 101, DATA08 72, DATA01 44, DATA07 43, DATA12 28, DATA09 26.
+  Which hold Japanese: survey to do (tools/vrmsurvey.py).
+
+## Test tools (checked 2026-11-28)
+- PCSX-Redux headless with --bios us: boots to the title in ~40 s (Bandai logo ~30 s). States:
+  captures/lib/title.sstate (title menu). Plans: tools/redux/plans/boot.lua (shot every 5 s), library.lua
+  (title -> reference library, YM_KEYS presses).
