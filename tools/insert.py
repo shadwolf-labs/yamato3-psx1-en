@@ -1,6 +1,8 @@
 """Write the English script into a test disc (NOTES.md "Jura story"; Saraba's method).
 
   python -X utf8 tools/insert.py [NAME]      builds test_NAME (default "en")
+  python -X utf8 tools/insert.py --check     only fits the English and lists problems
+  python -X utf8 tools/insert.py NAME --start N   test disc whose Jura NEW GAME opens scene block N (0-26)
 
 Translations: script/en/*.tsv, lines "FILE<TAB>OFFSET<TAB>English" (# = comment). In the English, "▼" = page
 break (wait for a button; must match the Japanese count), "/" = forced new line; lines wrap to the box width
@@ -13,6 +15,7 @@ into the disc's padding; DATA0Z itself only gets the typing-speed change. Also: 
 (tools/enfont.py), the program change (tools/progpatch.py), typing at Iscandar's pace (2 frames per letter).
 """
 import glob
+import json
 import os
 import re
 import struct
@@ -120,13 +123,21 @@ def ja_shape(ja):
 
 
 def main():
-    name = sys.argv[1] if len(sys.argv) > 1 else "en"
+    args = sys.argv[1:]
+    start = None
+    if "--start" in args:     # test discs only: Jura NEW GAME opens scene block N instead of block 0
+        i = args.index("--start")
+        start = int(args[i + 1])
+        del args[i:i + 2]
+    name = args[0] if args else "en"
+    entries = []              # per scene block of DATA0Z: (table entry offsets, (file, sector, count))
     dd = paths.DISCDIR
     prog = open(os.path.join(dd, "SLPS_029.52"), "rb").read()
     names = name_table(prog)
     tr = load_tsv()
     d0 = bytearray(open(os.path.join(dd, "D", "DATA00.DAT"), "rb").read())
     d3 = bytearray(enfont.patch(open(os.path.join(dd, "D", "DATA03.DAT"), "rb").read()))
+    ja_msgs = {f: [o for o, _ in v] for f, v in json.load(open(os.path.join(paths.ROOT, "work", "messages.json"))).items()}
     problems = []
     nmsg = nblk = 0
     files = {}
@@ -137,8 +148,12 @@ def main():
         for bo, size in blocks(d):
             mine = sorted((o, v) for (f, o), v in tr.items() if f == fname and bo <= o < bo + size)
             if not mine:
+                if fname == "DATA0Z.DAT":
+                    cnt0 = (size + 2047) // 2048
+                    entries.append((table_entries(d0, fidx, bo // 2048, cnt0), (fidx, bo // 2048, cnt0)))
                 continue
             main_ = bytearray(d[bo:bo + size])
+            ja_rel = {o - bo for o in ja_msgs.get(fname, ()) if bo <= o < bo + size}
             for o, (en, where) in mine:
                 rel = o - bo
                 ja_lines, ja_w = ja_shape(d[o:o + 8192])
@@ -149,6 +164,10 @@ def main():
                     if len(pg) > PAGE_LINES and len(pg) > (ja_lines[k] if k < len(ja_lines) else 0):
                         problems.append("%s: a page has %d lines: %s" % (where, len(pg), " / ".join(pg)))
                 ptr = [k for k in range(0, len(main_), 4) if struct.unpack_from("<I", main_, k)[0] == rel]
+                if len(ptr) > 1:   # keep the one inside the message offset table (a neighbour is another message)
+                    near = lambda k: any(0 <= j < len(main_) and struct.unpack_from("<I", main_, j)[0] in ja_rel
+                                         for j in (k - 4, k + 4))
+                    ptr = [k for k in ptr if near(k)]
                 if len(ptr) != 1:
                     problems.append("%s: %d pointers to %06x" % (where, len(ptr), o))
                     continue
@@ -166,11 +185,19 @@ def main():
             d3 += main_ + bytes(cnt * 2048 - len(main_))
             for e in ents:
                 struct.pack_into("<IHH", d0, e, 3, sec, cnt)
+            if fname == "DATA0Z.DAT":
+                entries.append((ents, (3, sec, cnt)))
             nblk += 1
             print("%s block %06x: %d messages, main %d -> %d bytes, DATA03 sector %d (%d table entries)"
                   % (fname, bo, len(mine), size, len(main_), sec, len(ents)))
     for pr in problems:
         print("PROBLEM", pr)
+    if name == "--check":
+        return
+    if start is not None:
+        for e in entries[0][0]:
+            struct.pack_into("<IHH", d0, e, *entries[start][1])
+        print("TEST DISC: Jura NEW GAME starts at scene block", start)
     files.update({"D/DATA00.DAT": bytes(d0), "D/DATA03.DAT": bytes(d3), "SLPS_029.52": progpatch.patch(prog)})
     nloops = 0
     for b in ("DATA0Z.DAT", "DATA0Y.DAT"):   # typing speed in the story/callout files (Japanese text left)
