@@ -63,8 +63,45 @@ def render(w, h):
     return im, size
 
 
+IMG4 = (0, 256, 64, 252, 185304)            # 4-bit: copyright, menu words, button bars, subtitle slices
+IMG3 = (64, 256, 126, 240, 124824)          # 8-bit: left 252 pixels of the background picture (palette 1216)
+SANS = os.path.join(HERE, "fonts", "DejaVuSans-Bold.ttf")
+# Subtitle lines: stored as 4-row slices, the two lines interleaved (rows below = first row of each slice)
+SUBTITLES = [("Eternal Jura", 150, 232, [26, 34, 42]),
+             ("Iscandar Movie Collection", 0, 152, [22, 30, 38, 46])]
+# Menu words: (English, x0, x1, y0, y1) in image 4 pixels; letters value 4, shadow value 1 (as the Japanese)
+MENU = [("Make Save Data", 80, 176, 52, 64), ("Movies", 176, 228, 52, 64),
+        ("Eternal Jura", 80, 164, 64, 76), ("Library", 176, 228, 64, 76)]
+CREDIT = ("Translation by shadwolf-labs", 4, 4)  # top-left of the background picture (dark sky)
+
+
+def nib_off(x, y):
+    return VRM + IMG4[4] + y * IMG4[2] * 2 + x // 2
+
+
+def put4(d, x, y, n):
+    o = nib_off(x, y)
+    d[o] = (d[o] & 0xF0) | n if x % 2 == 0 else (d[o] & 0x0F) | (n << 4)
+
+
+def fit_text(text, w, h, path):
+    from PIL import Image, ImageDraw, ImageFont
+    size = h + 4
+    while size > 5:
+        f = ImageFont.truetype(path, size)
+        box = f.getbbox(text)
+        if box[2] - box[0] <= w and box[3] - box[1] <= h:
+            break
+        size -= 1
+    im = Image.new("L", (w, h), 0)
+    tw, th = box[2] - box[0], box[3] - box[1]
+    ImageDraw.Draw(im).text(((w - tw) // 2 - box[0], (h - th) // 2 - box[1]), text, font=f, fill=255)
+    return im
+
+
 def patch(data00):
     d = bytearray(data00)
+    # 1. logo
     x0, y0, x1, y1 = LOGO
     pal = palette(d, 1216)
     used = sorted({d[pixel_offset(x, y)] for y in range(y0, y1) for x in range(x0, x1)} - {0},
@@ -74,6 +111,43 @@ def patch(data00):
         for x in range(x0, x1):
             g = im.getpixel((x - x0, y - y0))
             d[pixel_offset(x, y)] = 0 if g < 24 else used[min(len(used) - 1, g * len(used) // 256)]
+    # 2. subtitle lines (4-bit, palette 1129: cyan, its entries not in brightness order)
+    p29 = palette(d, 1129)
+    ramp = sorted(range(1, 16), key=lambda i: lum(p29[i]))
+    for text, xa, xb, bands in SUBTITLES:
+        rows = [b + k for b in bands for k in range(4)]
+        im = fit_text(text, xb - xa, min(len(rows), 12), SANS)
+        for i, y in enumerate(rows):
+            for x in range(xa, xb):
+                g = im.getpixel((x - xa, i)) if i < im.height else 0
+                put4(d, x, y, 0 if g < 24 else ramp[min(14, g * 15 // 256)])
+    # 3. menu words: letter 4, shadow 1 right/below
+    for text, xa, xb, ya, yb in MENU:
+        im = fit_text(text, xb - xa - 1, yb - ya - 1, SANS)
+        ink = [[im.getpixel((x, y)) >= 110 for x in range(im.width)] for y in range(im.height)]
+        for y in range(ya, yb):
+            for x in range(xa, xb):
+                ix, iy = x - xa, y - ya
+                on = iy < im.height and ix < im.width and ink[iy][ix]
+                sh = (0 < iy <= im.height and 0 < ix <= im.width and ink[iy - 1][ix - 1])
+                put4(d, x, y, 4 if on else 1 if sh else 0)
+    # 4. credit line painted into the background (8-bit, palette 1216): light letters, dark shadow
+    text, cx, cy = CREDIT
+    bg = palette(d, 1216)
+    light = max(range(1, 256), key=lambda i: lum(bg[i]))
+    dark = min(range(1, 256), key=lambda i: lum(bg[i]))
+    from PIL import ImageFont, ImageDraw, Image
+    f = ImageFont.truetype(SANS, 9)
+    box = f.getbbox(text)
+    im = Image.new("L", (box[2] + 2, box[3] + 2), 0)
+    ImageDraw.Draw(im).text((0, 0), text, font=f, fill=255)
+    for y in range(im.height):
+        for x in range(im.width):
+            o = VRM + IMG3[4] + (cy + y) * IMG3[2] * 2 + cx + x
+            if im.getpixel((x, y)) >= 100:
+                d[o] = light
+            elif x and y and im.getpixel((x - 1, y - 1)) >= 100:
+                d[o] = dark
     return bytes(d)
 
 

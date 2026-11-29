@@ -17,3 +17,7 @@ Decisions made while working unattended, each with how to reverse it. Decisions 
 | 2026-11-29 | Gallery messages two letters per cell up to 200 different pairs (Iscandar: 60) | 160 pairs drew clean here; single letters didn't fit | YM_PAIRS / PAIR_LIMIT in tools/gallery.py |
 | 2026-11-29 | 11 full gallery pieces moved to the end of DATA05 (references in DATA00/DATA05 updated) | not enough room inside them | GROW / movable rule in tools/gallery.py |
 | 2026-11-29 | Title logo text "The Tracks of Heroes" in DejaVu Serif Bold, one line | fits the old logo's space | TEXT/SERIF in tools/title3.py |
+| 2026-11-29 | Title subtitle "遥かなる星イスカンダル映像集" -> "Iscandar Movie Collection"; "永遠のジュラ編" -> "Eternal Jura" | the slices are 152 / 82 pixels wide: the full "The Faraway Planet Iscandar Movie Collection" can't fit | SUBTITLES in tools/title3.py |
+| 2026-11-29 | Menu words: Movies, Library, Make Save Data, Eternal Jura | short enough for the buttons | MENU in tools/title3.py |
+| 2026-11-29 | Credit "Translation by shadwolf-labs" painted into the title background, top left (no code) | bottom is taken by the copyright; no hook needed | CREDIT in tools/title3.py |
+| 2026-11-29 | Copyright line on the title left in Japanese | legal notice, not game text | - |

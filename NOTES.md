@@ -157,3 +157,7 @@ MODE2/2352 data track, no CD audio, 739,878,048 bytes (314,574 sectors), md5 f71
   宇宙戦艦/ヤマト series logo (kept). The two subtitle lines (永遠のジュラ編 / 遥かなる星イスカンダル映像集) are in
   image 4 rows 24-48 as interleaved slices (shimmer effect?): layout to decode before redrawing.
 - After the logo is gone, a bit of the ship's mast shows right of "Heroes" (it was under the old logo).
+- Title done (tools/title3.py, checked on screen captures/t3): subtitle slices = 4-row bands, line 1 (x 150-232)
+  in bands at rows 26/34/42, line 2 (x 0-152) at 22/30/38/46, palette 1129 (cyan, entries not in brightness
+  order: map by luminance). Menu words in image 4: x 80-176 / 176-228 rows 52-63, x 80-164 / 176-228 rows 64-75
+  (letter value 4, shadow 1). Credit painted into image 3 (background, palette 1216) at (4,4).
