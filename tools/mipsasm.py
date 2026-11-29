@@ -117,9 +117,10 @@ def assemble(src, origin, extern=None):
         if op == "label":
             continue
         a = args
-        if op == ".word":
+        if op == ".word":       # data: not an instruction (no load-delay check)
             for x in a:
-                emit(value(x))
+                out.extend(struct.pack("<I", value(x) & 0xFFFFFFFF))
+            pending[0] = None
         elif op == ".half":
             for x in a:
                 out.extend(struct.pack("<H", value(x) & 0xFFFF))

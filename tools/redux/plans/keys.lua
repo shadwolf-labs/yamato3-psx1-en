@@ -12,6 +12,6 @@ for k in string.gmatch(os.getenv("YM_KEYS") or "", "[^,]+") do
     if k ~= "WAIT" then p[#p + 1] = { frame = f, press = k } end
     f = f + gap * 60
 end
-p[#p + 1] = { frame = f, shot = "end", state = "end" }
+p[#p + 1] = { frame = f, shot = "end", state = "end", dump = os.getenv("YM_DUMP") and "end" or nil }
 p[#p + 1] = { frame = f + 1, quit = true }
 return p

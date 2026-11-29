@@ -1,9 +1,8 @@
 """Program changes for the translation (SLPS_029.52). Each patch checks the original bytes first.
 
 Our code and data live in a block of RESERVE bytes loaded just below the original program (as in Iscandar/Saraba):
-  - The EXE header now loads from BASE = $80100000 - RESERVE (the BIOS copies the whole file to RAM), so the
-    block sits at BASE.. and the original program stays at exactly the same addresses.
-  - The heap (InitHeap($80010000, $F0000) set up at $8010CB80) is shrunk by RESERVE so it ends at BASE.
+  - The EXE is extended with zeros and the block, so the BIOS loads the block at BASE (above the program's
+    variables, see BASE); the original program stays at exactly the same addresses and the heap is unchanged.
   - Movie subtitles: tools/moviesubs.py (hooks in the movie player); battle voice subtitles: tools/voicesubs.py.
   - English letters for the gallery's Iscandar scenes (Shift-JIS text, console kanji font): the Krom2RawAdd wrapper
     at $801516D8 (same code as Iscandar's $80168A8C) jumps to GLYPH first; a code below $8140 is two ASCII letters
@@ -20,8 +19,12 @@ import paths
 from mipsasm import assemble
 
 ORIG_BASE = 0x80100000
-RESERVE = 0x10000          # 64 KB (the heap size is a lui value: 64 KB steps)
-BASE = ORIG_BASE - RESERVE
+# Our block lives above the program's variables (cleared by the start-up code from $80181270 to $801EEB30): the
+# C-library heap there gets a negative size and is never used; the stack is at the top of memory. Empty in every
+# memory snapshot (title, movies, library, story, battles). The game's own heap ($80010000-$80100000) stays whole:
+# the story's first battle fills it to the top (shrinking it froze that battle).
+BASE = 0x801EEC00
+RESERVE = 0x801FB000 - BASE  # 50 KB; 20 KB left below the stack top ($801FFFF0)
 
 # (address, original word, new word, why)
 PATCHES = [
@@ -31,8 +34,6 @@ PATCHES = [
     # lh, not lw + shift: on the R3000 a loaded value can't be used by the very next instruction.)
     (0x8011214c, 0x8FA20010, 0x87A20012, "lh v0, 18(sp)       (the line's y; was lw v0, 16(sp) = x and y)"),
     (0x80112154, 0xACE20004, 0xA4E20006, "sh v0, 6(a3)        (store y only; was sw v0, 4(a3) = x and y)"),
-    # Heap size $F0000 -> $E0000 (InitHeap($80010000, size) at $8010CB80), so the heap ends at BASE.
-    (0x8010cb84, 0x3C05000F, 0x3C050000 | ((0xF0000 - RESERVE) >> 16), "lui a1, 0x000e  (heap size)"),
 ]
 
 
@@ -112,11 +113,14 @@ def patch(prog):
     t_addr, t_size = struct.unpack_from("<II", hdr, 0x18)
     assert t_addr == ORIG_BASE, "program already patched?"
     blk, sym = block(prog)
-    out = bytearray(hdr) + blk + text
-    struct.pack_into("<II", out, 0x18, BASE, t_size + RESERVE)
+    gap = BASE - (ORIG_BASE + len(text))     # zeros up to our block (that range is cleared at start-up anyway)
+    assert gap >= 0
+    out = bytearray(hdr) + text + bytes(gap) + blk
+    struct.pack_into("<II", out, 0x18, ORIG_BASE, len(out) - 0x800)
+    assert (len(out) - 0x800) % 2048 == 0
 
     def put(a, old, new):
-        o = 0x800 + a - BASE
+        o = 0x800 + a - ORIG_BASE
         cur = struct.unpack_from("<I", out, o)[0]
         assert cur == old, "%08x: %08x, expected %08x" % (a, cur, old)
         struct.pack_into("<I", out, o, new)

@@ -147,3 +147,7 @@ screen (ゲームタイトル header and a Japanese memory-card message seen the
   just before the battle, t11 gets in (Redux). Full check from boot on t11 running (also for voice subtitles).
 - Learned: --start jump discs skip battles (battles follow story position, not scene blocks).
 - Battle screens still show Japanese (班 names, 第一主砲 ...): next after the voice-subtitle check.
+- Second cause of the battle freeze: our code block took the top 64 KB of the game heap, which the first battle
+  fills completely (original-disc memory snapshot). Block moved above the program's variables ($801EEC00, unused
+  in all 10 snapshots incl. movies, library, battles); heap whole again. Also a text pass order fix (above).
+  test_t12 boots; full run into the battle running.
