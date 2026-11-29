@@ -46,20 +46,33 @@ def pixel_offset(x, y):
     return VRM + IMG2[4] + y * IMG2[2] * 2 + x
 
 
-def render(w, h):
-    """Greyscale (0-255) of the English title fitted into w x h."""
-    from PIL import Image, ImageDraw, ImageFont
+TOP = "SPACE BATTLESHIP YAMATO"               # small line above (user: the English series name was missing)
+TOP_ROWS = 11                                # rows of the logo area for it; the rest for TEXT
+
+
+def _fit(text, path, w, h):
+    from PIL import ImageFont
     size = h
     while True:
-        f = ImageFont.truetype(SERIF, size)
-        box = f.getbbox(TEXT)
+        f = ImageFont.truetype(path, size)
+        box = f.getbbox(text)
         if box[2] - box[0] <= w - 2 and box[3] - box[1] <= h - 2:
-            break
+            return f, box, size
         size -= 1
+
+
+def render(w, h):
+    """Greyscale (0-255) of the English title fitted into w x h: TOP in small capitals, TEXT below."""
+    from PIL import Image, ImageDraw
     im = Image.new("L", (w, h), 0)
     dr = ImageDraw.Draw(im)
+    f, box, _ = _fit(TOP, SANS, w, TOP_ROWS)
     tw, th = box[2] - box[0], box[3] - box[1]
-    dr.text(((w - tw) // 2 - box[0], (h - th) // 2 - box[1]), TEXT, font=f, fill=255)
+    dr.text(((w - tw) // 2 - box[0], (TOP_ROWS - th) // 2 - box[1]), TOP, font=f, fill=255)
+    h2 = h - TOP_ROWS - 1
+    f, box, size = _fit(TEXT, SERIF, w, h2)
+    tw, th = box[2] - box[0], box[3] - box[1]
+    dr.text(((w - tw) // 2 - box[0], TOP_ROWS + 1 + (h2 - th) // 2 - box[1]), TEXT, font=f, fill=255)
     return im, size
 
 
