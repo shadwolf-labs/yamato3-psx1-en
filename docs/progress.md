@@ -181,3 +181,30 @@ etc., あと10マス box, MISSION banner); review 2 with the user on t13.
 - Mistake caught: first t14 palette patch was 2 bytes too long -> black screen after the BANDAI logo; fixed with
   a length check.
 - Next: battle menus the Saraba way (tools msgtables/pairfont/menutext from Game 2), glyph log, MISSION banners.
+
+## 2026-11-29 - Battle menus the Saraba way (test_t16)
+**Finished**
+- Ported Saraba's method: tools/msgtables.py (82 tables cover all 1,453 DATA00 messages - nothing hidden),
+  tools/menutext.py (in-place rewrite, two letters per slot, 628 letter-pair cells), tools/pairfont.py; English
+  from Saraba for the 503 shared texts, ours for the other 136. The old pointer-guessing DATA00 pass is gone, so
+  the 78 messages left Japanese before are English now. MISSION banner and interface pictures (wheel B N T C O,
+  Boost, Ota, title words, Save/Load) from Saraba (tools/banners.py, tools/uisheet.py).
+- Glyph routine confirmed: $80112728. Glyph log ported (drive.lua `uniq`).
+- Checked in Redux: test_t16 from power-on into the first battle (captures/b16), then a menu tour with the glyph
+  log from the checkpoint before the battle (captures/g16b): 0 non-English characters drawn. Seen in English:
+  MISSION banner, Nav/Course/Warp/Crew, Tech/Fix/Make/Crew with Yamato/Fighters, Others/Boost/Wait/Crew,
+  crew panels (Shima, Ota, Tokugawa, Sado, Analyzer), "Left 10 hexes", Requirements, mission panel
+  ("Title: Destroy the Enemy Fleet / Goal: ..."), Data panel (Yamato / Yamato Crew).
+- Battle voice subtitles seen on screen ("Output up 20 percent", "We can warp now", "Take this!").
+- test_t14, test_t15 deleted (replaced by test_t16).
+
+**Learned**
+- The interface sheet (DATA00 sector 33) is loaded at power-on and stays in video memory: checks of picture
+  changes need a run from power-on (a state from an older disc shows the old pictures).
+
+**For the user**: battle voice subtitles are at the top (as in Saraba); when the team menu is open they cross
+its tab row ("It's reckless, but no choice." over Others/Boost). Options: keep, dark strip behind, or lower.
+
+**Not yet seen**: comms orders, crew move confirmation, fighter launch, production, enemy lists, map info
+panels, save/load screens, later battles.
+**Next**: review with the user; then the remaining battle screens and the make-save-data screen.
