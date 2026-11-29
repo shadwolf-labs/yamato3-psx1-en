@@ -16,7 +16,7 @@ import paths
 
 VRM = 5853 * 2048
 IMG2 = (192, 256, 126, 252, 61320)          # x, y, w, h (halfwords), data offset in the vrm
-LOGO = (64, 0, 252, 39)                     # logo area in image 2 (8-bit pixels): x0, y0, x1, y1
+LOGO = (68, 0, 252, 39)                     # logo area in image 2 (8-bit pixels): x0, y0, x1, y1 (x 0-67: another picture)
 TEXT = "The Tracks of Heroes"
 SERIF = os.path.join(HERE, "fonts", "DejaVuSerif-Bold.ttf")
 

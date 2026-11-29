@@ -294,9 +294,15 @@ def main():
     files["D/DATA05.DAT"] = bytes(d05)
     for pr in gp:
         print("GALLERY", pr)
-    prog_refs = insert_data00(tr, d0, d3, problems)
+    skip = os.environ.get("YM_SKIP", "").split(",")      # testing: leave out "D00" / "D0Y" text
+    # DATA0Y first: 10 of its pieces are referenced from inside DATA00 piece $122800, which the DATA00 pass moves
+    # (copies) - its copy must already hold the new references (the other order froze the first story battle)
+    prog_refs = []
     d0y = bytearray(open(os.path.join(dd, "D", "DATA0Y.DAT"), "rb").read())
-    prog_refs += insert_data00(tr, d0, d3, problems, "DATA0Y.DAT", 5, d0y)
+    if "D0Y" not in skip:
+        prog_refs += insert_data00(tr, d0, d3, problems, "DATA0Y.DAT", 5, d0y)
+    if "D00" not in skip:
+        prog_refs += insert_data00(tr, d0, d3, problems)
     for pr in problems:
         print("PROBLEM", pr)
     if name == "--check":

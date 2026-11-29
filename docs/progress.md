@@ -138,3 +138,12 @@ screen (ゲームタイトル header and a Japanese memory-card message seen the
   replaces t6 (t6 still open in DuckStation, delete when closed).
 - User asked about subtitles for battle voices (V_STR): Saraba did it (tools/voicesubs.py, 562 of 584 clips) -
   proposed the same here; waiting for the go-ahead.
+
+## 2026-11-29 - First-battle freeze found and fixed; logo fixes
+- Logo: S of SPACE was cut: the logo area starts at x 68 (x 64-67 belong to another picture). Fixed (t10).
+- Story's first battle froze (t4..t10) but the original disc gets in: two text passes disagreed. DATA00 piece
+  $122800 holds 10 references to DATA0Y callout pieces; the DATA00 pass moved (copied) it before the DATA0Y pass
+  updated those references, so the copy kept old ones. DATA0Y pass now runs first; with an original-disc state
+  just before the battle, t11 gets in (Redux). Full check from boot on t11 running (also for voice subtitles).
+- Learned: --start jump discs skip battles (battles follow story position, not scene blocks).
+- Battle screens still show Japanese (班 names, 第一主砲 ...): next after the voice-subtitle check.
