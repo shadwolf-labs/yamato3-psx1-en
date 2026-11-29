@@ -230,6 +230,14 @@ def main():
     en_t = "ＹＡＭＡＴＯ　Ｊｕｒａ　Ｓｔｏｒｙ　　ＦＩＬＥ".encode("shift_jis")
     assert len(ja_t) == len(en_t)
     d0 = bytearray(bytes(d0).replace(ja_t, en_t))
+    # text colour (user: light grey is hard to read, make it white): palette $3820 (grey ramp, index 14 brightest
+    # = 152/255) has two copies in DATA00; indices 3-14 are stretched to reach white (1-2, the shadow, unchanged)
+    ja_p = bytes.fromhex("000021844288638ca594c698e79c29a54aa98cb1adb5ceb910c231c673ce")   # indices 0-14
+    en_p = bytes(ja_p[:6]) + b"".join(
+        struct.pack("<H", 0x8000 | v | v << 5 | v << 10)
+        for v in (round(3 + (i - 3) * 28 / 11) for i in range(3, 15)))
+    assert len(en_p) == len(ja_p) and d0.count(ja_p) == 2
+    d0 = bytearray(bytes(d0).replace(ja_p, en_p))
     d3 = bytearray(enfont.patch(open(os.path.join(dd, "D", "DATA03.DAT"), "rb").read()))
     ja_msgs = {f: [o for o, _ in v] for f, v in json.load(open(os.path.join(paths.ROOT, "work", "messages.json"))).items()}
     problems = []

@@ -146,6 +146,12 @@ MODE2/2352 data track, no CD audio, 739,878,048 bytes (314,574 sectors), md5 f71
   Code block: 64 KB below the program (heap $F0000 -> $E0000, lui at $8010CB84). Not yet checked on screen.
 - Iscandar's 17 subtitle lists in script/movies.json.
 
+## Text colour (2026-11-29)
+- Dialogue/menu letters use palette $3820 (video memory row 224, x 512): grey ramp, index 14 = 152/255, set with the
+  semi-transparency bit. Two copies in DATA00 ($E24 in the boot piece, $68D5C). insert.py stretches indices 3-14
+  to white (user: light grey was hard to read); 1-2 (shadow) unchanged. The replacement must keep the same
+  length (a first try was 2 bytes longer, shifted DATA00 and the game never reached the title).
+
 ## Jura story order
 - The DATA00 table ($122160, 27 entries) is played in order by a counter: NEW GAME = entry 0, then 1, 2 ...
   Test discs (--start N) put blocks N and N+1 into entries 0 and 1. The first battle follows block 11.
@@ -196,7 +202,7 @@ MODE2/2352 data track, no CD audio, 739,878,048 bytes (314,574 sectors), md5 f71
   The only one with Japanese is 5789, the Siren Planet card (before Jura's first scene with Dessler): line 1 =
   rows 224-239, x 0-239 of image (704,256); line 2 = three 52x20 slices at x 68-119, rows 0-59 of image (640,256),
   shown left to right in top-to-bottom order. The caption sprites use palette row 616 (32 colours): 1..24 greys dark
-  -> white, 25 black (drawn additively = invisible). The caption appears after a button press on the card.
+  -> white, 25 black (drawn additively = invisible). The caption appears by itself (user, review 2; earlier note said after a button press: wrong).
 - DATA0V 1450 (ship card) and 4055 (text card) have Japanese but are Saraba leftovers no Jura block loads: left alone.
 - No LoadImage call while the card shows: backgrounds are 8-bit sheets drawn as sprites into the frame buffer.
 - Debug plan: tools/redux/plans/bp_keys.lua (log calls to an address while pressing keys; YM_NOTRA skips a caller).

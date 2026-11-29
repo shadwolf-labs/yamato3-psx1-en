@@ -91,7 +91,7 @@ IMG4 = (0, 256, 64, 252, 185304)            # 4-bit: copyright, menu words, butt
 IMG3 = (64, 256, 126, 240, 124824)          # 8-bit: left 252 pixels of the background picture (palette 1216)
 SANS = os.path.join(HERE, "fonts", "DejaVuSans-Bold.ttf")
 # Subtitle lines: stored as 4-row slices, the two lines interleaved (rows below = first row of each slice)
-SUBTITLES = [("Eternal Jura", 150, 232, [26, 34, 42]),
+SUBTITLES = [("Eternal Jura &", 150, 232, [26, 34, 42]),        # one size for both lines, "&": the menu serves both (user)
              ("Iscandar Movie Collection", 0, 152, [22, 30, 38, 46])]
 # Menu words: (English, x0, x1, y0, y1) in image 4 pixels; letters value 4, shadow value 1 (as the Japanese)
 MENU = [("Make Save Data", 80, 176, 52, 64), ("Movies", 176, 228, 52, 64),
@@ -108,15 +108,22 @@ def put4(d, x, y, n):
     d[o] = (d[o] & 0xF0) | n if x % 2 == 0 else (d[o] & 0x0F) | (n << 4)
 
 
-def fit_text(text, w, h, path):
-    from PIL import Image, ImageDraw, ImageFont
+def fit_size(text, w, h, path):
+    from PIL import ImageFont
     size = h + 4
     while size > 5:
-        f = ImageFont.truetype(path, size)
-        box = f.getbbox(text)
+        box = ImageFont.truetype(path, size).getbbox(text)
         if box[2] - box[0] <= w and box[3] - box[1] <= h:
             break
         size -= 1
+    return size
+
+
+def fit_text(text, w, h, path, size=None):
+    """text drawn into w x h, at `size` or the largest size that fits"""
+    from PIL import Image, ImageDraw, ImageFont
+    f = ImageFont.truetype(path, size or fit_size(text, w, h, path))
+    box = f.getbbox(text)
     im = Image.new("L", (w, h), 0)
     tw, th = box[2] - box[0], box[3] - box[1]
     ImageDraw.Draw(im).text(((w - tw) // 2 - box[0], (h - th) // 2 - box[1]), text, font=f, fill=255)
@@ -147,9 +154,10 @@ def patch(data00):
     # 2. subtitle lines (4-bit, palette 1129: cyan, its entries not in brightness order)
     p29 = palette(d, 1129)
     ramp = sorted(range(1, 16), key=lambda i: lum(p29[i]))
+    size = min(fit_size(t, xb - xa, min(4 * len(bands), 12), SANS) for t, xa, xb, bands in SUBTITLES)
     for text, xa, xb, bands in SUBTITLES:
         rows = [b + k for b in bands for k in range(4)]
-        im = fit_text(text, xb - xa, min(len(rows), 12), SANS)
+        im = fit_text(text, xb - xa, min(len(rows), 12), SANS, size)
         for i, y in enumerate(rows):
             for x in range(xa, xb):
                 g = im.getpixel((x - xa, i)) if i < im.height else 0

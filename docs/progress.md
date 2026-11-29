@@ -173,3 +173,11 @@ screen (ゲームタイトル header and a Japanese memory-card message seen the
 **Next step**: port glyphlog/glyphcheck; play the first battle (commands, crew moves, enemy lists, map info),
 log every drawn character, trace the Japanese ones (incl. the 78 unresolved); battle pictures (team menu 航行班
 etc., あと10マス box, MISSION banner); review 2 with the user on t13.
+
+## 2026-11-29 - Review 2 feedback (t13) -> test_t14
+- Approved: Eternal Jura title subtitle, Siren Planet card (caption appears by itself).
+- Title: "Eternal Jura &" over "Iscandar Movie Collection", same size; text colour white (152 -> 248 brightness).
+  Checked in Redux on test_t14 (title, Jura title, notice, scene 0 text boxes).
+- Mistake caught: first t14 palette patch was 2 bytes too long -> black screen after the BANDAI logo; fixed with
+  a length check.
+- Next: battle menus the Saraba way (tools msgtables/pairfont/menutext from Game 2), glyph log, MISSION banners.
