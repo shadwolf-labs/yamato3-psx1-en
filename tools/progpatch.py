@@ -4,7 +4,7 @@ Our code and data live in a block of RESERVE bytes loaded just below the origina
   - The EXE header now loads from BASE = $80100000 - RESERVE (the BIOS copies the whole file to RAM), so the
     block sits at BASE.. and the original program stays at exactly the same addresses.
   - The heap (InitHeap($80010000, $F0000) set up at $8010CB80) is shrunk by RESERVE so it ends at BASE.
-  - Movie subtitles: tools/moviesubs.py (hooks in the movie player).
+  - Movie subtitles: tools/moviesubs.py (hooks in the movie player); battle voice subtitles: tools/voicesubs.py.
   - English letters for the gallery's Iscandar scenes (Shift-JIS text, console kanji font): the Krom2RawAdd wrapper
     at $801516D8 (same code as Iscandar's $80168A8C) jumps to GLYPH first; a code below $8140 is two ASCII letters
     built from the 8x15 font (Iscandar's method, tools/gallery.py).
@@ -96,8 +96,10 @@ def jal(t):
 
 def block(prog):
     import moviesubs
+    import voicesubs
     from font8 import font_bytes
-    src = GLYPH_ASM + "    .align 2\n" + moviesubs.asm(prog) + "    .align 2\nFONT:\n"
+    src = (GLYPH_ASM + "    .align 2\n" + moviesubs.asm(prog) + "    .align 2\n" + voicesubs.asm(prog) +
+           "    .align 2\nFONT:\n")
     code, sym = assemble(src, BASE)
     data = code + font_bytes()
     assert len(data) <= RESERVE, (len(data), RESERVE)
@@ -123,7 +125,8 @@ def patch(prog):
         put(a, old, new)
     put(GLYPH_HOOK, 0x27BDFFE0, 0x08000000 | (sym["GLYPH"] >> 2) & 0x3FFFFFF)
     put(GLYPH_HOOK + 4, 0xAFB10014, 0)
-    for a, (old, label) in moviesubs.HOOKS.items():
+    import voicesubs
+    for a, (old, label) in list(moviesubs.HOOKS.items()) + list(voicesubs.HOOKS.items()):
         put(a, old, jal(sym[label]))
     return bytes(out)
 

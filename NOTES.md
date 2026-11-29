@@ -191,3 +191,14 @@ MODE2/2352 data track, no CD audio, 739,878,048 bytes (314,574 sectors), md5 f71
 - DATA0V 1450 (ship card) and 4055 (text card) have Japanese but are Saraba leftovers no Jura block loads: left alone.
 - No LoadImage call while the card shows: backgrounds are 8-bit sheets drawn as sprites into the frame buffer.
 - Debug plan: tools/redux/plans/bp_keys.lua (log calls to an address while pressing keys; YM_NOTRA skips a caller).
+
+## Battle voice subtitles (2026-11-29, tools/voicesubs.py)
+- V_STR: 542 SPU-ADPCM clips (tools/vag.py splits them). 540 are byte-identical to Saraba's V_STR clips, so Saraba's
+  checked subtitles (Game 2 script/voices_v.json) are reused, re-keyed by this disc's sector (script/voices_v.json).
+  New: V:1662 (Kato, Black Tiger Squadron 1) and V:1695 (Yamamoto, Squadron 2), Whisper large-v3 on the CPU
+  (`--device cpu --compute_type int8`; the GPU build fails with a cuBLAS error).
+- Addresses (tools/match.py from Saraba): voice request $80147A38 called at $80146FA4 / $8014710C; voice start
+  `jal $801472C8` at $80147690; main loop `jal DrawOTag ($8014ECC8)` at $80103140; vertical-blank counter $80180260;
+  V_STR = file table index 8. Code block now 45 KB of 64 KB.
+- Redux stalls when the story's first battle loads (after "All hands, battle stations!"), on t4 and t9; the attract
+  demo battle runs. Original disc being checked at the same point.

@@ -1,0 +1,4052 @@
+{
+"_": "Battle voice subtitles (V_STR clips, key V:sector). 540 clips are the same recordings as Saraba (Game 2 script/voices_v.json, copied); V:1662 and V:1695 are new here.",
+"V:0": [
+[
+"0:00.0",
+"0:01.1",
+"Fire!"
+]
+],
+"V:11": [
+[
+"0:00.0",
+"0:01.2",
+"Take this!"
+]
+],
+"V:23": [
+[
+"0:00.0",
+"0:01.1",
+"Fire!"
+]
+],
+"V:33": [
+[
+"0:00.0",
+"0:01.2",
+"Take this!"
+]
+],
+"V:46": [
+[
+"0:00.0",
+"0:02.0",
+"Shock cannons, fire!"
+]
+],
+"V:65": [
+[
+"0:00.0",
+"0:02.8",
+"This is where a man holds his ground!"
+]
+],
+"V:90": [
+[
+"0:00.0",
+"0:01.9",
+"Target scope, open!"
+]
+],
+"V:109": [
+[
+"0:00.0",
+"0:01.2",
+"Wave-Motion Gun, firing in 10 seconds!"
+],
+[
+"0:01.8",
+"0:03.0",
+"9"
+],
+[
+"0:03.0",
+"0:03.6",
+"8"
+],
+[
+"0:03.6",
+"0:04.8",
+"7"
+],
+[
+"0:04.8",
+"0:06.1",
+"6"
+],
+[
+"0:06.1",
+"0:07.4",
+"5"
+],
+[
+"0:07.4",
+"0:08.6",
+"4"
+],
+[
+"0:08.7",
+"0:09.9",
+"3"
+],
+[
+"0:10.3",
+"0:11.4",
+"2"
+],
+[
+"0:11.4",
+"0:12.5",
+"1"
+],
+[
+"0:12.5",
+"0:14.8",
+"Wave-Motion Gun, fire!"
+]
+],
+"V:207": [
+[
+"0:00.0",
+"0:02.2",
+"Right, let's start production."
+]
+],
+"V:227": [
+[
+"0:00.0",
+"0:01.8",
+"St-starting production!"
+]
+],
+"V:245": [
+[
+"0:00.0",
+"0:02.2",
+"Production, start!"
+]
+],
+"V:266": [
+[
+"0:00.0",
+"0:01.3",
+"Production's done!"
+]
+],
+"V:281": [
+[
+"0:00.0",
+"0:01.5",
+"Production complete."
+]
+],
+"V:298": [
+[
+"0:00.0",
+"0:03.1",
+"Roger. Let's start repairs."
+]
+],
+"V:324": [
+[
+"0:00.0",
+"0:02.2",
+"St-starting repairs!"
+]
+],
+"V:345": [
+[
+"0:00.0",
+"0:02.1",
+"Repairs, begin!"
+]
+],
+"V:366": [
+[
+"0:00.0",
+"0:01.7",
+"Fighter repairs complete."
+]
+],
+"V:384": [
+[
+"0:00.0",
+"0:01.2",
+"Yamato, launch!"
+]
+],
+"V:399": [
+[
+"0:00.0",
+"0:01.2",
+"Full speed ahead!"
+]
+],
+"V:413": [
+[
+"0:00.0",
+"0:01.2",
+"Slow ahead!"
+]
+],
+"V:426": [
+[
+"0:00.0",
+"0:03.5",
+"Course set! Yamato, launching!"
+]
+],
+"V:455": [
+[
+"0:00.0",
+"0:01.2",
+"Full speed ahead!"
+]
+],
+"V:469": [],
+"V:483": [
+[
+"0:00.0",
+"0:01.3",
+"Hard to port!"
+]
+],
+"V:497": [
+[
+"0:00.0",
+"0:01.2",
+"Hard to starboard!"
+]
+],
+"V:511": [
+[
+"0:00.0",
+"0:01.2",
+"Steady as she goes!"
+]
+],
+"V:525": [
+[
+"0:00.0",
+"0:02.5",
+"Course set. Yamato, launch!"
+]
+],
+"V:547": [
+[
+"0:00.0",
+"0:01.2",
+"Full speed ahead!"
+]
+],
+"V:561": [
+[
+"0:00.0",
+"0:01.2",
+"Slow ahead."
+]
+],
+"V:575": [
+[
+"0:00.0",
+"0:01.2",
+"Hard to port!"
+]
+],
+"V:589": [
+[
+"0:00.0",
+"0:01.2",
+"Hard to starboard!"
+]
+],
+"V:603": [
+[
+"0:00.0",
+"0:01.0",
+"Roger!"
+]
+],
+"V:613": [
+[
+"0:00.0",
+"0:01.8",
+"Course set!"
+]
+],
+"V:633": [
+[
+"0:00.0",
+"0:01.7",
+"Full speed ahead!"
+]
+],
+"V:651": [
+[
+"0:00.0",
+"0:03.3",
+"We're not picking up speed."
+]
+],
+"V:678": [
+[
+"0:00.0",
+"0:01.6",
+"Hard to port!"
+]
+],
+"V:695": [
+[
+"0:00.0",
+"0:01.7",
+"Hard to starboard!"
+]
+],
+"V:712": [
+[
+"0:00.0",
+"0:01.9",
+"Reverse engines! Emergency stop!"
+]
+],
+"V:732": [
+[
+"0:00.0",
+"0:02.0",
+"Exhaust valves closed."
+],
+[
+"0:02.9",
+"0:05.7",
+"Engine pressure rising."
+],
+[
+"0:06.6",
+"0:09.1",
+"Output up 20 percent."
+]
+],
+"V:796": [
+[
+"0:00.0",
+"0:02.4",
+"It's reckless, but no choice."
+],
+[
+"0:03.3",
+"0:05.2",
+"Hold together, engine!"
+],
+[
+"0:06.5",
+"0:08.9",
+"Output up 20 percent."
+]
+],
+"V:858": [
+[
+"0:00.0",
+"0:03.2",
+"Output at 120 percent."
+],
+[
+"0:04.2",
+"0:06.3",
+"We can warp now."
+]
+],
+"V:905": [
+[
+"0:00.0",
+"0:03.0",
+"Limiter engaged. Energy output dropping."
+]
+],
+"V:930": [
+[
+"0:00.0",
+"0:03.5",
+"Kato here, I'm done for! Returning to base!"
+]
+],
+"V:959": [
+[
+"0:00.0",
+"0:01.9",
+"Damn, is this it...?"
+]
+],
+"V:977": [
+[
+"0:00.0",
+"0:02.9",
+"Damn! Beaten by a guy like this!"
+]
+],
+"V:1002": [
+[
+"0:00.0",
+"0:04.0",
+"Yamamoto here. I'm done for. Returning to base."
+]
+],
+"V:1034": [
+[
+"0:00.0",
+"0:02.0",
+"Damn, is this it?"
+],
+[
+"0:03.3",
+"0:05.4",
+"Yamamoto here, returning."
+]
+],
+"V:1074": [
+[
+"0:00.0",
+"0:02.0",
+"Ugh, I'm hit."
+],
+[
+"0:03.2",
+"0:05.3",
+"Yamamoto here, returning."
+]
+],
+"V:1114": [
+[
+"0:00.0",
+"0:03.6",
+"Kodai here! I'm done for! Returning to base!"
+]
+],
+"V:1144": [
+[
+"0:00.0",
+"0:01.9",
+"Damn, is this it?!"
+]
+],
+"V:1163": [
+[
+"0:00.0",
+"0:02.8",
+"Damn! Beaten by a guy like this!"
+]
+],
+"V:1187": [
+[
+"0:00.0",
+"0:02.1",
+"Entering a small asteroid field."
+]
+],
+"V:1207": [
+[
+"0:00.0",
+"0:01.7",
+"Entering a space current."
+]
+],
+"V:1225": [
+[
+"0:00.0",
+"0:01.8",
+"Entering a space current."
+]
+],
+"V:1243": [
+[
+"0:00.0",
+"0:02.1",
+"Planet's gravity field reached."
+]
+],
+"V:1263": [
+[
+"0:00.0",
+"0:02.4",
+"Entering the planet's gravity field."
+]
+],
+"V:1285": [
+[
+"0:00.0",
+"0:02.1",
+"Moon's gravity field reached."
+]
+],
+"V:1305": [
+[
+"0:00.0",
+"0:02.4",
+"Entering the moon's gravity field."
+]
+],
+"V:1327": [
+[
+"0:00.0",
+"0:02.5",
+"Entering the star's sphere of influence."
+]
+],
+"V:1350": [
+[
+"0:00.0",
+"0:01.2",
+"Orbit reached!"
+]
+],
+"V:1364": [
+[
+"0:00.0",
+"0:01.6",
+"Entering a high-heat area."
+]
+],
+"V:1381": [
+[
+"0:00.0",
+"0:01.8",
+"Passing a gravity interference point."
+]
+],
+"V:1399": [
+[
+"0:00.0",
+"0:01.9",
+"We've left Earth's gravity."
+]
+],
+"V:1418": [
+[
+"0:00.0",
+"0:01.6",
+"Entering lunar orbit."
+]
+],
+"V:1435": [
+[
+"0:00.0",
+"0:01.6",
+"Entering the orbit of Mars."
+]
+],
+"V:1452": [
+[
+"0:00.0",
+"0:01.7",
+"Entering the orbit of Jupiter."
+]
+],
+"V:1470": [
+[
+"0:00.0",
+"0:01.7",
+"Entering the orbit of Saturn."
+]
+],
+"V:1488": [
+[
+"0:00.0",
+"0:01.8",
+"Entering the orbit of Uranus."
+]
+],
+"V:1506": [
+[
+"0:00.0",
+"0:01.9",
+"Entering the orbit of Neptune."
+]
+],
+"V:1525": [
+[
+"0:00.0",
+"0:01.9",
+"Entering the orbit of Pluto."
+]
+],
+"V:1544": [
+[
+"0:00.0",
+"0:02.2",
+"Entering the orbit of the 10th planet."
+]
+],
+"V:1565": [
+[
+"0:00.0",
+"0:02.5",
+"Entering the orbit of the 11th planet."
+]
+],
+"V:1588": [
+[
+"0:00.0",
+"0:01.9",
+"Reached the orbit of the first planet."
+]
+],
+"V:1607": [
+[
+"0:00.0",
+"0:01.8",
+"Reached the orbit of the second planet."
+]
+],
+"V:1625": [
+[
+"0:00.0",
+"0:01.8",
+"Reached the orbit of the third planet."
+]
+],
+"V:1643": [
+[
+"0:00.0",
+"0:01.8",
+"Reached the orbit of the fourth planet."
+]
+],
+"V:1662": [
+[
+"0:00.0",
+"0:03.9",
+"Kato here, Black Tiger Squadron 1, launching!"
+]
+],
+"V:1695": [
+[
+"0:00.0",
+"0:03.9",
+"Yamamoto here, Black Tiger Squadron 2, launching!"
+]
+],
+"V:1727": [
+[
+"0:00.0",
+"0:03.7",
+"Kodai here, Cosmo Tiger Squadron 3, launching!"
+]
+],
+"V:1757": [
+[
+"0:00.0",
+"0:03.2",
+"Kodai here, Cosmo Zero, launching!"
+]
+],
+"V:1783": [
+[
+"0:00.0",
+"0:03.3",
+"Kodai here! Launching!"
+]
+],
+"V:1810": [
+[
+"0:00.0",
+"0:02.9",
+"Kato here, Black Tiger, launching!"
+]
+],
+"V:1836": [
+[
+"0:00.0",
+"0:03.4",
+"Yamamoto here, Black Tiger, launching!"
+]
+],
+"V:1864": [
+[
+"0:00.0",
+"0:02.2",
+"Kodai here, returning now."
+]
+],
+"V:1885": [
+[
+"0:00.0",
+"0:02.0",
+"Using the emergency repair unit."
+]
+],
+"V:1904": [
+[
+"0:00.0",
+"0:05.0",
+"Wave-Motion energy pack on the bypass. Injecting!"
+]
+],
+"V:1942": [
+[
+"0:00.0",
+"0:03.8",
+"Wave-Motion amplifier connected to the bypass."
+],
+[
+"0:04.5",
+"0:05.7",
+"Amplifying!"
+]
+],
+"V:1981": [
+[
+"0:00.0",
+"0:02.0",
+"Electromagnetic chaff, dispersing!"
+]
+],
+"V:2000": [
+[
+"0:00.0",
+"0:04.7",
+"All hands, flash protection! Flare shells, fire!"
+]
+],
+"V:2036": [
+[
+"0:00.0",
+"0:02.2",
+"Anti-gravity sensors, launch!"
+],
+[
+"0:03.2",
+"0:04.8",
+"Form the asteroid ring!"
+]
+],
+"V:2073": [
+[
+"0:00.0",
+"0:01.8",
+"Deploy the Space Magnetic Mirror!"
+]
+],
+"V:2091": [
+[
+"0:00.0",
+"0:01.4",
+"Enhanced anti-ship missiles!"
+]
+],
+"V:2106": [
+[
+"0:00.0",
+"0:01.3",
+"Guidance beacon!"
+]
+],
+"V:2121": [
+[
+"0:00.0",
+"0:01.5",
+"Extra booster!"
+]
+],
+"V:2138": [
+[
+"0:00.0",
+"0:01.8",
+"Wide-area shockwave missiles!"
+]
+],
+"V:2156": [
+[
+"0:00.0",
+"0:01.3",
+"Enhanced anti-ship missiles!"
+]
+],
+"V:2171": [
+[
+"0:00.0",
+"0:01.2",
+"Guidance beacon!"
+]
+],
+"V:2184": [
+[
+"0:00.0",
+"0:01.2",
+"Extra booster!"
+]
+],
+"V:2198": [
+[
+"0:00.0",
+"0:01.5",
+"Wide-area shockwave missiles!"
+]
+],
+"V:2214": [
+[
+"0:00.0",
+"0:01.3",
+"Enhanced anti-ship missiles!"
+]
+],
+"V:2229": [
+[
+"0:00.0",
+"0:01.2",
+"Guidance beacon!"
+]
+],
+"V:2243": [
+[
+"0:00.0",
+"0:01.2",
+"Extra booster!"
+]
+],
+"V:2258": [
+[
+"0:00.0",
+"0:01.4",
+"Wide-area shockwave missiles!"
+]
+],
+"V:2274": [
+[
+"0:00.0",
+"0:03.9",
+"We're charging the enemy! All hands, battle stations!"
+]
+],
+"V:2305": [
+[
+"0:00.0",
+"0:01.5",
+"Enemy closing fast!"
+],
+[
+"0:02.3",
+"0:03.5",
+"Battle stations!"
+]
+],
+"V:2332": [
+[
+"0:00.0",
+"0:03.3",
+"Charging the enemy! Prepare for battle!"
+]
+],
+"V:2359": [
+[
+"0:00.0",
+"0:03.0",
+"Enemy closing fast! Prepare to intercept!"
+]
+],
+"V:2385": [
+[
+"0:00.0",
+"0:03.4",
+"Enemy in sight. Commencing attack."
+]
+],
+"V:2413": [
+[
+"0:00.0",
+"0:03.1",
+"Enemy closing fast! Engaging!"
+]
+],
+"V:2439": [
+[
+"0:00.0",
+"0:02.9",
+"Enemy in sight! Charging in!"
+]
+],
+"V:2464": [
+[
+"0:00.0",
+"0:01.3",
+"Enemy closing fast!"
+],
+[
+"0:02.3",
+"0:03.5",
+"Engaging!"
+]
+],
+"V:2491": [
+[
+"0:00.0",
+"0:02.5",
+"Enemy in sight! Commencing attack!"
+]
+],
+"V:2514": [
+[
+"0:00.0",
+"0:02.7",
+"Enemy closing fast! Engaging!"
+]
+],
+"V:2537": [
+[
+"0:00.0",
+"0:02.4",
+"Enemy in sight! Commencing attack!"
+]
+],
+"V:2559": [
+[
+"0:00.0",
+"0:02.6",
+"Enemy closing fast! Engaging!"
+]
+],
+"V:2582": [
+[
+"0:00.0",
+"0:04.4",
+"Enemy in sight! Fire control online! Combat mode!"
+]
+],
+"V:2617": [
+[
+"0:01.7",
+"0:05.7",
+"All fire control systems online! Prepare to intercept!"
+]
+],
+"V:2659": [
+[
+"0:00.0",
+"0:01.2",
+"Enemy in sight."
+],
+[
+"0:01.9",
+"0:03.7",
+"All hands, battle stations!"
+]
+],
+"V:2689": [
+[
+"0:00.0",
+"0:02.4",
+"Enemy closing fast! Prepare to intercept!"
+]
+],
+"V:2711": [
+[
+"0:00.0",
+"0:07.5",
+"Earth won't be yours! Charge! All hands, battle stations!"
+]
+],
+"V:2764": [
+[
+"0:00.0",
+"0:03.3",
+"Hmm, we let the enemy get close."
+],
+[
+"0:04.1",
+"0:05.3",
+"Prepare to intercept!"
+],
+[
+"0:06.1",
+"0:08.1",
+"Fire! Shoot them down!"
+]
+],
+"V:2823": [
+[
+"0:00.0",
+"0:03.1",
+"Enemy in sight! Ready for battle!"
+]
+],
+"V:2850": [
+[
+"0:00.0",
+"0:02.4",
+"Enemy closing fast! Prepare to intercept!"
+]
+],
+"V:2872": [
+[
+"0:00.0",
+"0:02.6",
+"Missiles incoming! Prepare to intercept!"
+]
+],
+"V:2895": [
+[
+"0:00.0",
+"0:01.5",
+"Missiles closing fast!"
+],
+[
+"0:02.3",
+"0:03.4",
+"Prepare to intercept!"
+]
+],
+"V:2920": [
+[
+"0:00.0",
+"0:02.5",
+"Fireball incoming! Prepare to intercept!"
+]
+],
+"V:2943": [
+[
+"0:00.0",
+"0:01.6",
+"Fireball closing fast!"
+],
+[
+"0:02.3",
+"0:03.5",
+"Prepare to intercept!"
+]
+],
+"V:2969": [
+[
+"0:00.0",
+"0:01.2",
+"Enemy contact."
+]
+],
+"V:2982": [
+[
+"0:00.0",
+"0:01.2",
+"Enemy on radar!"
+]
+],
+"V:2996": [
+[
+"0:00.0",
+"0:01.5",
+"Enemy contact on radar."
+]
+],
+"V:3012": [
+[
+"0:00.0",
+"0:02.0",
+"Radar contact. It's the enemy."
+]
+],
+"V:3031": [
+[
+"0:00.0",
+"0:02.6",
+"Warp-out signal! Enemy reinforcements!"
+]
+],
+"V:3054": [
+[
+"0:00.0",
+"0:04.7",
+"High energy reading. Enemy reinforcements warping in."
+]
+],
+"V:3090": [
+[
+"0:00.0",
+"0:03.9",
+"Heat signature. Long-range missile launch confirmed."
+]
+],
+"V:3121": [
+[
+"0:00.0",
+"0:01.3",
+"Radar function down."
+]
+],
+"V:3136": [
+[
+"0:00.0",
+"0:01.4",
+"Enemy ahead!"
+]
+],
+"V:3152": [
+[
+"0:00.0",
+"0:01.2",
+"Enemy, dead ahead!"
+]
+],
+"V:3166": [
+[
+"0:00.0",
+"0:01.5",
+"Enemy astern!"
+]
+],
+"V:3183": [],
+"V:3195": [
+[
+"0:00.0",
+"0:01.8",
+"Energy reading ahead!"
+]
+],
+"V:3213": [
+[
+"0:00.0",
+"0:01.7",
+"Energy reading astern!"
+]
+],
+"V:3230": [
+[
+"0:00.0",
+"0:01.5",
+"Energy reading to starboard!"
+]
+],
+"V:3246": [
+[
+"0:00.0",
+"0:01.6",
+"Energy reading to port!"
+]
+],
+"V:3263": [
+[
+"0:00.0",
+"0:02.4",
+"Multiple enemies. We're surrounded."
+]
+],
+"V:3285": [
+[
+"0:00.0",
+"0:02.8",
+"Many enemy fighters. We're surrounded."
+]
+],
+"V:3309": [
+[
+"0:00.0",
+"0:02.9",
+"Many enemy fighters closing in."
+]
+],
+"V:3334": [
+[
+"0:00.0",
+"0:01.2",
+"They're on our tail."
+]
+],
+"V:3348": [
+[
+"0:00.0",
+"0:02.1",
+"Enemy ship has slipped beneath us."
+]
+],
+"V:3368": [
+[
+"0:00.0",
+"0:02.3",
+"Enemy ship moving above the Yamato."
+]
+],
+"V:3389": [
+[
+"0:00.0",
+"0:01.9",
+"We're within enemy range."
+]
+],
+"V:3408": [
+[
+"0:00.0",
+"0:02.9",
+"We're surrounded. This is dangerous."
+]
+],
+"V:3433": [
+[
+"0:00.0",
+"0:03.3",
+"No. 1 main guns hit! Accuracy down!"
+]
+],
+"V:3460": [
+[
+"0:00.0",
+"0:03.8",
+"No. 1 main guns damaged! Range down!"
+]
+],
+"V:3490": [
+[
+"0:00.0",
+"0:01.5",
+"No. 1 main guns wrecked!"
+],
+[
+"0:02.3",
+"0:03.5",
+"Out of action!"
+]
+],
+"V:3517": [
+[
+"0:00.0",
+"0:02.1",
+"No. 1 main guns back online."
+]
+],
+"V:3537": [
+[
+"0:00.0",
+"0:02.1",
+"No. 1 main guns, range restored."
+]
+],
+"V:3557": [
+[
+"0:00.0",
+"0:01.8",
+"No. 1 main guns repaired."
+]
+],
+"V:3576": [
+[
+"0:00.0",
+"0:03.3",
+"No. 2 main guns hit! Accuracy down!"
+]
+],
+"V:3603": [
+[
+"0:00.0",
+"0:01.6",
+"No. 2 main guns damaged!"
+],
+[
+"0:02.6",
+"0:03.8",
+"Range down!"
+]
+],
+"V:3633": [
+[
+"0:00.0",
+"0:03.0",
+"No. 2 main guns wrecked! Out of action!"
+]
+],
+"V:3659": [
+[
+"0:00.0",
+"0:01.9",
+"No. 2 main guns back online."
+]
+],
+"V:3678": [
+[
+"0:00.0",
+"0:02.1",
+"No. 2 main guns, range restored."
+]
+],
+"V:3698": [
+[
+"0:00.0",
+"0:01.8",
+"No. 2 main guns repaired."
+]
+],
+"V:3717": [
+[
+"0:00.0",
+"0:03.8",
+"No. 3 main guns hit! Accuracy down!"
+]
+],
+"V:3747": [
+[
+"0:00.0",
+"0:01.6",
+"No. 3 main guns damaged!"
+],
+[
+"0:02.6",
+"0:04.1",
+"Range down!"
+]
+],
+"V:3779": [
+[
+"0:00.0",
+"0:01.5",
+"No. 3 main guns wrecked!"
+],
+[
+"0:02.1",
+"0:03.3",
+"Out of action!"
+]
+],
+"V:3805": [
+[
+"0:00.0",
+"0:02.1",
+"No. 3 main guns back online."
+]
+],
+"V:3825": [
+[
+"0:00.0",
+"0:02.2",
+"No. 3 main guns, range restored."
+]
+],
+"V:3846": [
+[
+"0:00.0",
+"0:01.9",
+"No. 3 main guns repaired."
+]
+],
+"V:3866": [
+[
+"0:00.0",
+"0:03.6",
+"No. 1 secondary guns hit! Accuracy down!"
+]
+],
+"V:3895": [
+[
+"0:00.0",
+"0:04.0",
+"No. 1 secondary guns damaged! Range down!"
+]
+],
+"V:3926": [
+[
+"0:00.0",
+"0:04.2",
+"No. 1 secondary guns wrecked! Out of action!"
+]
+],
+"V:3954": [
+[
+"0:00.0",
+"0:02.0",
+"No. 1 secondary guns back online."
+]
+],
+"V:3973": [
+[
+"0:00.0",
+"0:02.3",
+"No. 1 secondary guns, range restored."
+]
+],
+"V:3995": [
+[
+"0:00.0",
+"0:02.0",
+"No. 1 secondary guns repaired."
+]
+],
+"V:4015": [
+[
+"0:00.0",
+"0:04.4",
+"No. 2 secondary guns hit! Accuracy down!"
+]
+],
+"V:4043": [
+[
+"0:00.0",
+"0:03.8",
+"No. 2 secondary guns damaged! Range down!"
+]
+],
+"V:4074": [
+[
+"0:00.0",
+"0:01.6",
+"No. 2 secondary guns wrecked!"
+],
+[
+"0:02.2",
+"0:03.4",
+"Out of action!"
+]
+],
+"V:4101": [
+[
+"0:00.0",
+"0:02.0",
+"No. 2 secondary guns back online."
+]
+],
+"V:4121": [
+[
+"0:00.0",
+"0:02.3",
+"No. 2 secondary guns, range restored."
+]
+],
+"V:4142": [
+[
+"0:00.0",
+"0:02.0",
+"No. 2 secondary guns repaired."
+]
+],
+"V:4162": [
+[
+"0:00.0",
+"0:01.4",
+"AA guns hit!"
+],
+[
+"0:02.0",
+"0:04.1",
+"AA firing rate down!"
+]
+],
+"V:4194": [
+[
+"0:00.0",
+"0:04.5",
+"AA guns damaged. AA accuracy down."
+]
+],
+"V:4229": [
+[
+"0:00.0",
+"0:03.1",
+"AA guns wrecked! Out of action!"
+]
+],
+"V:4255": [
+[
+"0:00.0",
+"0:02.1",
+"AA guns back online."
+]
+],
+"V:4275": [
+[
+"0:00.0",
+"0:02.8",
+"AA fire control unit repaired."
+],
+[
+"0:04.1",
+"0:06.2",
+"AA accuracy restored."
+]
+],
+"V:4321": [
+[
+"0:00.0",
+"0:01.9",
+"AA guns repaired."
+]
+],
+"V:4340": [
+[
+"0:00.0",
+"0:01.8",
+"Bow torpedo tubes hit!"
+],
+[
+"0:02.8",
+"0:05.0",
+"Bow torpedo firing rate is dropping!"
+]
+],
+"V:4378": [
+[
+"0:00.0",
+"0:01.9",
+"Bow torpedo tubes damaged."
+],
+[
+"0:03.1",
+"0:05.2",
+"Bow torpedo accuracy is dropping."
+]
+],
+"V:4417": [
+[
+"0:00.0",
+"0:05.0",
+"Bow torpedo tubes wrecked! Bow torpedoes out of action!"
+]
+],
+"V:4455": [
+[
+"0:00.0",
+"0:02.7",
+"Bow torpedo tubes back online."
+]
+],
+"V:4479": [
+[
+"0:00.0",
+"0:02.7",
+"Bow torpedo guidance unit repaired."
+],
+[
+"0:04.0",
+"0:06.2",
+"Torpedo accuracy restored."
+]
+],
+"V:4524": [
+[
+"0:00.0",
+"0:02.4",
+"Bow torpedo tubes repaired."
+]
+],
+"V:4547": [
+[
+"0:00.0",
+"0:02.0",
+"Stern torpedo tubes hit!"
+],
+[
+"0:03.2",
+"0:05.4",
+"Stern torpedo firing rate is dropping!"
+]
+],
+"V:4587": [
+[
+"0:00.0",
+"0:05.6",
+"Stern torpedo tubes damaged! Torpedo accuracy dropping!"
+]
+],
+"V:4628": [
+[
+"0:00.0",
+"0:02.0",
+"Stern torpedo tubes wrecked!"
+],
+[
+"0:03.0",
+"0:05.1",
+"Stern torpedoes out of action!"
+]
+],
+"V:4666": [
+[
+"0:00.0",
+"0:02.6",
+"Stern torpedo tubes back online."
+]
+],
+"V:4689": [
+[
+"0:00.0",
+"0:05.1",
+"Stern torpedo guidance unit repaired. Accuracy restored."
+]
+],
+"V:4727": [
+[
+"0:00.0",
+"0:02.4",
+"Stern torpedo tubes repaired."
+]
+],
+"V:4750": [
+[
+"0:00.0",
+"0:04.5",
+"Funnel hit! Funnel missile firing rate dropping!"
+]
+],
+"V:4784": [
+[
+"0:00.0",
+"0:04.6",
+"Funnel damaged. Funnel missile accuracy dropping."
+]
+],
+"V:4819": [
+[
+"0:00.0",
+"0:04.6",
+"Funnel wrecked! Funnel missiles out of action!"
+]
+],
+"V:4854": [
+[
+"0:00.0",
+"0:02.7",
+"Funnel missile launcher back online."
+]
+],
+"V:4878": [
+[
+"0:00.0",
+"0:06.7",
+"Funnel missile guidance unit repaired. Accuracy restored."
+]
+],
+"V:4926": [
+[
+"0:00.0",
+"0:02.6",
+"Funnel missile launcher repaired."
+]
+],
+"V:4950": [
+[
+"0:00.0",
+"0:02.6",
+"Ventral depth charge launcher hit."
+],
+[
+"0:04.0",
+"0:06.6",
+"Depth charge firing rate is dropping."
+]
+],
+"V:4998": [
+[
+"0:00.0",
+"0:05.8",
+"Ventral depth charge launcher damaged. Accuracy down."
+]
+],
+"V:5041": [
+[
+"0:00.0",
+"0:05.0",
+"Ventral depth charge launcher wrecked. Out of action."
+]
+],
+"V:5078": [
+[
+"0:00.0",
+"0:03.1",
+"Ventral depth charge launcher back online."
+]
+],
+"V:5104": [
+[
+"0:00.0",
+"0:03.5",
+"Depth charge targeting unit repaired."
+],
+[
+"0:04.8",
+"0:07.3",
+"Depth charge accuracy restored."
+]
+],
+"V:5156": [
+[
+"0:00.0",
+"0:02.7",
+"Depth charge launcher repaired."
+]
+],
+"V:5180": [
+[
+"0:00.0",
+"0:04.2",
+"Engine room hit! Energy recovery slowing!"
+]
+],
+"V:5212": [
+[
+"0:00.0",
+"0:01.2",
+"Engine room damaged."
+],
+[
+"0:02.2",
+"0:03.9",
+"Pressure control valve broken."
+]
+],
+"V:5243": [
+[
+"0:00.0",
+"0:01.2",
+"Engine room wrecked!"
+],
+[
+"0:03.0",
+"0:07.3",
+"Yamato, all systems down!"
+]
+],
+"V:5295": [
+[
+"0:00.0",
+"0:02.0",
+"Wave-Motion Engine back online."
+]
+],
+"V:5314": [
+[
+"0:00.0",
+"0:03.0",
+"Wave-Motion Engine pressure valve repaired."
+]
+],
+"V:5340": [
+[
+"0:00.0",
+"0:01.8",
+"Engine room repaired."
+]
+],
+"V:5359": [
+[
+"0:00.0",
+"0:05.5",
+"Damn! Machine shop hit! Production slowing!"
+]
+],
+"V:5400": [
+[
+"0:01.3",
+"0:03.2",
+"Machine shop damaged."
+],
+[
+"0:04.2",
+"0:06.3",
+"Production halted, except ammo."
+]
+],
+"V:5446": [
+[
+"0:00.0",
+"0:01.6",
+"Machine shop wrecked!"
+],
+[
+"0:02.2",
+"0:03.4",
+"Damn!"
+],
+[
+"0:04.1",
+"0:05.6",
+"Production line down!"
+]
+],
+"V:5488": [
+[
+"0:01.4",
+"0:03.9",
+"Emergency repairs to the machine shop done."
+],
+[
+"0:05.1",
+"0:07.9",
+"But we can only make ammo."
+]
+],
+"V:5545": [
+[
+"0:00.0",
+"0:07.1",
+"Machine shop line 2 repaired. We can make more than ammo!"
+]
+],
+"V:5596": [
+[
+"0:00.0",
+"0:02.2",
+"Machine shop repaired."
+]
+],
+"V:5617": [
+[
+"0:00.0",
+"0:01.9",
+"Launch catapult hit."
+],
+[
+"0:02.6",
+"0:05.6",
+"But launches are unaffected."
+]
+],
+"V:5658": [
+[
+"0:00.0",
+"0:04.7",
+"Launch catapult damaged. The Cosmo Zero can't launch."
+]
+],
+"V:5693": [
+[
+"0:00.0",
+"0:01.8",
+"Launch catapult wrecked!"
+],
+[
+"0:03.0",
+"0:04.9",
+"No fighters can launch!"
+]
+],
+"V:5730": [
+[
+"0:00.0",
+"0:06.2",
+"Catapult patched up. The Cosmo Tigers can still launch."
+]
+],
+"V:5775": [
+[
+"0:00.0",
+"0:03.1",
+"Catapult upper lift repaired."
+],
+[
+"0:04.1",
+"0:05.7",
+"The Cosmo Zero can launch too!"
+]
+],
+"V:5817": [
+[
+"0:00.0",
+"0:02.3",
+"Launch catapult repaired."
+]
+],
+"V:5839": [
+[
+"0:00.0",
+"0:01.6",
+"Wave-Motion Gun hit!"
+],
+[
+"0:02.4",
+"0:03.7",
+"Wave-Motion Gun can't fire!"
+]
+],
+"V:5869": [
+[
+"0:00.0",
+"0:02.2",
+"Wave-Motion Gun repaired."
+],
+[
+"0:03.6",
+"0:05.7",
+"Ready any time we have the energy."
+]
+],
+"V:5911": [
+[
+"0:00.0",
+"0:02.4",
+"Ship damage over 30 percent."
+]
+],
+"V:5933": [
+[
+"0:00.0",
+"0:02.5",
+"Ship damage over 60 percent."
+]
+],
+"V:5955": [
+[
+"0:00.0",
+"0:02.6",
+"Ship damage over 90 percent."
+]
+],
+"V:5978": [
+[
+"0:00.0",
+"0:02.9",
+"Ship damage down below 60 percent."
+]
+],
+"V:6003": [
+[
+"0:00.0",
+"0:02.9",
+"Ship damage down below 30 percent."
+]
+],
+"V:6028": [
+[
+"0:00.0",
+"0:02.7",
+"Ship fully repaired. Damage zero."
+]
+],
+"V:6052": [
+[
+"0:00.0",
+"0:01.2",
+"We're in the danger zone!"
+]
+],
+"V:6065": [
+[
+"0:00.0",
+"0:02.2",
+"Damn! Hold together!"
+]
+],
+"V:6085": [
+[
+"0:00.0",
+"0:02.3",
+"It's a wonder we're still afloat!"
+]
+],
+"V:6106": [
+[
+"0:00.6",
+"0:02.9",
+"We could sink at any moment!"
+]
+],
+"V:6131": [
+[
+"0:00.0",
+"0:01.5",
+"We held out, somehow."
+]
+],
+"V:6148": [
+[
+"0:00.0",
+"0:01.8",
+"She's slowly recovering."
+]
+],
+"V:6166": [
+[
+"0:00.0",
+"0:03.4",
+"Well, we pulled through."
+]
+],
+"V:6195": [
+[
+"0:00.0",
+"0:01.7",
+"Still, we can't let our guard down."
+]
+],
+"V:6212": [
+[
+"0:00.0",
+"0:02.8",
+"Right! She's in top shape!"
+]
+],
+"V:6236": [
+[
+"0:00.0",
+"0:02.0",
+"Good as new."
+]
+],
+"V:6255": [
+[
+"0:00.0",
+"0:02.7",
+"Coordinates fixed. Space marking complete."
+]
+],
+"V:6279": [
+[
+"0:00.0",
+"0:01.8",
+"Enemy units marked."
+]
+],
+"V:6297": [
+[
+"0:00.0",
+"0:01.3",
+"Removing the marker."
+]
+],
+"V:6312": [
+[
+"0:00.0",
+"0:04.5",
+"This is Yamato. Follow us. Repeat, follow us. Over."
+]
+],
+"V:6347": [
+[
+"0:00.0",
+"0:02.4",
+"This is Yamato, requesting cover!"
+],
+[
+"0:02.8",
+"0:04.2",
+"Requesting cover!"
+]
+],
+"V:6379": [
+[
+"0:00.0",
+"0:01.2",
+"Please provide cover."
+]
+],
+"V:6393": [
+[
+"0:00.0",
+"0:03.7",
+"Aihara here. Kato, move to cover the Yamato."
+]
+],
+"V:6423": [
+[
+"0:00.0",
+"0:04.2",
+"Aihara here. Yamamoto, move to cover the Yamato."
+]
+],
+"V:6456": [
+[
+"0:00.0",
+"0:03.9",
+"Aihara here. Acting Captain, please cover the Yamato."
+]
+],
+"V:6487": [
+[
+"0:00.0",
+"0:03.0",
+"SOS! SOS! This is Yamato, requesting support!"
+]
+],
+"V:6512": [
+[
+"0:00.0",
+"0:03.0",
+"Mayday, this is Yamato. Requesting rescue."
+]
+],
+"V:6537": [
+[
+"0:00.0",
+"0:01.7",
+"Aihara here. Kato,"
+],
+[
+"0:02.2",
+"0:04.1",
+"please patrol the Yamato's starboard."
+]
+],
+"V:6569": [
+[
+"0:00.0",
+"0:04.6",
+"Aihara here. Yamamoto, patrol the Yamato's starboard."
+]
+],
+"V:6605": [
+[
+"0:00.0",
+"0:04.0",
+"Aihara here. Acting Captain, patrol our starboard."
+]
+],
+"V:6637": [
+[
+"0:00.0",
+"0:03.6",
+"This is Yamato. Please patrol our starboard side."
+]
+],
+"V:6667": [
+[
+"0:00.0",
+"0:04.3",
+"Aihara here. Kato, patrol the Yamato's port side."
+]
+],
+"V:6700": [
+[
+"0:00.0",
+"0:04.6",
+"Aihara here. Yamamoto, patrol the Yamato's port side."
+]
+],
+"V:6735": [
+[
+"0:00.0",
+"0:04.3",
+"Aihara here. Acting Captain, patrol our port side."
+]
+],
+"V:6769": [
+[
+"0:00.0",
+"0:03.2",
+"This is Yamato. Please patrol our port side."
+]
+],
+"V:6797": [
+[
+"0:00.0",
+"0:04.6",
+"Aihara here. Kato, patrol ahead of the Yamato."
+]
+],
+"V:6833": [
+[
+"0:00.0",
+"0:04.6",
+"Aihara here. Yamamoto, patrol ahead of the Yamato."
+]
+],
+"V:6869": [
+[
+"0:00.0",
+"0:04.3",
+"Aihara here. Acting Captain, patrol ahead of us."
+]
+],
+"V:6903": [
+[
+"0:00.0",
+"0:05.4",
+"This is Yamato. Please patrol the area ahead of us."
+]
+],
+"V:6944": [
+[
+"0:00.0",
+"0:04.5",
+"Aihara here. Kato, patrol behind the Yamato."
+]
+],
+"V:6979": [
+[
+"0:00.0",
+"0:04.4",
+"Aihara here. Yamamoto, patrol behind the Yamato."
+]
+],
+"V:7013": [
+[
+"0:00.0",
+"0:04.0",
+"Aihara here. Acting Captain, patrol behind us."
+]
+],
+"V:7045": [
+[
+"0:00.0",
+"0:05.1",
+"This is Yamato. Please patrol the area behind us."
+]
+],
+"V:7084": [
+[
+"0:00.0",
+"0:04.5",
+"Aihara here. Kato, patrol the marked area."
+]
+],
+"V:7119": [
+[
+"0:00.0",
+"0:04.7",
+"Aihara here. Yamamoto, patrol the marked area."
+]
+],
+"V:7155": [
+[
+"0:00.0",
+"0:04.6",
+"Aihara here. Acting Captain, patrol the marked area."
+]
+],
+"V:7191": [
+[
+"0:00.0",
+"0:04.7",
+"This is Yamato. Please patrol the marked area."
+]
+],
+"V:7228": [
+[
+"0:00.0",
+"0:04.3",
+"Withdraw from that area at once."
+],
+[
+"0:05.1",
+"0:06.3",
+"I repeat."
+],
+[
+"0:06.3",
+"0:08.2",
+"Withdraw from that area."
+]
+],
+"V:7286": [
+[
+"0:00.0",
+"0:05.5",
+"This is Yamato. Request attack. Repeat, attack now."
+]
+],
+"V:7327": [
+[
+"0:00.0",
+"0:06.2",
+"This is Yamato. Attack the marked enemy units."
+]
+],
+"V:7372": [
+[
+"0:00.0",
+"0:02.8",
+"This is Yamato. Engage at close range."
+],
+[
+"0:03.4",
+"0:04.6",
+"I repeat."
+],
+[
+"0:04.7",
+"0:07.6",
+"Charge the enemy and engage at close range."
+]
+],
+"V:7426": [
+[
+"0:00.0",
+"0:03.6",
+"This is Yamato. Engage at close range."
+],
+[
+"0:04.5",
+"0:08.5",
+"Charge the marked enemy units at close range."
+]
+],
+"V:7486": [
+[
+"0:00.0",
+"0:04.6",
+"Aihara here. Charge the enemy and attack with torpedoes."
+]
+],
+"V:7522": [
+[
+"0:00.0",
+"0:04.9",
+"Aihara here. Charge the marked enemy with torpedoes."
+]
+],
+"V:7559": [
+[
+"0:00.0",
+"0:04.1",
+"This is Yamato. Charge the enemy with torpedoes."
+]
+],
+"V:7592": [
+[
+"0:00.0",
+"0:04.9",
+"This is Yamato. Charge the marked enemy with torpedoes."
+]
+],
+"V:7629": [
+[
+"0:00.0",
+"0:02.4",
+"This is Yamato. Sending coordinates."
+],
+[
+"0:03.2",
+"0:05.2",
+"Move to the marked area."
+]
+],
+"V:7668": [
+[
+"0:00.0",
+"0:04.8",
+"Aihara here. Kato, hold your position for now."
+]
+],
+"V:7705": [
+[
+"0:00.0",
+"0:04.4",
+"Aihara here. Yamamoto, hold your position for now."
+]
+],
+"V:7739": [
+[
+"0:00.0",
+"0:04.7",
+"Aihara here. Acting Captain, hold position for now."
+]
+],
+"V:7775": [
+[
+"0:00.0",
+"0:03.4",
+"This is Yamato. Please hold your position for now."
+]
+],
+"V:7804": [
+[
+"0:00.0",
+"0:03.4",
+"Aihara here. Kato, return at once."
+]
+],
+"V:7833": [
+[
+"0:00.0",
+"0:03.6",
+"Aihara here. Yamamoto, return at once."
+]
+],
+"V:7863": [
+[
+"0:00.0",
+"0:03.5",
+"Aihara here. Acting Captain, return at once."
+]
+],
+"V:7892": [
+[
+"0:00.0",
+"0:04.7",
+"This is Yamato. We now declare war on your ship."
+]
+],
+"V:7928": [
+[
+"0:00.0",
+"0:07.0",
+"This is Yamato. We hereby declare war on you. Over."
+]
+],
+"V:7978": [
+[
+"0:00.0",
+"0:01.2",
+"Please provide cover."
+]
+],
+"V:7992": [
+[
+"0:00.0",
+"0:02.5",
+"Sukune here, enemy sighted!"
+]
+],
+"V:8015": [
+[
+"0:00.0",
+"0:02.7",
+"Sukune here. Enemy on radar!"
+]
+],
+"V:8039": [
+[
+"0:00.0",
+"0:02.3",
+"No good, at this rate..."
+]
+],
+"V:8057": [
+[
+"0:01.1",
+"0:02.9",
+"Mayday! Mayday!"
+]
+],
+"V:8082": [
+[
+"0:00.0",
+"0:02.2",
+"Engine room hit! Power dropping!"
+]
+],
+"V:8103": [
+[
+"0:00.0",
+"0:02.9",
+"Weapons systems hit! Firepower down!"
+]
+],
+"V:8128": [
+[
+"0:00.0",
+"0:02.4",
+"Sukune here, requesting rescue!"
+]
+],
+"V:8150": [],
+"V:8168": [
+[
+"0:00.9",
+"0:04.0",
+"SOS! SOS! We're dead in space!"
+]
+],
+"V:8200": [
+[
+"0:00.0",
+"0:02.5",
+"Target acquired! Guns ready!"
+]
+],
+"V:8222": [
+[
+"0:00.0",
+"0:01.7",
+"Target: enemy ship ahead!"
+]
+],
+"V:8240": [
+[
+"0:00.0",
+"0:02.3",
+"Target: enemy fighters ahead!"
+]
+],
+"V:8261": [
+[
+"0:00.0",
+"0:02.0",
+"Target: enemy ship astern!"
+]
+],
+"V:8281": [
+[
+"0:00.0",
+"0:02.4",
+"Target: enemy fighters astern!"
+]
+],
+"V:8303": [
+[
+"0:00.0",
+"0:01.2",
+"Main guns, fire!"
+]
+],
+"V:8317": [
+[
+"0:00.0",
+"0:01.2",
+"Secondary guns, fire!"
+]
+],
+"V:8330": [
+[
+"0:00.0",
+"0:01.7",
+"Hit them at full power!"
+]
+],
+"V:8348": [
+[
+"0:00.0",
+"0:01.8",
+"All hands, battle stations!"
+]
+],
+"V:8366": [
+[
+"0:00.0",
+"0:01.2",
+"Punch straight through!"
+]
+],
+"V:8379": [
+[
+"0:00.0",
+"0:04.7",
+"A battleship, eh? A worthy foe. Battle stations!"
+]
+],
+"V:8415": [
+[
+"0:00.0",
+"0:03.5",
+"Use the emergency repair unit! Hold out at all costs!"
+]
+],
+"V:8443": [
+[
+"0:00.0",
+"0:02.3",
+"Target acquired! Guns ready!"
+]
+],
+"V:8464": [
+[
+"0:00.0",
+"0:02.0",
+"Target: enemy ship ahead!"
+]
+],
+"V:8483": [
+[
+"0:00.0",
+"0:02.2",
+"Target: enemy fighters ahead!"
+]
+],
+"V:8503": [
+[
+"0:00.0",
+"0:01.9",
+"Target: enemy ship astern!"
+]
+],
+"V:8522": [
+[
+"0:00.0",
+"0:02.2",
+"Target: enemy fighters astern!"
+]
+],
+"V:8542": [
+[
+"0:00.0",
+"0:01.2",
+"Main guns, fire!"
+]
+],
+"V:8557": [
+[
+"0:00.0",
+"0:01.2",
+"Secondary guns, fire!"
+]
+],
+"V:8571": [
+[
+"0:00.0",
+"0:01.9",
+"Shock cannons, full power!"
+]
+],
+"V:8589": [
+[
+"0:00.0",
+"0:02.2",
+"All hands, battle stations!"
+]
+],
+"V:8609": [],
+"V:8627": [
+[
+"0:00.0",
+"0:02.9",
+"Target acquired. Guns ready!"
+]
+],
+"V:8652": [
+[
+"0:00.0",
+"0:02.3",
+"Target: enemy ship ahead."
+]
+],
+"V:8673": [
+[
+"0:00.0",
+"0:03.1",
+"Target: enemy fighters ahead."
+]
+],
+"V:8699": [
+[
+"0:00.0",
+"0:02.4",
+"Target: enemy ship astern!"
+]
+],
+"V:8722": [
+[
+"0:00.0",
+"0:03.0",
+"Target: enemy fighters astern."
+]
+],
+"V:8747": [
+[
+"0:00.0",
+"0:01.3",
+"Main guns, fire!"
+]
+],
+"V:8762": [
+[
+"0:00.0",
+"0:01.3",
+"Secondary guns, fire!"
+]
+],
+"V:8777": [
+[
+"0:00.0",
+"0:02.1",
+"Give them everything we've got!"
+]
+],
+"V:8797": [
+[
+"0:00.0",
+"0:02.7",
+"All hands, battle stations!"
+]
+],
+"V:8820": [
+[
+"0:00.0",
+"0:02.3",
+"For the honor of the Defense Force!"
+]
+],
+"V:8842": [
+[
+"0:00.0",
+"0:02.5",
+"Fire! Shoot them down!"
+]
+],
+"V:8867": [
+[
+"0:00.0",
+"0:02.3",
+"Use the emergency repair unit!"
+]
+],
+"V:8888": [
+[
+"0:00.0",
+"0:01.2",
+"Enemy sighted!"
+]
+],
+"V:8900": [
+[
+"0:00.0",
+"0:01.4",
+"Enemy on radar!"
+]
+],
+"V:8916": [
+[
+"0:00.0",
+"0:01.2",
+"Mayday! Mayday!"
+]
+],
+"V:8929": [
+[
+"0:00.0",
+"0:01.2",
+"Requesting rescue!"
+]
+],
+"V:8942": [
+[
+"0:00.0",
+"0:02.5",
+"SOS! SOS! We're dead in space!"
+]
+],
+"V:8965": [
+[
+"0:00.0",
+"0:01.5",
+"No good! At this rate..."
+]
+],
+"V:8981": [
+[
+"0:00.0",
+"0:02.0",
+"Engine room hit! Power dropping!"
+]
+],
+"V:9000": [
+[
+"0:00.0",
+"0:02.7",
+"Weapons systems hit! Firepower down!"
+]
+],
+"V:9024": [],
+"V:9041": [
+[
+"0:00.0",
+"0:02.7",
+"Target acquired! Guns ready!"
+]
+],
+"V:9064": [
+[
+"0:00.0",
+"0:02.3",
+"Target: enemy ship ahead!"
+]
+],
+"V:9085": [
+[
+"0:00.0",
+"0:02.7",
+"Target: enemy fighters ahead!"
+]
+],
+"V:9108": [
+[
+"0:00.0",
+"0:02.3",
+"Target: enemy ship astern!"
+]
+],
+"V:9129": [
+[
+"0:00.0",
+"0:02.7",
+"Target: enemy fighters astern!"
+]
+],
+"V:9152": [
+[
+"0:00.0",
+"0:01.3",
+"Main guns, fire!"
+]
+],
+"V:9167": [
+[
+"0:00.0",
+"0:01.5",
+"Secondary guns, fire!"
+]
+],
+"V:9183": [
+[
+"0:00.0",
+"0:02.2",
+"Shock cannons, full power!"
+]
+],
+"V:9204": [
+[
+"0:00.0",
+"0:02.4",
+"All hands, battle stations!"
+]
+],
+"V:9225": [
+[
+"0:00.0",
+"0:01.9",
+"Show them what the Defense Force is made of!"
+]
+],
+"V:9244": [
+[
+"0:01.7",
+"0:04.0",
+"Fighters, launch in sequence!"
+]
+],
+"V:9276": [],
+"V:9292": [
+[
+"0:00.0",
+"0:01.2",
+"Understood."
+]
+],
+"V:9304": [
+[
+"0:00.0",
+"0:02.5",
+"Right. Moving to cover you now."
+]
+],
+"V:9326": [
+[
+"0:00.0",
+"0:02.3",
+"Right. On our way now."
+]
+],
+"V:9347": [
+[
+"0:00.0",
+"0:02.0",
+"All right, let's go on patrol."
+]
+],
+"V:9366": [
+[
+"0:00.0",
+"0:02.1",
+"Right! Full speed, pull out!"
+]
+],
+"V:9386": [
+[
+"0:00.0",
+"0:03.6",
+"Understood. All hands, prepare to fire."
+]
+],
+"V:9415": [
+[
+"0:00.0",
+"0:04.0",
+"Understood. All hands, battle stations."
+],
+[
+"0:04.8",
+"0:09.3",
+"Heh heh, my blood's stirring. Charge!"
+]
+],
+"V:9483": [
+[
+"0:00.0",
+"0:02.2",
+"Understood. Moving out."
+]
+],
+"V:9503": [
+[
+"0:00.0",
+"0:01.0",
+"Roger!"
+]
+],
+"V:9513": [
+[
+"0:00.0",
+"0:01.9",
+"Roger. Moving to cover."
+]
+],
+"V:9532": [
+[
+"0:00.0",
+"0:01.6",
+"Roger. On our way."
+]
+],
+"V:9549": [
+[
+"0:00.0",
+"0:02.0",
+"Roger. Starting patrol."
+]
+],
+"V:9568": [
+[
+"0:00.0",
+"0:01.7",
+"Roger. Full speed, pull out!"
+]
+],
+"V:9586": [
+[
+"0:00.0",
+"0:01.9",
+"Roger. Prepare to fire!"
+]
+],
+"V:9605": [
+[
+"0:00.0",
+"0:03.1",
+"Roger. All hands, battle stations."
+],
+[
+"0:04.0",
+"0:05.2",
+"Charge!"
+]
+],
+"V:9643": [
+[
+"0:00.0",
+"0:01.8",
+"Roger. Moving out."
+]
+],
+"V:9661": [
+[
+"0:00.0",
+"0:01.7",
+"Roger! Moving to cover!"
+]
+],
+"V:9678": [
+[
+"0:00.0",
+"0:02.0",
+"Roger. Moving to cover."
+]
+],
+"V:9697": [
+[
+"0:00.0",
+"0:02.2",
+"Roger. Moving to cover now."
+]
+],
+"V:9717": [
+[
+"0:00.0",
+"0:01.8",
+"Roger. Going on patrol."
+]
+],
+"V:9735": [
+[
+"0:00.0",
+"0:02.1",
+"Roger. Going on patrol."
+]
+],
+"V:9755": [
+[
+"0:00.0",
+"0:02.4",
+"Roger. Going on patrol now."
+]
+],
+"V:9777": [
+[
+"0:00.0",
+"0:01.4",
+"Roger, standing by!"
+]
+],
+"V:9793": [
+[
+"0:00.0",
+"0:01.2",
+"Stand by?"
+],
+[
+"0:02.1",
+"0:04.6",
+"Oh well. Roger."
+]
+],
+"V:9828": [
+[
+"0:00.0",
+"0:01.5",
+"Roger. Standing by."
+]
+],
+"V:9844": [
+[
+"0:00.0",
+"0:01.2",
+"This soon?"
+],
+[
+"0:02.0",
+"0:03.3",
+"Roger, for now!"
+]
+],
+"V:9872": [
+[
+"0:00.0",
+"0:04.1",
+"We're beat up anyway. Heading straight back!"
+]
+],
+"V:9904": [
+[
+"0:00.0",
+"0:03.4",
+"Pulling out already? Oh well."
+],
+[
+"0:04.1",
+"0:05.3",
+"Roger, for now."
+]
+],
+"V:9944": [
+[
+"0:00.0",
+"0:04.4",
+"Roger. We're shot to pieces. Thanks!"
+]
+],
+"V:9979": [
+[
+"0:00.0",
+"0:01.2",
+"We just got out here!"
+],
+[
+"0:02.5",
+"0:04.5",
+"Fine. Heading back for now!"
+]
+],
+"V:10013": [
+[
+"0:00.0",
+"0:03.2",
+"Roger! At this rate we'd fall apart!"
+]
+],
+"V:10040": [
+[
+"0:00.0",
+"0:00.9",
+"Roger!"
+]
+],
+"V:10050": [
+[
+"0:00.0",
+"0:01.0",
+"Roger!"
+]
+],
+"V:10061": [
+[
+"0:00.0",
+"0:01.0",
+"Roger!"
+]
+],
+"V:10071": [
+[
+"0:00.0",
+"0:01.8",
+"Roger. On our way now."
+]
+],
+"V:10089": [
+[
+"0:00.0",
+"0:01.7",
+"Roger! Moving to cover!"
+]
+],
+"V:10107": [
+[
+"0:00.0",
+"0:01.4",
+"Roger! Standing by!"
+]
+],
+"V:10123": [
+[
+"0:00.0",
+"0:01.2",
+"Roger!"
+]
+],
+"V:10135": [
+[
+"0:00.0",
+"0:02.1",
+"Roger. Moving to cover."
+]
+],
+"V:10155": [
+[
+"0:00.0",
+"0:01.8",
+"Roger, on our way."
+]
+],
+"V:10173": [
+[
+"0:00.0",
+"0:02.3",
+"Roger. Starting patrol."
+]
+],
+"V:10194": [
+[
+"0:00.0",
+"0:02.2",
+"Roger. Full speed, pull out!"
+]
+],
+"V:10215": [
+[
+"0:00.0",
+"0:02.4",
+"Roger! Prepare to fire!"
+]
+],
+"V:10236": [
+[
+"0:00.0",
+"0:05.3",
+"Roger! All hands, battle stations! Charge!"
+]
+],
+"V:10276": [
+[
+"0:00.0",
+"0:02.1",
+"Roger. Moving out."
+]
+],
+"V:10296": [
+[
+"0:00.0",
+"0:01.0",
+"Roger!"
+]
+],
+"V:10306": [
+[
+"0:00.0",
+"0:02.9",
+"Refused. Command lies with the Andromeda."
+]
+],
+"V:10331": [
+[
+"0:00.0",
+"0:02.5",
+"Sorry, we've got our hands full."
+]
+],
+"V:10353": [
+[
+"0:00.0",
+"0:03.4",
+"I can't agree to that. It's far too reckless."
+]
+],
+"V:10382": [
+[
+"0:00.0",
+"0:04.6",
+"I can't agree. Show the enemy our backs now...?"
+]
+],
+"V:10417": [
+[
+"0:00.0",
+"0:03.6",
+"Impossible! It's much too far!"
+]
+],
+"V:10447": [
+[
+"0:00.0",
+"0:02.3",
+"Refused. It's far too reckless."
+]
+],
+"V:10469": [
+[
+"0:00.0",
+"0:02.5",
+"Refused. Turn our backs on the enemy?"
+]
+],
+"V:10491": [
+[
+"0:00.0",
+"0:02.4",
+"Impossible. It's much too far."
+]
+],
+"V:10513": [
+[
+"0:00.0",
+"0:03.7",
+"Hold on, that's crazy! The target's too far!"
+]
+],
+"V:10543": [
+[
+"0:00.0",
+"0:03.1",
+"Don't ask the impossible! It's too far!"
+]
+],
+"V:10571": [
+[
+"0:00.0",
+"0:02.9",
+"Whoa, that's crazy! It's too far!"
+]
+],
+"V:10596": [
+[
+"0:00.0",
+"0:03.6",
+"Wait, that's crazy! That area's too dangerous!"
+]
+],
+"V:10625": [
+[
+"0:00.0",
+"0:03.5",
+"Hey, don't be crazy! That area's too dangerous!"
+]
+],
+"V:10655": [
+[
+"0:00.0",
+"0:03.5",
+"Whoa, that's crazy! That area's too dangerous!"
+]
+],
+"V:10683": [
+[
+"0:00.0",
+"0:03.8",
+"Refused! We can't ignore the Andromeda's command!"
+]
+],
+"V:10714": [
+[
+"0:00.0",
+"0:03.2",
+"Refused! We're not bound by your orders!"
+]
+],
+"V:10741": [
+[
+"0:00.0",
+"0:04.1",
+"Refused. Sorry, but it's a strategic decision."
+]
+],
+"V:10773": [
+[
+"0:00.0",
+"0:02.7",
+"Impossible! We've got no time for that!"
+]
+],
+"V:10797": [
+[
+"0:00.0",
+"0:02.6",
+"Refused. It's far too reckless."
+]
+],
+"V:10820": [
+[
+"0:00.0",
+"0:02.8",
+"Refused! Turn our backs on the enemy?!"
+]
+],
+"V:10844": [
+[
+"0:00.0",
+"0:02.2",
+"Impossible! It's much too far!"
+]
+],
+"V:10865": [
+[
+"0:00.0",
+"0:01.2",
+"Did you say something?"
+]
+],
+"V:10877": [
+[
+"0:00.0",
+"0:01.2",
+"Refused."
+]
+],
+"V:10888": [
+[
+"0:00.0",
+"0:02.3",
+"The Yamato's closing! Guns ready!"
+]
+],
+"V:10910": [
+[
+"0:00.0",
+"0:02.6",
+"Target: the Yamato! Charge!"
+]
+],
+"V:10934": [
+[
+"0:00.0",
+"0:01.2",
+"Target: the Yamato!"
+]
+],
+"V:10949": [
+[
+"0:00.0",
+"0:01.2",
+"Main guns, fire!"
+]
+],
+"V:10965": [
+[
+"0:00.0",
+"0:01.0",
+"Fire!"
+]
+],
+"V:10976": [
+[
+"0:00.0",
+"0:01.2",
+"Blow them away!"
+]
+],
+"V:10991": [],
+"V:11005": [],
+"V:11017": [],
+"V:11039": [
+[
+"0:00.0",
+"0:02.7",
+"No... Impossible!"
+]
+],
+"V:11062": [],
+"V:11080": [
+[
+"0:00.0",
+"0:01.4",
+"N-no way!"
+]
+],
+"V:11097": [
+[
+"0:00.0",
+"0:01.2",
+"Can't evade! Too late!"
+]
+],
+"V:11123": [
+[
+"0:00.0",
+"0:01.2",
+"So this is..."
+],
+[
+"0:01.2",
+"0:02.4",
+"the Wave-Motion Gun!"
+]
+],
+"V:11146": [
+[
+"0:00.0",
+"0:01.5",
+"All ships, evasive action!"
+]
+],
+"V:11172": [
+[
+"0:00.0",
+"0:01.5",
+"Long-range missiles, fire!"
+]
+],
+"V:11190": [
+[
+"0:00.0",
+"0:01.2",
+"Launch fighters!"
+]
+],
+"V:11206": [
+[
+"0:00.0",
+"0:01.2",
+"Begin dimensional dive!"
+]
+],
+"V:11222": [
+[
+"0:00.0",
+"0:02.5",
+"Long live Leader Dessler!"
+]
+],
+"V:11254": [
+[
+"0:00.0",
+"0:02.6",
+"Glory to the Gamilas Empire!"
+]
+],
+"V:11284": [],
+"V:11296": [
+[
+"0:00.0",
+"0:01.5",
+"Fire! Shoot them down!"
+]
+],
+"V:11313": [
+[
+"0:00.0",
+"0:01.8",
+"Fire! Fire! Fire!"
+]
+],
+"V:11332": [
+[
+"0:00.0",
+"0:01.4",
+"Concentrate your fire!"
+]
+],
+"V:11348": [
+[
+"0:00.0",
+"0:01.3",
+"Main guns, full salvo!"
+]
+],
+"V:11364": [
+[
+"0:00.0",
+"0:03.2",
+"Condition green! All guns, open fire!"
+]
+],
+"V:11392": [
+[
+"0:00.0",
+"0:01.3",
+"Commencing attack!"
+]
+],
+"V:11407": [],
+"V:11421": [
+[
+"0:00.0",
+"0:02.2",
+"Guns ready! Commence attack!"
+]
+],
+"V:11443": [
+[
+"0:00.0",
+"0:01.7",
+"All ships, open fire!"
+]
+],
+"V:11462": [
+[
+"0:00.0",
+"0:02.1",
+"All ships, open fire!"
+]
+],
+"V:11484": [
+[
+"0:00.0",
+"0:01.2",
+"Fools!"
+]
+],
+"V:11496": [
+[
+"0:00.0",
+"0:01.0",
+"Fire!"
+]
+],
+"V:11507": [],
+"V:11520": [],
+"V:11533": [
+[
+"0:00.0",
+"0:02.9",
+"Maximum battle speed! Leave the combat zone!"
+]
+],
+"V:11558": [
+[
+"0:00.0",
+"0:03.2",
+"Maximum battle speed! Leave the combat zone!"
+]
+],
+"V:11585": [
+[
+"0:00.0",
+"0:04.9",
+"Maximum battle speed. Leaving the combat zone."
+]
+],
+"V:11622": [
+[
+"0:00.0",
+"0:03.5",
+"Not enough energy to boost! We can't retreat!"
+]
+],
+"V:11650": [
+[
+"0:00.0",
+"0:03.3",
+"Not enough energy to boost! We can't retreat!"
+]
+],
+"V:11677": [
+[
+"0:00.0",
+"0:02.7",
+"Not enough energy to boost!"
+],
+[
+"0:03.9",
+"0:05.7",
+"We can't retreat!"
+]
+],
+"V:11719": [
+[
+"0:00.0",
+"0:02.0",
+"All fighters, leave the combat zone!"
+]
+],
+"V:11739": [
+[
+"0:00.0",
+"0:01.6",
+"Leave the combat zone!"
+]
+],
+"V:11757": [
+[
+"0:00.0",
+"0:02.1",
+"All fighters, leave the combat zone!"
+]
+],
+"V:11777": [
+[
+"0:00.0",
+"0:01.6",
+"Leaving the combat zone."
+]
+],
+"V:11794": [
+[
+"0:00.0",
+"0:02.2",
+"All fighters, leave the combat zone!"
+]
+],
+"V:11815": [
+[
+"0:00.0",
+"0:01.5",
+"Leave the combat zone!"
+]
+],
+"V:11831": [
+[
+"0:00.0",
+"0:04.9",
+"If only we could destroy that matter transporter..."
+]
+],
+"V:11866": [
+[
+"0:00.0",
+"0:03.2",
+"Pull out! We don't stand a chance like this!"
+]
+],
+"V:11893": [
+[
+"0:00.0",
+"0:03.9",
+"Damn! Full speed, pull out! We don't stand a chance!"
+]
+],
+"V:11924": [
+[
+"0:00.0",
+"0:04.4",
+"Pull out! Fighter weapons can't deal a fatal blow!"
+]
+],
+"V:11958": [
+[
+"0:00.0",
+"0:03.5",
+"Kato here, I'm done for! Returning to base!"
+]
+],
+"V:11987": [
+[
+"0:00.0",
+"0:01.9",
+"Damn, is this it...?"
+]
+],
+"V:12005": [
+[
+"0:00.0",
+"0:02.9",
+"Damn! Beaten by a guy like this!"
+]
+],
+"V:12030": [
+[
+"0:00.0",
+"0:04.0",
+"Yamamoto here. I'm done for. Returning to base."
+]
+],
+"V:12062": [
+[
+"0:00.0",
+"0:02.0",
+"Damn, is this it?"
+],
+[
+"0:03.3",
+"0:05.4",
+"Yamamoto here, returning."
+]
+],
+"V:12102": [
+[
+"0:00.0",
+"0:02.0",
+"Ugh, I'm hit."
+],
+[
+"0:03.2",
+"0:05.3",
+"Yamamoto here, returning."
+]
+],
+"V:12142": [
+[
+"0:00.0",
+"0:03.6",
+"Kodai here! I'm done for! Returning to base!"
+]
+],
+"V:12172": [
+[
+"0:00.0",
+"0:01.9",
+"Damn, is this it?!"
+]
+],
+"V:12191": [
+[
+"0:00.0",
+"0:02.8",
+"Damn! Beaten by a guy like this!"
+]
+],
+"V:12215": [
+[
+"0:00.0",
+"0:02.8",
+"No good! She can't take any more! Ejecting!"
+]
+],
+"V:12240": [],
+"V:12254": [
+[
+"0:00.0",
+"0:02.6",
+"All enemies in the area destroyed!"
+]
+],
+"V:12278": [
+[
+"0:00.0",
+"0:04.2",
+"Enemy's spreading chaff! Missiles can't lock on!"
+]
+],
+"V:12311": [
+[
+"0:00.0",
+"0:01.8",
+"Enemy ship sunk!"
+]
+],
+"V:12329": [
+[
+"0:00.0",
+"0:02.0",
+"Direct hit! She's sunk!"
+]
+],
+"V:12349": [
+[
+"0:00.0",
+"0:02.1",
+"Hit! Shot him down!"
+]
+],
+"V:12370": [
+[
+"0:00.0",
+"0:01.2",
+"Got him!"
+]
+],
+"V:12385": [
+[
+"0:00.0",
+"0:01.3",
+"Two ships left!"
+]
+],
+"V:12400": [
+[
+"0:00.0",
+"0:01.2",
+"Two fighters left."
+]
+],
+"V:12415": [
+[
+"0:00.0",
+"0:01.2",
+"One ship left!"
+]
+],
+"V:12429": [
+[
+"0:00.0",
+"0:01.2",
+"One fighter left!"
+]
+],
+"V:12443": [
+[
+"0:00.0",
+"0:02.4",
+"Remaining enemy ships are retreating."
+]
+],
+"V:12465": [
+[
+"0:00.0",
+"0:02.5",
+"Enemy fighters are leaving the area!"
+]
+],
+"V:12488": [
+[
+"0:00.0",
+"0:02.2",
+"All enemies in the area destroyed!"
+]
+],
+"V:12508": [
+[
+"0:00.0",
+"0:03.7",
+"Enemy's spreading chaff. Missiles can't lock on!"
+]
+],
+"V:12538": [
+[
+"0:00.0",
+"0:01.5",
+"Enemy ship sunk!"
+]
+],
+"V:12554": [
+[
+"0:00.0",
+"0:01.5",
+"She's sunk!"
+]
+],
+"V:12570": [
+[
+"0:00.0",
+"0:01.7",
+"Hit! Shot him down!"
+]
+],
+"V:12589": [
+[
+"0:00.0",
+"0:01.2",
+"Got him!"
+]
+],
+"V:12602": [
+[
+"0:00.0",
+"0:01.2",
+"Two ships left."
+]
+],
+"V:12616": [
+[
+"0:00.0",
+"0:01.2",
+"Two fighters left."
+]
+],
+"V:12629": [
+[
+"0:00.0",
+"0:01.2",
+"One ship left!"
+]
+],
+"V:12643": [
+[
+"0:00.0",
+"0:01.2",
+"One fighter left!"
+]
+],
+"V:12655": [
+[
+"0:00.0",
+"0:01.9",
+"Remaining enemy ships are retreating!"
+]
+],
+"V:12674": [
+[
+"0:00.0",
+"0:02.1",
+"The enemy is leaving the area."
+]
+],
+"V:12695": [
+[
+"0:00.0",
+"0:02.5",
+"Saving voyage log."
+]
+],
+"V:12718": [
+[
+"0:00.0",
+"0:02.8",
+"Voyage log saved."
+]
+],
+"V:12742": [
+[
+"0:00.0",
+"0:03.1",
+"Loading past voyage log."
+]
+],
+"V:12768": [
+[
+"0:00.0",
+"0:03.5",
+"Voyage log loaded."
+]
+],
+"V:12797": [
+[
+"0:00.0",
+"0:04.7",
+"Turning all interior monitors off."
+]
+],
+"V:12833": [
+[
+"0:00.0",
+"0:04.4",
+"Turning all interior monitors on."
+]
+],
+"V:12867": [
+[
+"0:00.0",
+"0:04.0",
+"Turning the ship's voice recorder off."
+]
+],
+"V:12899": [
+[
+"0:00.0",
+"0:04.1",
+"Turning the ship's voice recorder on."
+]
+],
+"V:12931": [
+[
+"0:00.0",
+"0:01.8",
+"Adjusting processing speed."
+]
+],
+"V:12950": [
+[
+"0:00.0",
+"0:01.2",
+"Piece of cake!"
+]
+],
+"V:12965": [
+[
+"0:00.0",
+"0:01.1",
+"Bingo!"
+]
+],
+"V:12976": [
+[
+"0:00.0",
+"0:01.2",
+"Take that!"
+]
+],
+"V:12989": [
+[
+"0:00.0",
+"0:01.2",
+"One down!"
+]
+],
+"V:13003": [
+[
+"0:00.0",
+"0:01.1",
+"Splash one!"
+]
+],
+"V:13014": [
+[
+"0:00.0",
+"0:01.0",
+"Next!"
+]
+],
+"V:13025": [
+[
+"0:00.0",
+"0:01.2",
+"Enemy down!"
+]
+],
+"V:13038": [
+[
+"0:00.0",
+"0:03.2",
+"One enemy down! All fighters, follow me!"
+]
+],
+"V:13066": [
+[
+"0:00.0",
+"0:01.2",
+"Too easy!"
+]
+],
+"V:13078": [
+[
+"0:00.0",
+"0:01.2",
+"Feel that!"
+]
+],
+"V:13090": [
+[
+"0:00.0",
+"0:01.1",
+"Drop dead!"
+]
+],
+"V:13101": [
+[
+"0:00.0",
+"0:01.1",
+"Yes!"
+]
+],
+"V:13111": [
+[
+"0:00.0",
+"0:01.2",
+"All right, got him!"
+]
+],
+"V:13125": [
+[
+"0:00.0",
+"0:01.2",
+"Got a hit!"
+]
+],
+"V:13138": [
+[
+"0:00.0",
+"0:01.2",
+"Hit!"
+]
+],
+"V:13149": [
+[
+"0:00.0",
+"0:01.2",
+"Locked on!"
+]
+]
+}
