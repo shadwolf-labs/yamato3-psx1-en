@@ -114,3 +114,6 @@ menus); then the first review: Jura prologue.
 **Next step**: gallery menu atlas; first battle screens; remaining DATA00 lists; Jura intro caption picture.
 - Gallery menu list + "Choose a title." in English (tools/gallerymenu.py, checked on screen). Header (映像集 and
   the Iscandar subtitle line) still Japanese. Current test disc: test_t4 (review 1 uses it).
+- Gallery list in full titles (user asked for half-size letters): new 6-pixel hand-drawn font, every title in its
+  own space; checked on screen (scrolled the whole list, picked a title: its movie plays). Disc test_t5 (review 1
+  now uses it; test_t4 to delete once the battle play-through that uses it ends).
