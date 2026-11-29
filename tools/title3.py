@@ -46,34 +46,45 @@ def pixel_offset(x, y):
     return VRM + IMG2[4] + y * IMG2[2] * 2 + x
 
 
-TOP = "SPACE BATTLESHIP YAMATO"               # small line above (user: the English series name was missing)
-TOP_ROWS = 11                                # rows of the logo area for it; the rest for TEXT
+LOGO_RAMP = [(56, 1), (64, 34), (72, 3), (88, 35), (96, 6), (96, 8), (104, 21), (120, 4), (120, 7), (128, 28),
+             (136, 9), (136, 13), (144, 5), (160, 10), (160, 15), (160, 18), (176, 2), (176, 24), (184, 14),
+             (184, 17), (200, 22), (200, 23), (200, 25), (200, 29), (232, 11), (232, 19), (256, 12), (256, 20),
+             (264, 27), (272, 30), (280, 16), (288, 36), (312, 26), (312, 33), (312, 37), (336, 32), (336, 39),
+             (360, 41), (368, 31), (400, 42), (408, 38), (432, 40), (432, 47), (456, 57), (464, 44), (477, 48),
+             (496, 43), (504, 62), (512, 45), (538, 56), (552, 46), (560, 53), (568, 49), (592, 50), (592, 59),
+             (616, 61), (632, 51), (640, 60), (656, 54), (669, 52), (680, 55), (712, 58)]
+LOGO_OUTLINE = 63
+TOP = "SPACE BATTLESHIP YAMATO"               # the series name, bigger than TEXT (user request)
+TOP_ROWS = 22                                # rows of the logo area for TOP; the rest for TEXT
+TEXT_W = 150                                 # TEXT kept narrower than TOP (smaller letters)
+CONDENSED = os.path.join(HERE, "fonts", "CabinCondensed-Bold.ttf")   # SIL Open Font License (Windows copy)
+SS = 4                                       # drawn 4x larger, then scaled down: smooth edges
 
 
 def _fit(text, path, w, h):
     from PIL import ImageFont
-    size = h
+    size = h * SS * 2
     while True:
         f = ImageFont.truetype(path, size)
         box = f.getbbox(text)
-        if box[2] - box[0] <= w - 2 and box[3] - box[1] <= h - 2:
-            return f, box, size
+        if box[2] - box[0] <= (w - 2) * SS and box[3] - box[1] <= (h - 2) * SS:
+            return f, box, size // SS
         size -= 1
 
 
 def render(w, h):
-    """Greyscale (0-255) of the English title fitted into w x h: TOP in small capitals, TEXT below."""
+    """Greyscale (0-255) of the logo text fitted into w x h: TOP (condensed capitals), TEXT below (serif)."""
     from PIL import Image, ImageDraw
-    im = Image.new("L", (w, h), 0)
+    im = Image.new("L", (w * SS, h * SS), 0)
     dr = ImageDraw.Draw(im)
-    f, box, _ = _fit(TOP, SANS, w, TOP_ROWS)
+    f, box, _ = _fit(TOP, CONDENSED, w, TOP_ROWS)
     tw, th = box[2] - box[0], box[3] - box[1]
-    dr.text(((w - tw) // 2 - box[0], (TOP_ROWS - th) // 2 - box[1]), TOP, font=f, fill=255)
-    h2 = h - TOP_ROWS - 1
-    f, box, size = _fit(TEXT, SERIF, w, h2)
+    dr.text(((w * SS - tw) // 2 - box[0], (TOP_ROWS * SS - th) // 2 - box[1]), TOP, font=f, fill=255)
+    h2 = h - TOP_ROWS
+    f, box, size = _fit(TEXT, SERIF, TEXT_W, h2)
     tw, th = box[2] - box[0], box[3] - box[1]
-    dr.text(((w - tw) // 2 - box[0], TOP_ROWS + 1 + (h2 - th) // 2 - box[1]), TEXT, font=f, fill=255)
-    return im, size
+    dr.text(((w * SS - tw) // 2 - box[0], TOP_ROWS * SS + (h2 * SS - th) // 2 - box[1]), TEXT, font=f, fill=255)
+    return im.resize((w, h), Image.LANCZOS), size
 
 
 IMG4 = (0, 256, 64, 252, 185304)            # 4-bit: copyright, menu words, button bars, subtitle slices
@@ -117,13 +128,22 @@ def patch(data00):
     # 1. logo
     x0, y0, x1, y1 = LOGO
     pal = palette(d, 1216)
-    used = sorted({d[pixel_offset(x, y)] for y in range(y0, y1) for x in range(x0, x1)} - {0},
-                  key=lambda i: lum(pal[i]))
+    # colours measured on the original title screen (captures/b0, texels aligned to the screenshot): screen
+    # brightness (r+g+b) of each index the old logo used; 1..62 = dim -> bright cream, 63 = the dark outline
+    ramp = sorted((b, i) for b, i in LOGO_RAMP)
     im, size = render(x1 - x0, y1 - y0)
+    w, h = x1 - x0, y1 - y0
+    ink = lambda x, y: 0 <= x < w and 0 <= y < h and im.getpixel((x, y)) >= 96
     for y in range(y0, y1):
         for x in range(x0, x1):
             g = im.getpixel((x - x0, y - y0))
-            d[pixel_offset(x, y)] = 0 if g < 24 else used[min(len(used) - 1, g * len(used) // 256)]
+            if g >= 40:
+                v = min(ramp, key=lambda e: abs(e[0] - 760 * g / 255))[1]
+            elif any(ink(x - x0 + a, y - y0 + b) for a in (-1, 0, 1) for b in (-1, 0, 1)):
+                v = LOGO_OUTLINE
+            else:
+                v = 0
+            d[pixel_offset(x, y)] = v
     # 2. subtitle lines (4-bit, palette 1129: cyan, its entries not in brightness order)
     p29 = palette(d, 1129)
     ramp = sorted(range(1, 16), key=lambda i: lum(p29[i]))
