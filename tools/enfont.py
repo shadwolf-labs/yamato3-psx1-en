@@ -24,8 +24,8 @@ JSON = os.path.join(HERE, "fonts", "enfont.json")
 UPPER = [g for g in range(198, 225) if g != 219]   # A-Z (219 is a junk cell)
 LOWER = [g for g in range(225, 252) if g != 241]   # a-z (241 junk)
 # Placeholder boxes in this game's font (Game 3): 18-20, 258-262, 754-768, 805-812 (712-724 hold kanji here)
-FREE = [18, 19, 20, 258, 259, 260, 261, 262] + list(range(754, 767))
-EXTRA = ".,'\"!?-:;()0123456789"
+FREE = [18, 19, 20, 258, 259, 260, 261, 262] + list(range(754, 769)) + list(range(805, 813))
+EXTRA = ".,'\"!?-:;()0123456789%+&*"
 SPACE = 3          # width of a space in pixels
 GAP = 1            # pixels between letters (shadow column)
 

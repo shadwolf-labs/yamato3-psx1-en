@@ -1,0 +1,652 @@
+# DATA00 menus/system/battle text, keyed by the Japanese exactly as in work/script_ja.txt (JAPANESE<TAB>English).
+# "/" = new line (no more lines than the Japanese); {x=N} = next letter at x = N (gaps the game fills with numbers,
+# Yes/No choice positions). Terms: Iscandar glossary (Black Tigers, Cosmo Zero, shock cannons, pulse lasers, sick
+# bay, machine shop, AA guns, ground combat, Domel, Hiss, Gantz, Korsak).
+# --- save data maker / memory card
+－－－	---
+戦略	Strategy
+白兵戦	Ground
+開始	Start
+メモリーカード差込口１/メモリーカード差込口２	MEMORY CARD slot 1/MEMORY CARD slot 2
+－－－－－－－－－－－－	------------
+サイレンの星	Siren Planet
+地球－火星間防衛圏	Earth-Mars Defense Zone
+火星－木星間小惑星帯	Mars-Jupiter Asteroid Belt
+太陽系最外周宙域	Outer Solar System
+小犬座プロキオン宙域	Procyon (Canis Minor)
+双子座ポルックス宙域	Pollux (Gemini)
+双子座カストル宙域	Castor (Gemini)
+大宇宙気流帯	Great Space Current
+宇宙気流帯出口	Space Current Exit
+アルデバラン宙域	Aldebaran Space
+牡牛座の２つの海峡	Taurus Twin Straits
+ヒアデス・灯台星系	Hyades Lighthouse Stars
+テレザート宙域	Telezart Space
+カイパーベルト	Kuiper Belt
+第１１番惑星近海	Off the 11th Planet
+海王星～天王星軌道	Neptune-Uranus Orbit
+土星圏・フェーベ軌道	Saturn: Phoebe Orbit
+土星近海・絶対防衛圏	Saturn: Last Defense Line
+木星圏・ガニメデ近海	Jupiter: off Ganymede
+地球圏・対都市帝国戦	Earth: vs. City Empire
+地球圏・最後の戦い	Earth: The Last Battle
+空きブロックが足りません	Not enough free blocks
+他のゲームが使用してます	Used by another game
+サルガッソー	Sargasso
+データが壊れています	Data is damaged
+メモリーカードをチェック中です。	Checking the memory card.
+メモリーカードを正しく認識でき/ませんでした。	The memory card could not/be read correctly.
+メモリーカードが差込口１に挿入/されていません。	There is no memory card/in MEMORY CARD slot 1.
+挿入されているメモリーカードは/フォーマットされていません。	The memory card inserted/is not formatted.
+メモリーカードを入れ替えて下さい。	Change the memory card.
+メモリーカードが差込口２に挿入/されていません。	There is no memory card/in MEMORY CARD slot 2.
+M０６	M06
+M０７	M07
+M０８	M08
+M０９	M09
+M１０	M10
+セーブデータがありません。	There is no save data.
+ロードに失敗しました。	Loading failed.
+セーブデータが壊れています。	The save data is damaged.
+M１４	M14
+メモリーカードからセーブデータを/読み込みます。	Loading save data/from the memory card.
+セーブデータの読み込みが終了/しました。	The save data has/been loaded.
+M１８	M18
+M１９	M19
+どれをロードしますか？	Load which one?
+メモリーカード・コントローラ等の/抜き差しをしないで下さい。	Don't remove or insert a/memory card or controller.
+メモリーカードが抜かれました。	Memory card removed.
+メモリーカードからセーブデータを/読み込み中です。	Loading save data from/the memory card.
+ロードしますか？/YesNo	Load?/{x=2}Yes{x=68}No
+YesNo	{x=2}Yes{x=68}No
+地球圏	Earth
+カイパーベルト（劇場版）	Kuiper Belt (Movie)
+第１１番惑星近海（劇場版）	Off the 11th Planet (Movie)
+海王星～天王星軌道（劇場版）	Neptune-Uranus Orbit (Movie)
+土星圏・フェーベ軌道（劇場版）	Saturn: Phoebe Orbit (Movie)
+土星近海・絶対防衛圏（劇場版）	Saturn: Last Defense (Movie)
+木星圏・ガニメデ近海（劇場版）	Jupiter: Ganymede (Movie)
+地球圏・対都市帝国戦（劇場版）	Earth: vs. City Empire (Movie)
+地球圏・最後の戦い（劇場版）	Earth: Last Battle (Movie)
+白兵戦…第１１番惑星	Ground: 11th Planet
+白兵戦…工場要塞	Ground: Factory Fortress
+白兵戦…テレザート星（劇場版）	Ground: Telezart (Movie)
+白兵戦…デスラー艦（劇場版）	Ground: Dessler's Ship (Movie)
+白兵戦…彗星帝国内部（劇場版）	Ground: Comet Empire (Movie)
+ヤマト２白兵戦０５	Yamato 2 Ground 05
+外宇宙の苦難……………０２面開始	Trials of Deep Space...Stage 02
+銀河系脱出………………０３面開始	Leaving the Galaxy......Stage 03
+時か命か…………………０４面開始	Time or Life.................Stage 04
+命懸けの脱出……………０５面開始	Desperate Escape........Stage 05
+老いた星団………………０６面開始	The Old Cluster............Stage 06
+銀河侵攻作戦司令基地…０７面開始	Invasion HQ....................Stage 07
+勇将ドメルとの決着……０８面開始	Domel Showdown.......Stage 08
+遥かなる星………………０９面開始	The Faraway Planet.....Stage 09
+遥かなる星…………ガミラス星手前	Faraway Planet...near Gamilas
+火星での訓練…………………白兵戦	Training on Mars.........Ground
+氷の墓標・タイタン…………白兵戦	Titan, Icy Grave............Ground
+冥王星基地爆破………………白兵戦	Pluto Base Blast...........Ground
+コルサック艦内………………白兵戦	Aboard Korsak's Ship...Ground
+強襲艦・ヤマト艦内…………白兵戦	Yamato Boarded.............Ground
+正体不明の幽霊船……………白兵戦	The Ghost Ship..............Ground
+灼熱の星・ザラス星…………白兵戦	Zaras, Burning Planet...Ground
+マグネトロンウェーブ要塞…白兵戦	Magnetron Fortress.....Ground
+ドリルミサイル………………白兵戦	The Drill Missile...........Ground
+ドメル艦特攻・ヤマト艦内…白兵戦	Domel's Attack..............Ground
+ガミラス工場要塞……………白兵戦	Gamilas Factory............Ground
+デスラー戦・ヤマト艦内……白兵戦	Dessler on Yamato.........Ground
+セーブしますか？	Save?
+セーブするデータを選択して下さい。	Choose the data to save.
+空き容量が足りません。	Not enough free space.
+セーブデータの書き込みが終了/しました。	The save data has/been written.
+空きブロックがたりません。	Not enough free blocks.
+１つのメモリーカード内に、２つの/『宇宙戦艦ヤマト/～遥かなる星イスカンダル～』/データは書き込めません。	One memory card cannot hold/two sets of "Space Battleship/Yamato: The Faraway Planet/Iscandar" data.
+メモリーカードをメモリーカード/差込口１に差し、選択して下さい。	Insert a card in MEMORY CARD/slot 1 and choose.
+セーブデータを選択して下さい。	Choose the save data.
+ファイルナンバーを選択して下さい。	Choose a file number.
+フォーマットしますか？	Format?
+フォーマット中です。	Formatting.
+カイパーベルト（TV版）	Kuiper Belt (TV)
+第１１番惑星近海（TV版）	Off the 11th Planet (TV)
+海王星～天王星軌道（TV版）	Neptune-Uranus Orbit (TV)
+土星圏・フェーベ軌道（TV版）	Saturn: Phoebe Orbit (TV)
+土星近海・絶対防衛圏（TV版）	Saturn: Last Defense (TV)
+木星圏・ガニメデ近海（TV版）	Jupiter: Ganymede (TV)
+地球圏・対都市帝国戦（TV版）	Earth: vs. City Empire (TV)
+地球圏・最後の戦い（TV版）	Earth: Last Battle (TV)
+白兵戦…テレザート星（TV版）	Ground: Telezart (TV)
+白兵戦…デスラー艦（TV版）	Ground: Dessler's Ship (TV)
+白兵戦…彗星帝国内部（TV版）	Ground: Comet Empire (TV)
+セーブに失敗しました。	Saving failed.
+フォーマットが終了しました。	Formatting is complete.
+フォーマットに失敗しました。	Formatting failed.
+# --- battle: weapons, crew, ships
+第一主砲	Main Gun 1
+第二主砲	Main Gun 2
+第三主砲	Main Gun 3
+第一副砲	Sec. Gun 1
+第二副砲	Sec. Gun 2
+一斉射撃	Full Salvo
+クルー移動	Move Crew
+クルー移動しますか？/YesNo	Move the crew?/{x=2}Yes{x=68}No
+決定しますか？/YesNo	Confirm?/{x=2}Yes{x=68}No
+古代進	Susumu Kodai
+島大介	Daisuke Shima
+森雪	Yuki Mori
+真田志朗	Shiro Sanada
+相原義一	Yoshikazu Aihara
+南部康雄	Yasuo Nanbu
+太田健二郎	Kenjiro Ota
+徳川彦左衛門	Hikozaemon Tokugawa
+斎藤始	Hajime Saito
+加藤三郎	Saburo Kato
+山本明	Akira Yamamoto
+佐渡酒造	Sakezo Sado
+新米俵太	Hyota Shinmai
+アナライザー	Analyzer
+宇宙戦艦ヤマト	Space Battleship Yamato
+艦隊旗艦アンドロメダ	Flagship Andromeda
+防衛軍主力戦艦	EDF Battleship
+防衛軍巡洋艦	EDF Cruiser
+防衛軍突撃駆逐艦	EDF Assault Destroyer
+輸送艦	Transport
+パトロール艦うずしお	Patrol Ship Uzushio
+戦闘空母まつしま	Battle Carrier Matsushima
+ブラックタイガー/号機	Black Tiger/{x=12}
+零式宇宙艦上戦闘機	Type Zero Space Fighter
+シームレス装甲戦闘機	Seamless Armored Fighter
+ブラックタイガー隊/号機	Black Tiger Squad/{x=12}
+巡洋艦すくね	Cruiser Sukune
+斎藤コスモタイガー	Saito's Cosmo Tiger
+戦艦さつま	Battleship Satsuma
+ヤマト乗組員一同	The Yamato's Crew
+三木幹夫	Mikio Miki
+地球防衛軍士官	EDF Officer
+土方竜	Ryu Hijikata
+参謀長	Chief of Staff
+ガニメデ基地士官	Ganymede Base Officer
+ブラックタイガー隊員	Black Tiger Pilot
+デストロイヤー艦	Destroyer
+三段空母A	Triple-Deck Carrier A
+三段空母B	Triple-Deck Carrier B
+旗艦級戦艦	Flagship-Class Battleship
+ガミラス戦闘機	Gamilas Fighter
+ガミラス爆撃機	Gamilas Bomber
+長距離ミサイル	Long-Range Missile
+大戦艦	Battleship
+ミサイル艦	Missile Ship
+デスラー艦	Dessler's Ship
+高速中型空母	Fast Medium Carrier
+潜宙艦	Space Submarine
+高速駆逐艦	Fast Destroyer
+艦隊旗艦メダルーザ	Flagship Medaluza
+潜宙戦艦グラビート	Space Sub-Battleship Gravito
+デスバテーター/号機	Death Batator/{x=12}
+イーターⅡ迎撃戦闘機/号機	Eater II Interceptor/{x=12}
+パラノイア/号機	Paranoia/{x=12}
+ガミラス急降下爆撃機/号機	Gamilas Dive Bomber/{x=12}
+破滅ミサイル	Doom Missile
+対艦爆撃機/号機	Anti-Ship Bomber/{x=12}
+エースイーターⅡ	Ace Eater II
+アルデバランの火球	Fireball of Aldebaran
+巡洋艦	Cruiser
+ミサイルステーション	Missile Station
+長距離迎撃ミサイル	Long-Range Interceptor
+カモフラージュ砲台	Camouflaged Battery
+巨大光子砲要塞	Giant Photon Fortress
+長距離追尾ミサイル	Long-Range Homing Missile
+高速中型空母エウレカ	Fast Carrier Eureka
+ゴーランド艦	Gorland's Ship
+大戦艦改	Battleship Mk. II
+高速駆逐艦改	Fast Destroyer Mk. II
+巡洋艦改	Cruiser Mk. II
+潜宙戦艦	Space Sub-Battleship
+白色彗星帝国都市	White Comet Empire City
+地球駆逐艦	Earth Destroyer
+無人	Unmanned
+－－	--
+前衛艦隊司令・ナスカ	Vanguard Cmdr. Nazca
+艦隊司令・バルゼー	Fleet Cmdr. Balzey
+ガミラス総統デスラー	Gamilas Leader Dessler
+ガミラス軍兵士	Gamilas Soldier
+ゴーランド	Gorland
+月基地士官	Moon Base Officer
+強制帰艦	Recall
+我に続け	Follow Me
+援護	Cover
+SOS	SOS
+右舷哨戒	Patrol Right
+左舷哨戒	Patrol Left
+前方哨戒	Patrol Ahead
+後方哨戒	Patrol Rear
+マーク哨戒	Patrol Mark
+撤退	Retreat
+砲撃	Fire
+突撃	Charge
+移動	Move
+待機	Stand By
+帰艦	Return
+交戦受諾	Accept
+イベント	Event
+通信圏維持	Keep in Range
+# --- map info and mission titles
+名称：大アステロイド/効果：艦船進入不可	Name: Large Asteroid/Effect: Ships can't enter
+名称：小アステロイド/効果：艦船進入時ダメージ	Name: Small Asteroids/Effect: Damage on entry
+名称：宇宙気流/効果：逆進不可/停止時強制流動	Name: Space Current/Effect: No reversing/Drifts when stopped
+名称：サイレンの星/効果：精神投影波発信源	Name: Siren Planet/Effect: Sends mind waves
+名称：恒星/効果：進入不可	Name: Star/Effect: Can't enter
+名称：テレザート星系・第２惑星/効果：光学測定可能	Name: Telezart 2nd Planet/Effect: Optical scan possible
+名称：テレザート星系・第３惑星/効果：光学測定可能	Name: Telezart 3rd Planet/Effect: Optical scan possible
+名称：第４惑星・テレザート星/効果：無し	Name: 4th Planet, Telezart/Effect: None
+名称：高濃度腐食性ガス/効果：進入時ダメージ	Name: Dense Corrosive Gas/Effect: Damage on entry
+タイトル：敵艦隊を撃破せよ/成功条件：敵艦隊の撃破	Title: Destroy the Enemy Fleet/Goal: Destroy the enemy fleet
+タイトル：ミサイルを破壊せよ/成功条件：サイレンの星へ向うミサイルを/着弾前に破壊せよ	Title: Destroy the Missile/Goal: Destroy the missile heading for/the Siren Planet before it hits
+タイトル：ミサイルやっつけろ/成功条件：ミサイルをやっつけるか/ジュラ星にミサイル到達	Title: Get That Missile/Goal: Get the missile, or it/reaches Jura's planet
+# --- ship management
+戦闘班	Combat
+通信班	Comms
+その他	Other
+技術班	Tech
+航行班	Navigation
+艦砲射撃	Gunnery
+波動砲	Wave-Motion Gun
+クルー	Crew
+通信	Comms
+宇宙地図	Space Map
+一日待機	Rest a Day
+修理	Repair
+生産	Produce
+航路設定	Set Course
+ワープ	Warp
+古代	Kodai
+南部	Nanbu
+加藤	Kato
+山本	Yamamoto
+相原	Aihara
+森	Yuki
+徳川	Tokugawa
+佐渡	Sado
+斎藤	Saito
+ヤマト	Yamato
+艦載機	Fighters
+真田	Sanada
+新米	Shinmai
+島	Shima
+太田	Ota
+出撃	Launch
+ロード	Load
+セーブ	Save
+オプション	Options
+エネルギーが１００％を超えている。	Energy is over 100%.
+古代を第一艦橋に配置している。/波動砲の損傷率が９０％未満になっている。/波動砲ストックが残っている。/ヤマトが停拍している。	Kodai is on the first bridge./Wave-Motion Gun damage under 90%./A Wave-Motion Gun charge is left./The Yamato is stopped.
+相原を中央コンピュータ室に配置している。/または、第一艦橋に配置していて/通信範囲内に味方か敵がいる。	Aihara is in the central computer room,/or on the first bridge with an ally/or enemy within comms range.
+徳川が治療中でない。/出力強制UPをしていない。	Tokugawa is not in treatment./No forced power boost yet.
+ヤマトの周囲３HEXに敵がいない。/ヤマトが停拍している。	No enemy within 3 HEX./The Yamato is stopped.
+修理を開始すると生産指定は解除されます。	Repairs cancel the production order.
+真田が治療中でない。/機械工作室の損傷率が９０％未満になっている。/生産を開始すると修理指定は解除されます。	Sanada is not in treatment./Machine shop damage under 90%./Production cancels repair orders.
+島を第一艦橋に配置している。/エネルギーが１２０％以上になっている。/ヤマトが停拍している。	Shima is on the first bridge./Energy is 120% or more./The Yamato is stopped.
+使用条件	Needs
+第一艦橋	First Bridge
+艦砲制御室	Gun Control
+対空機銃室	AA Gun Room
+第二艦橋緊急操舵席	2nd Bridge Helm
+中央コンピュータ室	Central Computer
+医務室	Sick Bay
+機械工作室	Machine Shop
+波動エンジン機関室	Engine Room
+個室	Quarters
+パイロット室	Pilots' Room
+出撃中	Launched
+治療中	In Treatment
+HELP	HELP
+主砲・副砲の攻撃力が上がりま	Main & sec. gun attack up
+対空機銃の攻撃力が上がりま	AA gun attack up
+対空機銃の攻撃力が上がり/主砲・副砲の攻撃力が元に戻りま	AA gun attack up/Main & sec. gun attack normal
+主砲・副砲の攻撃力が元に戻りま	Main & sec. gun attack normal
+主砲・副砲の攻撃力が上がり/対空機銃の攻撃力が元に戻りま	Main & sec. gun attack up/AA gun attack normal
+対空機銃の攻撃力が元に戻りま	AA gun attack normal
+ヤマトの旋回速度が上がりま	Turning speed up
+ヤマトの旋回速度が元に戻りま	Turning speed normal
+通信範囲が広がりま	Comms range up
+クルーの治療速度が１．５倍になりま	Crew healing x1.5
+クルーの治療速度が１．５倍になり/通信範囲が元に戻りま	Crew healing x1.5/Comms range normal
+通信範囲が元に戻りま	Comms range normal
+通信範囲が広がり/クルーの治療速度が元に戻りま	Comms range up/Crew healing normal
+クルーの治療速度が元に戻りま	Crew healing normal
+弾薬に加え/アイテムが生産できるようになりま	Items as well as ammo/can now be produced
+アイテムが生産できなくなりま	Items can't be produced
+通信で要請・探信が/使用できるようになりま	Comms orders and sonar/now available
+通信で要請・探信が/使用できなくなりま	Comms orders and/sonar unavailable
+主砲・副砲の命中率が上がりま	Main & sec. gun aim up
+対空機銃の命中率が上がりま	AA gun aim up
+対空機銃の命中率が上がり/主砲・副砲の命中率が元に戻りま	AA gun aim up/Main & sec. gun aim normal
+主砲・副砲の命中率が元に戻りま	Main & sec. gun aim normal
+主砲・副砲の命中率が上がり/対空機銃の命中率が元に戻りま	Main & sec. gun aim up/AA gun aim normal
+対空機銃の命中率が元に戻りま	AA gun aim normal
+ヤマトの航行速度が上がりま	Sailing speed up
+ヤマトの航行速度が元に戻りま	Sailing speed normal
+エネルギーの回復速度が上がりま	Energy recovery up
+エネルギーの回復速度が元に戻りま	Energy recovery normal
+クルーの治療速度が２倍になりま	Crew healing x2
+修理速度が上がりま	Repair speed up
+修理速度が元に戻りま	Repair speed normal
+す。	.
+した。	.
+/弾薬は生産できます。	/Ammo can still be made.
+クルーの治療速度が３倍になりま	Crew healing x3
+クルーの治療速度が３倍になり/通信範囲が元に戻りま	Crew healing x3/Comms range normal
+通信範囲が広がり/クルーの治療速度が２倍になりま	Comms range up/Crew healing x2
+あとマス	{x=48}left
+BT１番隊	BT Squad 1
+BT２番隊	BT Squad 2
+BT３番隊	BT Squad 3
+コスモゼロ	Cosmo Zero
+シームレス機	Seamless
+ブラックゼロ	Black Zero
+出撃しますか？/YesNo	Launch?/{x=2}Yes{x=68}No
+味方艦	Ally Ship
+ヤマト艦載機	Yamato Fighter
+味方艦載機	Ally Fighter
+通信コマンド	Comms
+援護要請	Cover Me
+ヤマト右舷	Yamato Right
+ヤマト左舷	Yamato Left
+ヤマト前方	Yamato Fore
+ヤマト後方	Yamato Rear
+マーク地点	Marked Point
+撤退要請	Retreat
+砲撃要請	Fire
+突撃要請	Charge
+移動要請	Move
+待機要請	Stand By
+宣戦布告	Challenge
+探信	Sonar
+哨戒	Patrol
+要請	Order
+味方に各要請を出します。	Give orders to allies.
+偵察させます。	Send to scout.
+味方艦をヤマトの後に続かせます。	Allies follow the Yamato.
+援護を要請します。	Ask for cover.
+救援を要請します。	Call for rescue.
+ヤマトの右舷を偵察させます。	Scout to the Yamato's right.
+ヤマトの左舷を偵察させます。	Scout to the Yamato's left.
+ヤマトの前方を偵察させます。	Scout ahead of the Yamato.
+ヤマトの後方を偵察させます。	Scout behind the Yamato.
+マーク地点を偵察させます。	Scout the marked point.
+撤退を要請します。	Order a retreat.
+砲撃を要請します。	Order them to fire.
+突撃を要請します。	Order a charge.
+移動を要請します。	Order them to move.
+待機を要請します。	Order them to stand by.
+ヤマトに帰艦させます。	Return to the Yamato.
+敵に通信者を狙わせます。	Enemy targets the caller.
+味方がいないので通信できません。	No allies to contact.
+敵がいないので通信できません。	No enemies to contact.
+相原が中央コンピュータ室にいないので/通信できません。	Aihara is not in the central computer/room, so comms are not possible.
+HPが３０％より多いので/通信できません。	HP is over 30%, so no/comms are possible.
+味方艦がいないので通信できません。	No ally ships to contact.
+HEXを選択してください。	Choose a HEX.
+味方を選択してください。	Choose an ally.
+敵を選択してください。	Choose an enemy.
+味方艦を選択してください。	Choose an ally ship.
+探信するHEXまたは通信したい味方を/選択してください。	Choose a HEX to sonar or an ally/to contact.
+使用できる通信コマンドがありません。	No comms commands available.
+艦載機クルーのHP低下により/強制帰艦中なので通信できません。	Fighter crew HP low: recalled./No comms possible.
+# --- weapons and items
+艦底部垂直発射爆雷	Keel Depth Charges
+多弾頭攻撃宇宙魚雷	Multi-Warhead Torpedoes
+垂直軸長射程ミサイル	Vertical Long-Range Missiles
+緊急修理ユニットα	Repair Unit Alpha
+緊急修理ユニットβ	Repair Unit Beta
+波動エネルギーパック	Wave Energy Pack
+波動エネルギー増幅器	Wave Energy Amplifier
+ミサイル	Missile
+強化対艦ミサイル	Heavy Anti-Ship Missile
+誘導ビーコン	Guide Beacon
+エクストラブースター	Extra Booster
+広域衝撃波ミサイル	Wide Shock Wave Missile
+電磁チャフ散布装置	EM Chaff Dispenser
+閃光弾	Flash Shell
+反重力感応機	Anti-Gravity Sensor
+空間磁力メッキ	Space Magnetic Plating
+空間爆雷です。生産レベル：１/ヤマトの底部から発射されます。	Space depth charges. Level 1./Fired from the Yamato's keel.
+宇宙魚雷です。生産レベル：１/ヤマトの前後部から発射されます。	Space torpedoes. Level 1./Fired from the bow and stern.
+煙突ミサイルです。生産レベル：１/ヤマトの煙突から発射されます。	Funnel missiles. Level 1./Fired from the funnel.
+１/艦のダメージを５０％回復させます。	1/Repairs 50% of ship damage.
+５/艦のダメージを完全回復させます。	5/Repairs all ship damage.
+１/エネルギーを５０％回復させます。	1/Restores 50% of energy.
+５/エネルギーを完全回復させます。	5/Restores all energy.
+２/射程は短いですが威力が強いです。	2/Short range, but powerful.
+２/敵がリーダーを狙うようになります。	2/Enemies target the leader.
+３/一定時間、リーダーの性能が上がります。	3/The leader performs better for a while.
+４/リーダーから一定距離内の敵に/ダメージを与えます。	4/Damages enemies near/the leader.
+２/一定時間、ミサイルの誘導を無効にします。/こちらのミサイルの誘導も無効になります。	2/Jams missile guidance for a while./Our own missiles are jammed too.
+５/一定時間、敵が砲撃を行わなくなります。	5/Enemies stop firing for a while.
+６/敵が放つミサイルを完全に防ぎます。/小アステロイド帯の中でのみ使用できます。	6/Stops all enemy missiles./Only usable among small asteroids.
+６/敵の砲雷撃を無力化します。	6/Neutralizes enemy fire.
+艦用アイテムです。生産レベル：	Ship item. Production level:
+艦載機用アイテムです。生産レベル：	Fighter item. Production level:
+／	:
+# --- damage reports
+対空機銃	AA Guns
+艦首宇宙魚雷	Bow Torpedoes
+艦尾宇宙魚雷	Stern Torpedoes
+煙突ミサイル	Funnel Missiles
+底部空間爆雷	Keel Depth Charges
+波動エンジン	Wave-Motion Engine
+艦載機射出口	Fighter Launcher
+ヤマト艦体	Yamato Hull
+三連装４６糎衝撃波砲	46cm Triple Shock Cannons
+三連装２０糎衝撃波砲	20cm Triple Shock Cannons
+パルスレーザー機銃群	Pulse Laser Guns
+タキオン波動推進機関	Tachyon Wave Engine
+機械制御大工作室	Machine Shop
+後部艦載機射出口	Rear Fighter Launcher
+タキオン波動収束砲	Tachyon Wave-Motion Gun
+宇宙戦艦ヤマト・艦体	Space Battleship Yamato: Hull
+修理箇所指定	Repair Where
+損傷／	Damage:
+状態／	Status:
+正常動作中	Working
+命中率低下	Aim Down
+連射速度低下	Fire Rate Down
+射程距離低下	Range Down
+使用不能	Out of Order
+エネルギー/出力低下	Energy/Output Down
+エネルギー/出力大幅低下	Energy/Output Way Down
+生産速度低下	Production Down
+アイテムの/生産不能	No Item/Production
+全生産不能	No Production
+カタパルト/使用不能	Catapult/Out of Order
+艦載機/出撃不可	Fighters/Can't Launch
+軽度の損傷	Light Damage
+重度の損傷	Heavy Damage
+大破状態	Crippled
+修理しますか？/YesNo	Repair?/{x=2}Yes{x=68}No
+２号機	No. 2
+３号機	No. 3
+４号機	No. 4
+５号機	No. 5
+１号機：加藤	No. 1: Kato
+１号機：山本	No. 1: Yamamoto
+１号機：古代	No. 1: Kodai
+古代機	Kodai
+加藤／山本機	Kato & Yamamoto
+離脱しますか？/YesNo	Withdraw?/{x=2}Yes{x=68}No
+初期状態に戻しますか？/YesNo	Reset to the start?/{x=2}Yes{x=68}No
+デスバテーター	Death Batator
+イーターⅡ迎撃戦闘機	Eater II Interceptor
+パラノイア	Paranoia
+ガミラス急降下爆撃機	Gamilas Dive Bomber
+対艦爆撃機	Anti-Ship Bomber
+殲滅戦艦アスタロス	Annihilator Astaroth
+アイテム指定	Choose Item
+艦のダメージを５０％回復させます。	Repairs 50% of ship damage.
+艦のダメージを完全回復させます。	Repairs all ship damage.
+エネルギーを５０％回復させます。	Restores 50% of energy.
+エネルギーを完全回復させます。	Restores all energy.
+一定時間、ミサイルの誘導を無効にします。/こちらのミサイルの誘導も無効になります。	Jams missile guidance for a while./Our own missiles are jammed too.
+一定時間、敵が砲雷撃を行わなくなります。	Enemies stop firing for a while.
+敵が放つミサイルを完全に防ぎます。/小アステロイド帯の中でのみ使用できます。	Stops all enemy missiles./Only usable among small asteroids.
+敵の砲雷撃を無力化します。	Neutralizes enemy fire.
+艦底部垂直投下爆雷	Keel Depth Charges
+武器指定	Choose Weapon
+残弾／	Ammo:
+１号機	No. 1
+標準装備のミサイルです。/射程は長いですが威力が弱いです。	Standard missile./Long range, but weak.
+生産によって装備されるミサイルです。/射程は短いですが威力が強いです。	A missile you produce./Short range, but powerful.
+敵がリーダーを狙うようになります。	Enemies target the leader.
+一定時間、リーダーのスピード、/旋回性能が上がります。	The leader moves and turns/faster for a while.
+リーダーから一定距離内の敵に/ダメージを与えます。	Damages enemies within range/of the leader.
+白兵隊編成	Ground Team
+武器：	Arms:
+コスモガン/手榴弾	Cosmo Gun/Grenade
+コスモガン/ショットガン	Cosmo Gun/Shotgun
+コスモガン/H型爆弾	Cosmo Gun/H-Bomb
+コスモガン/格闘	Cosmo Gun/Melee
+コスモガン/緊急蘇生装置	Cosmo Gun/Reviver
+# --- memory card (Jura chapter)
+挿入されているメモリーカードを/フォーマットしてもいいですか？	Format the memory card/that is inserted?
+メモリーカードをフォーマット/します。	Formatting the/memory card.
+メモリーカードのフォーマットが/完了しました。	The memory card has/been formatted.
+メモリーカードのフォーマットが/できませんでした。	The memory card could/not be formatted.
+フォーマットは必要ありませんで/した。	No formatting/was needed.
+セーブ可能な空きブロックがあり/ません。	There are no free/blocks to save to.
+メモリーカードにセーブデータを/書き込みます。	Writing save data to/the memory card.
+上書きしますか？/YesNo	Overwrite?/{x=2}Yes{x=68}No
+どこにセーブしますか？	Save where?
+セーブを終了してもいいですか？	Finish saving?
+これはマップ開始セーブデータです。/上書きしてもいいですか？	This is map-start save data./Overwrite it?
+セーブしますか？/YesNo	Save?/{x=2}Yes{x=68}No
+# --- rewards after a map
+戦闘班に/加藤三郎が加わりました。	Saburo Kato has joined/the combat group.
+戦闘班に/山本明が加わりました。	Akira Yamamoto has joined/the combat group.
+『コスモタイガー１番隊』が/出撃可能になりました。	"Cosmo Tiger Squad 1"/can now launch.
+『コスモタイガー２番隊』が/出撃可能になりました。	"Cosmo Tiger Squad 2"/can now launch.
+『コスモタイガー３番隊』が/出撃可能になりました。	"Cosmo Tiger Squad 3"/can now launch.
+『コスモゼロ』が/出撃可能になりました。	The "Cosmo Zero"/can now launch.
+通信班に/森雪が加わりました。	Yuki Mori has joined/the comms group.
+技術班に/新米俵太が加わりました。	Hyota Shinmai has joined/the tech group.
+その他に/斎藤始が加わりました。	Hajime Saito has joined/as other crew.
+ヤマトのHPが/１０％上昇しました。	The Yamato's HP/went up 10%.
+ヤマトのHPが/２０％上昇しました。	The Yamato's HP/went up 20%.
+アイテム・弾薬の/生産速度が上昇しました。	Item and ammo production/is now faster.
+クルーの治療速度が上昇しました。	Crew now heal faster.
+『多弾頭攻撃宇宙魚雷』の/攻撃力が１０％上昇しました。	"Multi-Warhead Torpedoes"/attack went up 10%.
+『多弾頭攻撃宇宙魚雷』の/攻撃力が２０％上昇しました。	"Multi-Warhead Torpedoes"/attack went up 20%.
+『多弾頭攻撃宇宙魚雷』の/攻撃力が４０％上昇しました。	"Multi-Warhead Torpedoes"/attack went up 40%.
+『垂直軸長射程ミサイル』の/攻撃力が１０％上昇しました。	"Vertical Missiles"/attack went up 10%.
+『垂直軸長射程ミサイル』の/攻撃力が２０％上昇しました。	"Vertical Missiles"/attack went up 20%.
+『垂直軸長射程ミサイル』の/攻撃力が４０％上昇しました。	"Vertical Missiles"/attack went up 40%.
+『艦底部垂直投下爆雷』の/攻撃力が１０％上昇しました。	"Keel Depth Charges"/attack went up 10%.
+『艦底部垂直投下爆雷』の/攻撃力が２０％上昇しました。	"Keel Depth Charges"/attack went up 20%.
+『艦底部垂直投下爆雷』の/攻撃力が４０％上昇しました。	"Keel Depth Charges"/attack went up 40%.
+『多弾頭攻撃宇宙魚雷』の/生産MAXが/５ユニット増加しました。	"Multi-Warhead Torpedoes"/production MAX/went up 5 units.
+『多弾頭攻撃宇宙魚雷』の/生産MAXが/１０ユニット増加しました。	"Multi-Warhead Torpedoes"/production MAX/went up 10 units.
+『多弾頭攻撃宇宙魚雷』の/生産MAXが/２０ユニット増加しました。	"Multi-Warhead Torpedoes"/production MAX/went up 20 units.
+『垂直軸長射程ミサイル』の/生産MAXが/５ユニット増加しました。	"Vertical Missiles"/production MAX/went up 5 units.
+『垂直軸長射程ミサイル』の/生産MAXが/１０ユニット増加しました。	"Vertical Missiles"/production MAX/went up 10 units.
+『垂直軸長射程ミサイル』の/生産MAXが/２０ユニット増加しました。	"Vertical Missiles"/production MAX/went up 20 units.
+『艦底部垂直投下爆雷』の/生産MAXが/５ユニット増加しました。	"Keel Depth Charges"/production MAX/went up 5 units.
+『艦底部垂直投下爆雷』の/生産MAXが/１０ユニット増加しました。	"Keel Depth Charges"/production MAX/went up 10 units.
+『艦底部垂直投下爆雷』の/生産MAXが/２０ユニット増加しました。	"Keel Depth Charges"/production MAX/went up 20 units.
+ヤマトの主・副砲の/攻撃力が１０％上昇しました。	The Yamato's main & sec./gun attack went up 10%.
+ヤマトの主・副砲の/攻撃力が２０％上昇しました。	The Yamato's main & sec./gun attack went up 20%.
+ヤマトの主・副砲の/攻撃力が４０％上昇しました。	The Yamato's main & sec./gun attack went up 40%.
+ヤマトの対空機銃の/攻撃力が１０％上昇しました。	The Yamato's AA gun/attack went up 10%.
+ヤマトの対空機銃の/攻撃力が２５％上昇しました。	The Yamato's AA gun/attack went up 25%.
+ヤマトの対空機銃の/攻撃力が５０％上昇しました。	The Yamato's AA gun/attack went up 50%.
+ヤマト艦載機の機銃の/攻撃力が１０％上昇しました。	Yamato fighter gun/attack went up 10%.
+ヤマト艦載機の機銃の/攻撃力が２５％上昇しました。	Yamato fighter gun/attack went up 25%.
+ヤマト艦載機の機銃の/攻撃力が５０％上昇しました。	Yamato fighter gun/attack went up 50%.
+『シームレス機』が/出撃可能になりました。	The "Seamless"/can now launch.
+『ブラックゼロ』が/出撃可能になりました。	The "Black Zero"/can now launch.
+『強化対艦ミサイル』が/生産可能になりました。	"Heavy Anti-Ship Missile"/can now be produced.
+『誘導ビーコン』が/生産可能になりました。	"Guide Beacon"/can now be produced.
+『電磁チャフ散布装置』が/生産可能になりました。	"EM Chaff Dispenser"/can now be produced.
+『エクストラブースター』が/生産可能になりました。	"Extra Booster"/can now be produced.
+『広域衝撃波ミサイル』が/生産可能になりました。	"Wide Shock Wave Missile"/can now be produced.
+『閃光弾』が/生産可能になりました。	"Flash Shell"/can now be produced.
+『緊急修理ユニットβ』が/生産可能になりました。	"Repair Unit Beta"/can now be produced.
+『波動エネルギー増幅器』が/生産可能になりました。	"Wave Energy Amplifier"/can now be produced.
+『反重力感応機』が/生産可能になりました。	"Anti-Gravity Sensor"/can now be produced.
+『空間磁力メッキ』が/生産可能になりました。	"Space Magnetic Plating"/can now be produced.
+『緊急修理ユニットα』の/生産MAXが/５ユニット増えました。	"Repair Unit Alpha"/production MAX/went up 5 units.
+『波動エネルギーパック』の/生産MAXが/５ユニット増えました。	"Wave Energy Pack"/production MAX/went up 5 units.
+『強化対艦ミサイル』の/生産MAXが/５ユニット増えました。	"Heavy Anti-Ship Missile"/production MAX/went up 5 units.
+『誘導ビーコン』の/生産MAXが/５ユニット増えました。	"Guide Beacon"/production MAX/went up 5 units.
+『電磁チャフ散布装置』の/生産MAXが/５ユニット増えました。	"EM Chaff Dispenser"/production MAX/went up 5 units.
+『エクストラブースター』の/生産MAXが/５ユニット増えました。	"Extra Booster"/production MAX/went up 5 units.
+『閃光弾』の/生産MAXが/５ユニット増えました。	"Flash Shell"/production MAX/went up 5 units.
+『緊急修理ユニットβ』の/生産MAXが/５ユニット増えました。	"Repair Unit Beta"/production MAX/went up 5 units.
+『緊急修理ユニットα』の/生産MAXが/１０ユニット増えました。	"Repair Unit Alpha"/production MAX/went up 10 units.
+『波動エネルギーパック』の/生産MAXが/１０ユニット増えました。	"Wave Energy Pack"/production MAX/went up 10 units.
+『強化対艦ミサイル』の/生産MAXが/１０ユニット増えました。	"Heavy Anti-Ship Missile"/production MAX/went up 10 units.
+『広域衝撃波ミサイル』の/生産MAXが/５ユニット増えました。	"Wide Shock Wave Missile"/production MAX/went up 5 units.
+『強化対艦ミサイル』の/生産MAXが/２０ユニット増えました。	"Heavy Anti-Ship Missile"/production MAX/went up 20 units.
+『広域衝撃波ミサイル』の/生産MAXが/１０ユニット増えました。	"Wide Shock Wave Missile"/production MAX/went up 10 units.
+『閃光弾』の/生産MAXが/１０ユニット増えました。	"Flash Shell"/production MAX/went up 10 units.
+『強化対艦ミサイル』の/生産MAXが/１５ユニット増えました。	"Heavy Anti-Ship Missile"/production MAX/went up 15 units.
+『広域衝撃波ミサイル』の/生産MAXが/１５ユニット増えました。	"Wide Shock Wave Missile"/production MAX/went up 15 units.
+『閃光弾』の/生産MAXが/１５ユニット増えました。	"Flash Shell"/production MAX/went up 15 units.
+『緊急修理ユニットα』の/生産MAXが/２０ユニット増えました。	"Repair Unit Alpha"/production MAX/went up 20 units.
+# --- movie gallery (scene titles of the Iscandar movies)
+カタパルト	Catapult
+オープニング	Opening
+冥王星会戦～火星	Battle of Pluto - Mars
+敗走と帰還	Retreat and Return
+鉄屑	Scrap
+生まれ変わった艦	The Ship Reborn
+出発前	Before Launch
+巨大ミサイル	Giant Missile
+ヤマト発進	Yamato Launches
+航路説明・太陽系	Course: Solar System
+十時空母の攻撃	Cross Carrier Attack
+火星の雪	Snow on Mars
+浮遊大陸破壊	Floating Continent
+氷の墓標タイタン	Titan, Icy Grave
+反射衛生の恐怖	The Reflex Gun
+冥王星基地破壊	Pluto Base Destroyed
+航路航路説明・ケンタウルス・アルファ	Course: Alpha Centauri
+ヒスの報告１	Hiss's Report 1
+ヒスの報告２	Hiss's Report 2
+ヒスの報告３	Hiss's Report 3
+航路説明・オリオン	Course: Orion
+コルサック登場	Enter Korsak
+ヴァルハラへの馬車	Chariot to Valhalla
+オリオンの罠	The Orion Trap
+ガス生命体の最後	End of the Gas Creature
+航路説明・オクトパス星団	Course: Octopus Cluster
+ドメル登場	Enter Domel
+次元断層	Dimension Rift
+ガンツの復讐	Gantz's Revenge
+ドメル、破れたり	Domel Defeated
+航路説明・エルダーウッド宙域	Course: Elderwood
+赤色巨星の爆発１	Red Giant Explodes 1
+赤色巨星の爆発２	Red Giant Explodes 2
+ザラス星へ不時着	Crash on Zaras
+航路説明・バラン星系	Course: Balan System
+パラノドン敗れる	Paranodon Falls
+マグネトロン・ウェーブ要塞に到着	At the Magnetron Fortress
+真田の生還	Sanada Returns
+人工太陽の恐怖	The Artificial Sun
+ドメルの裁判	Domel on Trial
+倒れる沖田～航路説明・マゼラン臨海宇宙	Okita Falls - Course: Magellan
+ドメル戦の改装～航路説明	Refit after Domel - Course
+ドリルミサイル！	The Drill Missile!
+ドメル特攻	Domel's Last Attack
+航路説明・マゼラン宙域	Course: Magellanic Space
+バリヤー要塞、工場要塞の突破	Barrier and Factory Forts
+二連星～ガミラスとイスカンダル	Gamilas and Iscandar
+内殻の罠	The Inner Shell Trap
+ガミラス帝国の最後	The End of Gamilas
+イスカンダル	Iscandar
+守・スターシャとの別れ	Farewell, Mamoru and Starsha
+帰路	Homeward
+デスラー再び	Dessler Again
+コスモクリーナー起動	Cosmo DNA Activated
+悲しみ～沖田の教示	Sorrow - Okita's Lesson
+勇者の死～ヤマト生還	A Hero Dies - Yamato Returns
+エンディングロール	Ending Credits
+おまけ	Bonus
+演出	Staging

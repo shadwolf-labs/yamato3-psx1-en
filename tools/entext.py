@@ -1,7 +1,7 @@
 """Turn English text into the game's 12-byte character records (NOTES.md "Text"), one letter per record, placed
 proportionally with the widths from tools/fonts/enfont.json (tools/enfont.py).
 
-Text: "/" = new line, "▼" at the start of a line = wait for a button before it (as in work/script_ja.txt).
+Text: "{x=N}" = put the next letter at x = N, "/" = new line, "▼" at the start of a line = wait for a button before it (as in work/script_ja.txt).
 Spaces get no record (x just moves on). An empty line gets one blank record (glyph 0) so its line is kept.
 
   records(text) -> bytes (ends with FFFF 0000)          width(line) -> pixels
@@ -9,6 +9,7 @@ Spaces get no record (x just moves on). An empty line gets one blank record (gly
 """
 import json
 import os
+import re
 import struct
 import sys
 
@@ -19,7 +20,12 @@ LINE = 12
 BOX_W = 196        # usable width of the dialogue box (measured: text up to ~200 px stays inside)
 
 
+TAG = re.compile(r"\{x=(\d+)\}")   # {x=N}: the next letter goes at x = N (keeps gaps the game fills with numbers)
+
+
 def width(line):
+    if TAG.search(line):
+        return max(int(m.group(1)) for m in TAG.finditer(line)) + width(TAG.split(line)[-1])
     w = 0
     for c in line:
         w += FONT["space"] if c == " " else FONT["letters"][c]["width"]
@@ -34,7 +40,12 @@ def layout(text):
         if line.startswith("▼"):
             flag, line = 0x30, line[1:]
         x, y, first = 0, n * LINE, True
-        for c in line:
+        parts = TAG.split(line)          # text, x, text, x, text ...
+        for i, part in enumerate(parts):
+          if i % 2:
+            x = int(part)
+            continue
+          for c in part:
             if c == " ":
                 x += FONT["space"]
                 continue

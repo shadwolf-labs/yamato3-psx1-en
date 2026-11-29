@@ -2,7 +2,7 @@
 
   python -X utf8 tools/insert.py [NAME]      builds test_NAME (default "en")
   python -X utf8 tools/insert.py --check     only fits the English and lists problems
-  python -X utf8 tools/insert.py NAME --start N   test disc whose Jura NEW GAME opens scene block N (0-26)
+  python -X utf8 tools/insert.py NAME --start N   test disc whose Jura NEW GAME plays scene blocks N and N+1 (0-26)
 
 Translations: script/en/*.tsv, lines "FILE<TAB>OFFSET<TAB>English" (# = comment). In the English, "▼" = page
 break (wait for a button; must match the Japanese count), "/" = forced new line; lines wrap to the box width
@@ -56,6 +56,24 @@ def load_tsv():
                 continue
             f, off, en = line.split("\t", 2)
             out[(f, int(off, 16))] = (en, "%s:%d" % (os.path.basename(p), n))
+    # Texts keyed by the Japanese (every copy of the same text gets the same English): script/en/*.txt,
+    # lines "JAPANESE<TAB>ENGLISH" with the Japanese exactly as in work/script_ja.txt.
+    byja = {}
+    for p in sorted(glob.glob(os.path.join(paths.ROOT, "script", "en", "*.txt"))):
+        for n, line in enumerate(open(p, encoding="utf8"), 1):
+            line = line.rstrip("\n")
+            if not line or line.startswith("#"):
+                continue
+            ja, en = line.split("\t", 1)
+            byja[ja] = (en, "%s:%d" % (os.path.basename(p), n))
+    used = set()
+    for line in open(os.path.join(paths.ROOT, "work", "script_ja.txt"), encoding="utf8"):
+        f, off, ja = line.rstrip("\n").split("\t", 2)
+        if ja in byja and (f, int(off, 16)) not in out:
+            out[(f, int(off, 16))] = byja[ja]
+            used.add(ja)
+    for ja in set(byja) - used:
+        print("WARNING: no message has this Japanese:", byja[ja][1], ja)
     return out
 
 
@@ -115,11 +133,74 @@ def ja_shape(ja):
     for k in range(0, end, 12):
         fl, _, x = struct.unpack_from("<HHh", ja, k)
         if k == 0 or fl & 0x20:
-            lines.append(0)
-        if k == 0 or fl & 0x10:
+            lines.append(1)
+            if k == 0 and fl & 0x10 and not fl & 0x20:   # message starting with a new line
+                lines[-1] += 1
+        elif fl & 0x10:
             lines[-1] += 1
         w = max(w, x + 12)
     return lines, w
+
+
+def fit(en, ja, where, problems):
+    """Wrap English for a DATA00 message: box width from the Japanese; no page may have more lines than the
+    Japanese page (menu boxes have fixed sizes)."""
+    ja_lines, ja_w = ja_shape(ja)
+    text, pages = wrap(en, WIDE_W if ja_w > WIDE_JA else None)
+    if len(pages) != len(ja_lines):
+        problems.append("%s: %d pages, Japanese has %d" % (where, len(pages), len(ja_lines)))
+    for k, pg in enumerate(pages):
+        if k < len(ja_lines) and len(pg) > ja_lines[k]:
+            problems.append("%s: %d lines (Japanese %d): %s" % (where, len(pg), ja_lines[k], " / ".join(pg)))
+    return text
+
+
+def insert_data00(tr, d0, d3, problems):
+    """English for DATA00 messages: appended at the end of the message's piece, its pointer (relative to the
+    innermost block, tools/data00.py) rewritten; the grown piece goes to the end of DATA03 and every reference
+    {0, sector, count} to it (in DATA00 and the program) becomes {3, new sector, count}.
+    Returns [(program offset, new entry)]."""
+    import data00
+    mine = {o: v for (f, o), v in tr.items() if f == "DATA00.DAT"}
+    if not mine:
+        return []
+    orig = open(data00.D00, "rb").read()
+    src = data00.sources()
+    refs = data00.piece_refs(orig, src)
+    res = data00.resolve(orig, refs, sorted(mine))
+    by_piece = {}
+    for o, (en, where) in sorted(mine.items()):
+        r = res[o]
+        if not r:
+            problems.append("%s: DATA00 %06x has no unique pointer (not inserted)" % (where, o))
+            continue
+        by_piece.setdefault((r[0], r[1]), []).append((o, en, where, r[2], r[3]))
+    prog_refs = []
+    for (ps, pz), items in sorted(by_piece.items()):
+        sec0, cnt0 = ps // 2048, (pz + 2047) // 2048
+        where_refs = refs[(sec0, cnt0)]
+        other = sorted({n for n, _ in where_refs} - {"DATA00.DAT", "SLPS_029.52"})
+        if other:
+            problems.append("DATA00 piece %06x is also referenced from %s (not moved)" % (ps, ", ".join(other)))
+            continue
+        piece = bytearray(orig[ps:ps + pz])
+        for o, en, where, bs, pp in items:
+            text = fit(en, orig[o:o + 8192], where, problems)
+            while len(piece) % 4:
+                piece.append(0)
+            struct.pack_into("<I", piece, pp - ps, len(piece) - (bs - ps))
+            piece += entext.records(text)
+        struct.pack_into("<I", piece, 0, len(piece))
+        sec, cnt = len(d3) // 2048, (len(piece) + 2047) // 2048
+        d3 += piece + bytes(cnt * 2048 - len(piece))
+        for n, ro in where_refs:
+            if n == "DATA00.DAT":
+                struct.pack_into("<IHH", d0, ro, 3, sec, cnt)
+            else:
+                prog_refs.append((ro, (3, sec, cnt)))
+        print("DATA00 piece %06x: %d messages, %d -> %d bytes, DATA03 sector %d (%d references)"
+              % (ps, len(items), pz, len(piece), sec, len(where_refs)))
+    return prog_refs
 
 
 def main():
@@ -141,7 +222,7 @@ def main():
     problems = []
     nmsg = nblk = 0
     files = {}
-    for fname in sorted({f for f, _ in tr}):
+    for fname in sorted({f for f, _ in tr} & {"DATA0Z.DAT"}):
         p = os.path.join(dd, "D", fname)
         d = open(p, "rb").read()
         fidx = names.index(fname)
@@ -190,15 +271,23 @@ def main():
             nblk += 1
             print("%s block %06x: %d messages, main %d -> %d bytes, DATA03 sector %d (%d table entries)"
                   % (fname, bo, len(mine), size, len(main_), sec, len(ents)))
+    prog_refs = insert_data00(tr, d0, d3, problems)
     for pr in problems:
         print("PROBLEM", pr)
     if name == "--check":
         return
     if start is not None:
-        for e in entries[0][0]:
-            struct.pack_into("<IHH", d0, e, *entries[start][1])
-        print("TEST DISC: Jura NEW GAME starts at scene block", start)
-    files.update({"D/DATA00.DAT": bytes(d0), "D/DATA03.DAT": bytes(d3), "SLPS_029.52": progpatch.patch(prog)})
+        # the game plays the table's entries in order (a counter): entries 0 and 1 become blocks N and N+1,
+        # so NEW GAME plays the two scenes under review in a row
+        for k in (0, 1):
+            if start + k < len(entries):
+                for e in entries[k][0]:
+                    struct.pack_into("<IHH", d0, e, *entries[start + k][1])
+        print("TEST DISC: Jura NEW GAME plays scene blocks", start, "and", start + 1)
+    prog2 = bytearray(progpatch.patch(prog))
+    for o, ent in prog_refs:
+        struct.pack_into("<IHH", prog2, o, *ent)
+    files.update({"D/DATA00.DAT": bytes(d0), "D/DATA03.DAT": bytes(d3), "SLPS_029.52": bytes(prog2)})
     nloops = 0
     for b in ("DATA0Z.DAT", "DATA0Y.DAT"):   # typing speed in the story/callout files (Japanese text left)
         data, n = type_speed(open(os.path.join(dd, "D", b), "rb").read())
