@@ -134,3 +134,7 @@ menus); then the first review: Jura prologue.
 
 **Next step**: user review 2; first battle (why the play-through stopped); remaining DATA00 lists; "make save data"
 screen (ゲームタイトル header and a Japanese memory-card message seen there).
+- Title: "SPACE BATTLESHIP YAMATO" line added above "The Tracks of Heroes" (user request), checked on screen. test_t7
+  replaces t6 (t6 still open in DuckStation, delete when closed).
+- User asked about subtitles for battle voices (V_STR): Saraba did it (tools/voicesubs.py, 562 of 584 clips) -
+  proposed the same here; waiting for the go-ahead.

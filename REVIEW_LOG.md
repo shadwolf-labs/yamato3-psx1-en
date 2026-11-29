@@ -17,13 +17,14 @@ credit). Choose the bottom menu item
 | Jura 1 | t5 | pending | |
 
 ## Review 2 (pending): the fixes from review 1
-- test_t6/Yamato3_t6.cue: title, then Eternal Jura: "~ Eternal Jura ~" under the logo; NEW GAME: the notice in
+- test_t7/Yamato3_t7.cue (replaces t6; adds "SPACE BATTLESHIP YAMATO" on the title, user request): title, then Eternal Jura: "~ Eternal Jura ~" under the logo; NEW GAME: the notice in
   English, then scenes 0 and 1 (still to review from review 1).
 - test_t6p/Yamato3_t6p.cue (jump disc): Eternal Jura, NEW GAME goes straight to the Siren Planet card (press a button
   on the card for the caption), then Jura's scene with Dessler.
 | Scene | Build | Status | Notes |
 |---|---|---|---|
-| Eternal Jura title subtitle | t6 | pending | |
-| NEW GAME notice | t6 | pending | |
+| Title: SPACE BATTLESHIP YAMATO line | t7 | pending | user: "missing Space Battleship Yamato logo" |
+| Eternal Jura title subtitle | t7 | pending | |
+| NEW GAME notice | t7 | pending | |
 | Siren Planet card | t6p | pending | |
-| Jura 0, Jura 1 | t6 | pending | from review 1 |
+| Jura 0, Jura 1 | t7 | pending | from review 1 |
