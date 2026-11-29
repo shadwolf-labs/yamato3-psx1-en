@@ -28,23 +28,23 @@ which uses the same engine; the movie subtitles come from Iscandar (44 of 45 mov
 10. **Voice without text**: battle voices (V_STR, 542 clips ~36 min) and anything else spoken with no text -
     check in play what shows text, measure, report before starting.
 11. **Pictures with Japanese text**: survey all picture files; menus/labels redrawn; the reference library
-    (see open decision 1).
+    (left as it is, decision 5).
 12. **Save data**: own save title; the ready-made Iscandar/Saraba saves keep working with our translated
     Iscandar/Saraba (titles matched to those translations if possible).
 13. **Whole-game checks**: memory, glyph cache, 1x/2x CD speed, real-hardware rules, play-through.
 14. **Release**: disc checked against Redump, xdelta patch, README with title-screen screenshots, public repo
     github.com/shadwolf-labs/yamato3-psx1-en, v1.0 - when you say the game is done.
 
-## Decisions made by the user (2026-11-28, in the brief)
+## Decisions made by the user (2026-11-28)
 1. English title: Space Battleship Yamato: The Tracks of Heroes; "The Tracks of Heroes" goes into the title graphic.
 2. Text typing speed: Iscandar's (2 frames per letter), as Saraba was set to.
 3. Release repository: https://github.com/shadwolf-labs/yamato3-psx1-en (publish only when the user says so).
 4. Dessler, Cosmo DNA, "Only N days remain", Japanese names, Star Blazers wording where a scene matches; Iscandar
    and Saraba glossaries for shared terms; no subtitles or title card for songs; black box behind our text where it
    overlaps the game's captions.
+5. Reference library (production sketches with handwritten Japanese notes): leave the sketches as they are
+   (user, 2026-11-28). Its controls are already English.
 
 ## Still open (for the user)
-1. Reference library (production sketches with handwritten Japanese notes): leave the sketches as they are
-   (recommended), or add an English note overlay per page (large picture job), or redraw the notes.
-2. Names new to this game: ジュラ (Jura), サイレンの星 (Planet Siren / "Siren Star"?), and other Jura-chapter names
+1. Names new to this game: ジュラ (Jura), サイレンの星 (Planet Siren / "Siren Star"?), and other Jura-chapter names
    - list to be prepared once the Jura script is translated in draft.

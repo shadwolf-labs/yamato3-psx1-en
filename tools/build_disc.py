@@ -1,9 +1,10 @@
 """Build a test disc: a NEW copy of the original image with some files replaced. The original is only read.
 
-  python -I tools/build_disc.py NAME DISCNO [--put DISC_PATH=LOCAL_FILE ...] [--move DISC_PATH ...]
-      (DISC_PATH like D/DATA0A.DAT)  -> test_NAME/Saraba_NAME_dN.bin + .cue
+  python -I tools/build_disc.py NAME [--put DISC_PATH=LOCAL_FILE ...] [--move DISC_PATH ...] [--all]
+      (DISC_PATH like D/DATA0Z.DAT)  -> test_NAME/Yamato3_NAME.bin + .cue
+      --all rewrites every data file unchanged (a check: the result must equal the original)
 
-As a library: build(name, disc, files={"/D/DATA0A.DAT": bytes, ...}, move=set()) -> path of the .cue
+As a library: build(name, files={"/D/DATA0Z.DAT": bytes, ...}, move=set()) -> path of the .cue
 
 - A replaced file that fits in its original sectors is written in place (rest of its last sector zeroed).
 - A file that grows (or is listed in move) goes to the start of the padding file ZZZZ3MIN.BIN at the end of
@@ -98,14 +99,14 @@ class Image:
             self.put(lba + k, make_sector(lba + k, data[k * 2048:(k + 1) * 2048], k == n - 1))
 
 
-def build(name, disc, files=None, move=(), log=print):
+def build(name, files=None, move=(), log=print):
     norm = lambda p: "/" + p.replace("\\", "/").lstrip("/")
     files = {norm(k): v for k, v in (files or {}).items()}
     move = {norm(m) for m in move}
     out_dir = os.path.join(paths.ROOT, "test_" + name)
     os.makedirs(out_dir, exist_ok=True)
-    out_bin = os.path.join(out_dir, f"Saraba_{name}_d{disc}.bin")
-    shutil.copyfile(paths.binfile(disc), out_bin)
+    out_bin = os.path.join(out_dir, f"Yamato3_{name}.bin")
+    shutil.copyfile(paths.BIN, out_bin)
     os.chmod(out_bin, 0o644)
     img = Image(out_bin)
     recs = img.records()
@@ -150,7 +151,6 @@ def img_read(img, rec):
 def main():
     a = sys.argv[1:]
     name = a.pop(0)
-    disc = int(a.pop(0))
     files, move = {}, set()
     while a:
         k = a.pop(0)
@@ -159,7 +159,13 @@ def main():
             files[p] = open(local, "rb").read()
         elif k == "--move":
             move.add(a.pop(0))
-    print(build(name, disc, files, move))
+        elif k == "--all":
+            for root, _, names in os.walk(paths.DISCDIR):
+                for n in names:
+                    if not n.upper().endswith(".STR"):
+                        rel = os.path.relpath(os.path.join(root, n), paths.DISCDIR).replace(os.sep, "/")
+                        files[rel] = open(os.path.join(root, n), "rb").read()
+    print(build(name, files, move))
 
 
 if __name__ == "__main__":
