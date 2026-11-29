@@ -169,3 +169,7 @@ MODE2/2352 data track, no CD audio, 739,878,048 bytes (314,574 sectors), md5 f71
   Image 4 (0,256) 4-bit: frame, "ムービー・映像集", "宇宙戦艦ヤマト～遥かなる星イスカンダル～", 連続再生, Title,
   OK/EXIT, prompt タイトルを選んで下さい. The DATA00 movie-title messages (piece $888000) are NOT what the list shows.
 - Save title: own save header (6 copies in DATA00) replaced, same length (not yet seen on a memory card screen).
+- Gallery list sprite table: DATA00 $892CA0. Entry = u32 N (sprites), then N x 32 bytes: u16 tpage $11, u16 clut id
+  $470, u16 mode, u16 clut $3F10, s16 x0 y0 x1 y1 (screen box, 12 px tall), 8 bytes, u8 u0 v0 u1 v1 (atlas box in
+  image 3), u8 u1-1 v1-1, u16 GPU code $2C. Titles share atlas pieces (e.g. ヒスの報告 + digit piece), so the
+  English must be planned per atlas piece (unique u/v box), then each title = its pieces in order.
