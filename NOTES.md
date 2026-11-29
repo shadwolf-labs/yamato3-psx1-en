@@ -217,3 +217,22 @@ MODE2/2352 data track, no CD audio, 739,878,048 bytes (314,574 sectors), md5 f71
   V_STR = file table index 8. Code block now 45 KB of 64 KB.
 - Redux stalls when the story's first battle loads (after "All hands, battle stations!"), on t4 and t9; the attract
   demo battle runs. Original disc being checked at the same point.
+
+## Menu / battle / system text the Saraba way (2026-11-29, tools/menutext.py)
+- Same engine as Saraba: every DATA00 message sits in a message table (u32 offsets from a base, 0 word, the
+  messages). tools/msgtables.py: 82 tables cover all 1,453 DATA00 messages (639 distinct texts) - none hidden.
+- tools/menutext.py (from Saraba) rewrites each table's messages in place, two letters per 12-px slot (letter-pair
+  pictures, tools/pairfont.py, in font cells English never needs: 628 of 849, least-used kanji first). This
+  replaces the old pointer-guessing DATA00 pass (insert_data00 is now only used for DATA0Y); battle piece
+  $122800 and all others stay where they are, same size.
+- English: Saraba's script/data00_en.json for the 503 texts both games share (same wording in both games), the
+  rest from script/en/DATA00.txt ({x=N} marks -> "|" part breaks).
+- Room: a piece may use the spare bytes of its last sector (as Saraba / our gallery, checked on screen);
+  identical English texts are stored once (the 4 enemy-list copies and the comms piece needed it); 8 movie
+  titles in the gallery's text list (piece $888000) shortened (the gallery menu itself is pictures, unchanged).
+- Glyph routine $80112728 (= Saraba $801121AC, tools/match.py --n 6). tools/glyphcheck.py + plans/glyphlog.lua
+  (start before the battle: labels are cached at battle start; YM_REDUX_ARGS="-interpreter -debugger").
+- Pictures from Saraba (user-approved there): tools/banners.py (one MISSION banner here, 敵艦隊を撃破せよ!! ->
+  "Destroy the enemy fleet!!", DATA00 $682C6C); tools/uisheet.py (interface sheet = Saraba's: image #1 at
+  sector 33 + 35456, #2 at + 68224; wheel letters B N T C O, Boost, crew names, OPTION/ITEM/STEER/AUTO FIRE/
+  ESCAPE/TARGET, Save / Load titles at $31DD68 / $3DE6C, $312244).

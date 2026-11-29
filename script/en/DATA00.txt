@@ -593,8 +593,8 @@ HEXを選択してください。	Choose a HEX.
 # --- movie gallery (scene titles of the Iscandar movies)
 カタパルト	Catapult
 オープニング	Opening
-冥王星会戦～火星	Battle of Pluto - Mars
-敗走と帰還	Retreat and Return
+冥王星会戦～火星	Pluto Battle - Mars
+敗走と帰還	Retreat, Return
 鉄屑	Scrap
 生まれ変わった艦	The Ship Reborn
 出発前	Before Launch
@@ -615,7 +615,7 @@ HEXを選択してください。	Choose a HEX.
 コルサック登場	Enter Korsak
 ヴァルハラへの馬車	Chariot to Valhalla
 オリオンの罠	The Orion Trap
-ガス生命体の最後	End of the Gas Creature
+ガス生命体の最後	Gas Creature's End
 航路説明・オクトパス星団	Course: Octopus Cluster
 ドメル登場	Enter Domel
 次元断層	Dimension Rift
@@ -634,19 +634,19 @@ HEXを選択してください。	Choose a HEX.
 倒れる沖田～航路説明・マゼラン臨海宇宙	Okita Falls - Course: Magellan
 ドメル戦の改装～航路説明	Refit after Domel - Course
 ドリルミサイル！	The Drill Missile!
-ドメル特攻	Domel's Last Attack
+ドメル特攻	Domel's Attack
 航路説明・マゼラン宙域	Course: Magellanic Space
 バリヤー要塞、工場要塞の突破	Barrier and Factory Forts
 二連星～ガミラスとイスカンダル	Gamilas and Iscandar
-内殻の罠	The Inner Shell Trap
+内殻の罠	Inner Shell Trap
 ガミラス帝国の最後	The End of Gamilas
 イスカンダル	Iscandar
-守・スターシャとの別れ	Farewell, Mamoru and Starsha
+守・スターシャとの別れ	Farewell Mamoru, Starsha
 帰路	Homeward
 デスラー再び	Dessler Again
 コスモクリーナー起動	Cosmo DNA Activated
-悲しみ～沖田の教示	Sorrow - Okita's Lesson
-勇者の死～ヤマト生還	A Hero Dies - Yamato Returns
+悲しみ～沖田の教示	Okita's Lesson
+勇者の死～ヤマト生還	Hero Dies, Yamato Home
 エンディングロール	Ending Credits
 おまけ	Bonus
 演出	Staging

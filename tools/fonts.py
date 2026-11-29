@@ -6,6 +6,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import paths
 
 _data = None
+COMMON = 995      # glyphs in the one font (Saraba: 769 shared by its 22 chapter fonts)
 
 
 def data():

@@ -222,9 +222,12 @@ def main():
     import title3                          # English title logo (pictures in DATA00)
     import gallerymenu                     # gallery menu list (picture atlas in DATA00)
     import pictures3                       # Jura title subtitle, NEW GAME notice, Siren Planet card
-    pics = os.environ.get("YM_PICS", "00,0Z,0V").split(",")     # which picture patches (testing)
+    pics = os.environ.get("YM_PICS", "00,0Z,0V,UI").split(",")     # which picture patches (testing)
     p00 = pictures3.patch_data00 if "00" in pics else (lambda b: b)
-    d0 = bytearray(p00(gallerymenu.patch(title3.patch(open(os.path.join(dd, "D", "DATA00.DAT"), "rb").read()))))
+    import banners                         # MISSION banner (picture), Saraba's English
+    import uisheet                         # battle interface pictures (team wheel letters, Boost, titles), as Saraba
+    pb = (lambda b: uisheet.build(banners.build(b))) if "UI" in pics else (lambda b: b)
+    d0 = bytearray(pb(p00(gallerymenu.patch(title3.patch(open(os.path.join(dd, "D", "DATA00.DAT"), "rb").read())))))
     # memory-card save title (Shift-JIS header, 6 copies in DATA00): same length, "ＦＩＬＥ" at the same place
     ja_t = "宇宙戦艦ヤマト　〜永遠のジュラ編〜　　ＦＩＬＥ".encode("shift_jis")
     en_t = "ＹＡＭＡＴＯ　Ｊｕｒａ　Ｓｔｏｒｙ　　ＦＩＬＥ".encode("shift_jis")
@@ -238,7 +241,14 @@ def main():
         for v in (round(3 + (i - 3) * 28 / 11) for i in range(3, 15)))
     assert len(en_p) == len(ja_p) and d0.count(ja_p) == 2
     d0 = bytearray(bytes(d0).replace(ja_p, en_p))
-    d3 = bytearray(enfont.patch(open(os.path.join(dd, "D", "DATA03.DAT"), "rb").read()))
+    # menus / battle / system texts (DATA00): Saraba's method - rewritten in place through the game's own message
+    # tables, two letters per character slot (tools/menutext.py); DATA00 keeps its size and layout
+    import menutext
+    cells = {}
+    if "D00" not in os.environ.get("YM_SKIP", "").split(","):
+        out, cells = menutext.build_all({"DATA00": bytes(d0)}, report=True)
+        d0 = bytearray(out["DATA00"])
+    d3 = bytearray(menutext.patch_fonts(enfont.patch(open(os.path.join(dd, "D", "DATA03.DAT"), "rb").read()), cells))
     ja_msgs = {f: [o for o, _ in v] for f, v in json.load(open(os.path.join(paths.ROOT, "work", "messages.json"))).items()}
     problems = []
     nmsg = nblk = 0
@@ -304,14 +314,12 @@ def main():
     for pr in gp:
         print("GALLERY", pr)
     skip = os.environ.get("YM_SKIP", "").split(",")      # testing: leave out "D00" / "D0Y" text
-    # DATA0Y first: 10 of its pieces are referenced from inside DATA00 piece $122800, which the DATA00 pass moves
-    # (copies) - its copy must already hold the new references (the other order froze the first story battle)
+    # DATA0Y: 10 of its pieces are referenced from inside DATA00 piece $122800 (stays in place now: the DATA00
+    # texts are rewritten in place by menutext above), those references are updated in d0
     prog_refs = []
     d0y = bytearray(open(os.path.join(dd, "D", "DATA0Y.DAT"), "rb").read())
     if "D0Y" not in skip:
         prog_refs += insert_data00(tr, d0, d3, problems, "DATA0Y.DAT", 5, d0y)
-    if "D00" not in skip:
-        prog_refs += insert_data00(tr, d0, d3, problems)
     for pr in problems:
         print("PROBLEM", pr)
     if name == "--check":
