@@ -151,3 +151,25 @@ screen (ゲームタイトル header and a Japanese memory-card message seen the
   fills completely (original-disc memory snapshot). Block moved above the program's variables ($801EEC00, unused
   in all 10 snapshots incl. movies, library, battles); heap whole again. Also a text pass order fix (above).
   test_t12 boots; full run into the battle running.
+
+## 2026-11-29 - First battle reached (test_t13)
+**Finished**
+- Third cause of the first-battle freeze found and fixed: the build "repointed" coincidental words in battle piece
+  $122800 (command menu messages with two candidate pointers), overwriting battle data. Found by save-state tests
+  with versions of the piece on test discs (original program + our data: fine; our code: fine; size: fine; message
+  pointers: frozen). New strict pointer rule (data00.resolve_all); 78 messages left Japanese until traced.
+- test_t13 played from power-on into the first battle (Redux, captures/b13): MISSION map and team menu appear.
+  test_t12 deleted.
+- User passed on lessons from games 1-2 (saved in memory): hidden battle text missed by scans; Saraba's glyph
+  log (tools glyphlog.lua / glyphcheck.py in Game 2) found ~900 extra battle/menu texts.
+
+**Learned**
+- Redux: our save state remembers file positions on the disc it was made with; test disc variants must keep the
+  same layout (patch sectors in place) when testing from a state.
+- Game 3 glyph routine is probably $80112728 (match of Saraba's $801121AC; to confirm).
+
+**Not yet seen**: battle voice subtitles (no voice played in the captured battle screens).
+
+**Next step**: port glyphlog/glyphcheck; play the first battle (commands, crew moves, enemy lists, map info),
+log every drawn character, trace the Japanese ones (incl. the 78 unresolved); battle pictures (team menu 航行班
+etc., あと10マス box, MISSION banner); review 2 with the user on t13.
