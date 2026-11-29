@@ -173,3 +173,6 @@ MODE2/2352 data track, no CD audio, 739,878,048 bytes (314,574 sectors), md5 f71
   $470, u16 mode, u16 clut $3F10, s16 x0 y0 x1 y1 (screen box, 12 px tall), 8 bytes, u8 u0 v0 u1 v1 (atlas box in
   image 3), u8 u1-1 v1-1, u16 GPU code $2C. Titles share atlas pieces (e.g. ヒスの報告 + digit piece), so the
   English must be planned per atlas piece (unique u/v box), then each title = its pieces in order.
+- Gallery header (not done): image 4 of sheet 5764 (0,256, 58 halfwords wide): rows ~168-194 "ムービー・映像集"
+  (only 映像集 shown), rows ~232-251 "宇宙戦艦ヤマト～遥かなる星イスカンダル" (shown as two lines, ～ reused). The strips
+  have a framed background: find their sprite entries (same table format as the list) before redrawing.
