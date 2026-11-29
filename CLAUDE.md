@@ -47,7 +47,9 @@ engine as this game: its tools are the base here). Do NOT modify either project;
 - `tools/` - our tools (Python 3 + Lua), copied from Saraba (Game 2) and adapted. `tools/paths.py`: emulators etc.
   (shared from ..\..\Space Griffon\tools\ext) and the disc. `tools/redux.py` + `tools/redux/` scripted
   PCSX-Redux runs; `tools/ds_run.ps1` DuckStation runs. Many copied tools still hold Saraba addresses/formats:
-  check before use (adapted so far: paths, disc, msgscan, fonts, dumpscript, export_script).
+  check before use. Adapted/new here: paths, disc, build_disc, msgscan, sjisscan, fonts, dumpscript, export_script,
+  insert (main build), data00, gallery, iscmatch, enfont, entext, progpatch, moviesubs, title3, match, vrmfind.
+  Saraba/Iscandar-only tools were removed (they stay in those projects).
 - `script/` - character table (chars.json), Iscandar movie subtitles (movies_iscandar.json), translation.
 - Not in git: `work/disc` (all disc files), `work/audio`, `captures/` (screenshots, dumps, save states), test discs.
 - Run Python as `python -X utf8 -I tools/X.py` (Japanese output); tools that use Pillow/openpyxl run without -I.
