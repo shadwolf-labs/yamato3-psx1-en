@@ -112,3 +112,5 @@ menus); then the first review: Jura prologue.
 - Gallery menu: sheet, atlas and sprite table found (NOTES.md); not redrawn yet.
 
 **Next step**: gallery menu atlas; first battle screens; remaining DATA00 lists; Jura intro caption picture.
+- Gallery menu list + "Choose a title." in English (tools/gallerymenu.py, checked on screen). Header (映像集 and
+  the Iscandar subtitle line) still Japanese. Current test disc: test_t4 (review 1 uses it).
