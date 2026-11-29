@@ -103,3 +103,40 @@ MODE2/2352 data track, no CD audio, 739,878,048 bytes (314,574 sectors), md5 f71
   Measured on test_a1 (captures/a1rate): 2 frames per letter, spaces free.
 - tools/insert.py [NAME]: Saraba's insertion (scene part + English appended to DATA03, DATA00 table entries at
   $122160/$3096A8 repointed). Checked on test_a1: Jura block 0 (6 messages) in English, captures/a1/sheet.png.
+
+## DATA00 text: how messages are found (2026-11-29, tools/data00.py)
+- DATA00 is a row of pieces located by entries {u32 file 0, u16 sector, u16 count} (piece size = first word).
+  Inside a piece, type-5 blocks may be nested. A message's pointer is a u32 offset from the start of the innermost
+  block (or piece) that contains it. 1,218 of 1,315 messages resolve to exactly one pointer.
+- Insertion (tools/insert.py insert_data00): English appended at the end of the piece, pointer rewritten (offset
+  may point past the nested block's end: works), piece moved to the end of DATA03, references in DATA00/program
+  repointed {3, sector, count}. Checked: memory-card screen of "make save data" (captures/m1).
+- 97 messages have no unique pointer (item/weapon lists, some menu entries): left Japanese for now; to trace in
+  the emulator (read breakpoint on the record) - probably reached by walking a list.
+- English keyed by the Japanese: script/en/DATA00.txt ("JAPANESE<TAB>English"); every copy gets the same English.
+  {x=N} in English = next letter at x=N (gaps the game fills with numbers; Yes/No choice positions).
+- Messages ending in "...ま" are completed by a second message "す。"/"した。" drawn after them (translated ".").
+
+## Movie gallery = Iscandar's scenes (2026-11-29)
+- The gallery (映像集) replays Iscandar's story scenes in this engine. Their text (DATA05, 1,684 messages, 67,177
+  characters, 1,543 different) is in 12-byte records with Shift-JIS codes (flags $01/$11/$31, palette $3827),
+  drawn with the console's kanji font: tools/sjisscan.py (work/sjis_ja.txt). 16-px lines, 4-line scrolling box.
+- tools/iscmatch.py: 1,677 match Iscandar's Japanese exactly -> Iscandar's English reused (work/isc_en.json).
+- Our 12-px font letters do NOT work there (the gallery loads another font copy; letters came out wrong/green).
+  Iscandar's method works: the Krom2RawAdd wrapper at $801516D8 (same code as Iscandar's $80168A8C) jumps to
+  GLYPH; a code below $8140 = two ASCII letters from the 8x15 font (tools/progpatch.py, tools/gallery.py).
+  Checked (captures/g4): first gallery scene fully in English, Iscandar's letter style.
+- Placement (tools/gallery.py): pieces keep their sectors; old message places freed, English packed first-fit into
+  them + the spare bytes of the last sector; pointers must lie inside the loaded piece (a false "pointer" outside
+  it was once rewritten - fixed). 9 messages still have no room (to shorten).
+- The gallery's menu (連続再生, scene list, タイトルを選んで下さい) is not text data: pictures (to do).
+
+## Movie subtitles: hooks found (2026-11-29, tools/match.py, tools/moviesubs.py)
+- Same player as Saraba: $80134B5C; hooks MOVSTART $80134B80 (jal $8014E63C), MOVFRAME $80134E50 (jal $80135CA4),
+  SUBSLICE $801352B4 (jal LoadImage $8014E980). Movie file number at gp+$278, frame count gp+$27C.
+  Code block: 64 KB below the program (heap $F0000 -> $E0000, lui at $8010CB84). Not yet checked on screen.
+- Iscandar's 17 subtitle lists in script/movies.json.
+
+## Jura story order
+- The DATA00 table ($122160, 27 entries) is played in order by a counter: NEW GAME = entry 0, then 1, 2 ...
+  Test discs (--start N) put blocks N and N+1 into entries 0 and 1. The first battle follows block 11.

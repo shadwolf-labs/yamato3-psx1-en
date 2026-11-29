@@ -49,3 +49,31 @@
 
 **Next step**: phase 5 (jumps to each Jura scene and movie for review) and phase 4 (rest of the Jura story,
 menus); then the first review: Jura prologue.
+
+## 2026-11-28/29 - Overnight (working unattended)
+
+**Finished**
+- Whole Jura story translated (234 messages); every page fits (tool checks lines per page and page counts).
+  Played in Redux from NEW GAME through scene 11 (just before the first battle): all English, no glitches.
+- Review jumps: test discs can open any Jura scene pair (insert.py NAME --start N).
+- DATA00 (menus, battle commands, ships, crew, items, damage, rewards, save screens, movie titles): 639 texts
+  translated; 1,218 of 1,315 messages inserted (pointer rules found); checked on the memory-card screen.
+- Big discovery: the movie gallery replays ISCANDAR'S STORY SCENES with their own text (1,684 messages). 1,677
+  match Iscandar's Japanese exactly, so your approved Iscandar English is reused, drawn exactly the Iscandar way.
+  Checked: the first gallery scene (Battle of Pluto) plays fully in English.
+- Movie subtitle code ported (hooks found); not yet checked on screen.
+
+**Learned**
+- This game draws two kinds of text: its own 12-px font (Jura, menus) and the console's kanji font (gallery).
+- The gallery menu itself and several screens are pictures (to translate as pictures).
+
+**Didn't work**
+- Our 12-px letters in gallery scenes (wrong font copy there) -> switched to Iscandar's method.
+- One pointer search picked a false match outside its piece and corrupted data; fixed with a stricter rule.
+
+**Open / next**
+- 97 DATA00 messages without a unique pointer (item and weapon lists): trace in the emulator.
+- 9 gallery messages without room; 7 gallery lines differing from Iscandar's Japanese (need English).
+- Check movie subtitles on screen; battle screens (first battle after scene 11); DATA0Y callouts (20).
+- Pictures: title logo + "The Tracks of Heroes", menus, gallery menu, Jura intro caption; save titles.
+- Disk space: 28 GB free; keep few test discs.
