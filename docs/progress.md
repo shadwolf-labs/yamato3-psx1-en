@@ -117,3 +117,20 @@ menus); then the first review: Jura prologue.
 - Gallery list in full titles (user asked for half-size letters): new 6-pixel hand-drawn font, every title in its
   own space; checked on screen (scrolled the whole list, picked a title: its movie plays). Disc test_t5 (review 1
   now uses it; test_t4 to delete once the battle play-through that uses it ends).
+
+## 2026-11-29 - Review 1 feedback
+**Finished**
+- Review 1 logged: title screen and gallery list approved (small letters liked).
+- "Chariot to Valhalla": "Bonus" plays its scene directly (checked), so that list entry seems never shown.
+- Eternal Jura title subtitle, NEW GAME notice and the Siren Planet card in English (tools/pictures3.py), all checked
+  on screen in Redux. Surveyed all 109 DATA0V pictures: the planet card is the only story picture with Japanese.
+- Test discs: test_t6 (review), test_t6p (NEW GAME jumps to the planet card); t4/t5 deleted.
+
+**Learned**
+- Caption sheets use their own small palettes: measure on screen before choosing colours (two wrong tries here).
+- Battle play-through on t4 froze in Redux at the first battle's start (02:22) - to look at next.
+- Once, the first t6 build booted to the opening movie instead of the title; a rebuild and three part-builds all
+  reached the title. Not reproduced; watch for it.
+
+**Next step**: user review 2; first battle (why the play-through stopped); remaining DATA00 lists; "make save data"
+screen (ゲームタイトル header and a Japanese memory-card message seen there).

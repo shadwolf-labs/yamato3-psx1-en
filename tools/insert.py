@@ -220,7 +220,10 @@ def main():
     tr = load_tsv()
     import title3                          # English title logo (pictures in DATA00)
     import gallerymenu                     # gallery menu list (picture atlas in DATA00)
-    d0 = bytearray(gallerymenu.patch(title3.patch(open(os.path.join(dd, "D", "DATA00.DAT"), "rb").read())))
+    import pictures3                       # Jura title subtitle, NEW GAME notice, Siren Planet card
+    pics = os.environ.get("YM_PICS", "00,0Z,0V").split(",")     # which picture patches (testing)
+    p00 = pictures3.patch_data00 if "00" in pics else (lambda b: b)
+    d0 = bytearray(p00(gallerymenu.patch(title3.patch(open(os.path.join(dd, "D", "DATA00.DAT"), "rb").read()))))
     # memory-card save title (Shift-JIS header, 6 copies in DATA00): same length, "ＦＩＬＥ" at the same place
     ja_t = "宇宙戦艦ヤマト　〜永遠のジュラ編〜　　ＦＩＬＥ".encode("shift_jis")
     en_t = "ＹＡＭＡＴＯ　Ｊｕｒａ　Ｓｔｏｒｙ　　ＦＩＬＥ".encode("shift_jis")
@@ -311,10 +314,13 @@ def main():
         struct.pack_into("<IHH", prog2, o, *ent)
     files.update({"D/DATA00.DAT": bytes(d0), "D/DATA03.DAT": bytes(d3), "SLPS_029.52": bytes(prog2)})
     nloops = 0
-    for b, data0 in (("DATA0Z.DAT", open(os.path.join(dd, "D", "DATA0Z.DAT"), "rb").read()),
+    if "0V" in pics:
+        files["D/DATA0V.DAT"] = pictures3.patch_data0v(open(os.path.join(dd, "D", "DATA0V.DAT"), "rb").read())
+    pz = pictures3.patch_data0z if "0Z" in pics else (lambda b: b)
+    for b, data0 in (("DATA0Z.DAT", pz(open(os.path.join(dd, "D", "DATA0Z.DAT"), "rb").read())),
                      ("DATA0Y.DAT", bytes(d0y))):   # typing speed in the story/callout files
         data, n = type_speed(data0)
-        if n:
+        if n or b == "DATA0Z.DAT":
             files["D/" + b] = data
             nloops += n
     print("typing speed: %d loops changed to %d" % (nloops, TYPE_WAIT))

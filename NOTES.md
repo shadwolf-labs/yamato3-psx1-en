@@ -176,3 +176,18 @@ MODE2/2352 data track, no CD audio, 739,878,048 bytes (314,574 sectors), md5 f71
 - Gallery header (not done): image 4 of sheet 5764 (0,256, 58 halfwords wide): rows ~168-194 "ムービー・映像集"
   (only 映像集 shown), rows ~232-251 "宇宙戦艦ヤマト～遥かなる星イスカンダル" (shown as two lines, ～ reused). The strips
   have a framed background: find their sprite entries (same table format as the list) before redrawing.
+
+## Jura pictures (2026-11-29, tools/pictures3.py)
+- Jura title screen sheet = DATA00 sector 5516. Image 4 (0,260) 4-bit: "～永遠のジュラ編～" rows 0-13, x 4-115; values 2..9
+  bright -> dim green, 10 dark outline, 11-15 another ramp, 0 clear (measured by aligning texels to a screenshot).
+  Also holds 宇宙戦艦 (twice, logo, kept), SPACE BATTLESHIP / YAMATO, NEW GAME etc. (English already), copyright.
+- NEW GAME notice "このゲームは…" = DATA0Z sector 127, one 4-bit image 216x80 (704,256), five 16-row lines, each
+  drawn centred as its own sprite (lines fade in one by one); palette row 600: 1..14 dark -> bright.
+- Story backgrounds: DATA0V; scene blocks use sheets 5418-5868 only (refs {u32 6, u16 sector, u16 count} in DATA0Z).
+  The only one with Japanese is 5789, the Siren Planet card (before Jura's first scene with Dessler): line 1 =
+  rows 224-239, x 0-239 of image (704,256); line 2 = three 52x20 slices at x 68-119, rows 0-59 of image (640,256),
+  shown left to right in top-to-bottom order. The caption sprites use palette row 616 (32 colours): 1..24 greys dark
+  -> white, 25 black (drawn additively = invisible). The caption appears after a button press on the card.
+- DATA0V 1450 (ship card) and 4055 (text card) have Japanese but are Saraba leftovers no Jura block loads: left alone.
+- No LoadImage call while the card shows: backgrounds are 8-bit sheets drawn as sprites into the frame buffer.
+- Debug plan: tools/redux/plans/bp_keys.lua (log calls to an address while pressing keys; YM_NOTRA skips a caller).

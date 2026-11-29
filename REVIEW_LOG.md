@@ -2,13 +2,28 @@
 
 Your feedback on each review, newest last.
 
-## Review 1 (pending): title logo + Jura scenes 0-1
+## Review 1 (2026-11-29): title logo + Jura scenes 0-1
 Disc: test_t5/Yamato3_t5.cue (replaces test_t4). Main title fully English (logo, subtitle lines, buttons,
 credit). Choose the bottom menu item
 (永遠のジュラ編), then NEW GAME: scene 0 (Jura's prologue, voiced) and scene 1 (Kodai dreams of Mamoru).
 | Scene | Build | Status | Notes |
 |---|---|---|---|
-| Title screen | t5 | pending | |
-| Movie gallery menu (Movies button) | t5 | pending | full titles, small letters |
+| Title screen | t5 | APPROVED | "I like the title screen!" |
+| Movie gallery menu (Movies button) | t5 | APPROVED | "The small text in the movie menu looked great"; saw Bonus but not "Chariot to Valhalla" |
+| Eternal Jura title screen | t5 | TO FIX -> fixed in t6 | logo untranslated |
+| Jura intro (start of NEW GAME) | t5 | TO FIX -> fixed in t6 | intro display untranslated |
+| Siren Planet card (picture caption) | t5 | TO FIX -> fixed in t6 | "planet with a title caption" untranslated |
 | Jura 0 | t5 | pending | |
 | Jura 1 | t5 | pending | |
+
+## Review 2 (pending): the fixes from review 1
+- test_t6/Yamato3_t6.cue: title, then Eternal Jura: "~ Eternal Jura ~" under the logo; NEW GAME: the notice in
+  English, then scenes 0 and 1 (still to review from review 1).
+- test_t6p/Yamato3_t6p.cue (jump disc): Eternal Jura, NEW GAME goes straight to the Siren Planet card (press a button
+  on the card for the caption), then Jura's scene with Dessler.
+| Scene | Build | Status | Notes |
+|---|---|---|---|
+| Eternal Jura title subtitle | t6 | pending | |
+| NEW GAME notice | t6 | pending | |
+| Siren Planet card | t6p | pending | |
+| Jura 0, Jura 1 | t6 | pending | from review 1 |
