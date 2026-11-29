@@ -220,6 +220,11 @@ def main():
     tr = load_tsv()
     import title3                          # English title logo (pictures in DATA00)
     d0 = bytearray(title3.patch(open(os.path.join(dd, "D", "DATA00.DAT"), "rb").read()))
+    # memory-card save title (Shift-JIS header, 6 copies in DATA00): same length, "ＦＩＬＥ" at the same place
+    ja_t = "宇宙戦艦ヤマト　〜永遠のジュラ編〜　　ＦＩＬＥ".encode("shift_jis")
+    en_t = "ＹＡＭＡＴＯ　Ｊｕｒａ　Ｓｔｏｒｙ　　ＦＩＬＥ".encode("shift_jis")
+    assert len(ja_t) == len(en_t)
+    d0 = bytearray(bytes(d0).replace(ja_t, en_t))
     d3 = bytearray(enfont.patch(open(os.path.join(dd, "D", "DATA03.DAT"), "rb").read()))
     ja_msgs = {f: [o for o, _ in v] for f, v in json.load(open(os.path.join(paths.ROOT, "work", "messages.json"))).items()}
     problems = []

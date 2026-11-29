@@ -161,3 +161,11 @@ MODE2/2352 data track, no CD audio, 739,878,048 bytes (314,574 sectors), md5 f71
   in bands at rows 26/34/42, line 2 (x 0-152) at 22/30/38/46, palette 1129 (cyan, entries not in brightness
   order: map by luminance). Menu words in image 4: x 80-176 / 176-228 rows 52-63, x 80-164 / 176-228 rows 64-75
   (letter value 4, shadow 1). Credit painted into image 3 (background, palette 1216) at (4,4).
+
+## Gallery menu pictures (found 2026-11-29, not done)
+- Gallery screen sheet: DATA00 sector 5764 (.vrm, images at video memory (0..374, 256)).
+  Image 3 (64,256) 4-bit: ATLAS of all scene titles (オープニング冥王星会戦～火星敗走と帰還鉄屑...) written back to back
+  in 12-pixel rows, palette 1149; each list entry is a sprite cut from it (table to find: u, v, width per title).
+  Image 4 (0,256) 4-bit: frame, "ムービー・映像集", "宇宙戦艦ヤマト～遥かなる星イスカンダル～", 連続再生, Title,
+  OK/EXIT, prompt タイトルを選んで下さい. The DATA00 movie-title messages (piece $888000) are NOT what the list shows.
+- Save title: own save header (6 copies in DATA00) replaced, same length (not yet seen on a memory card screen).
