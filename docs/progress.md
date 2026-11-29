@@ -99,3 +99,16 @@ menus); then the first review: Jura prologue.
   (Jura's prologue and Kodai's dream of his brother). Also confirm the names Mela and "the Siren Planet".
 
 **Next step**: title subtitle lines, menu buttons and credit; first battle; remaining DATA00 lists; other pictures.
+
+## 2026-11-29 - Clean-up and title screen
+
+**Finished**
+- Clean-up (user request): old screenshots/states/test files (~160 MB) and 23 Iscandar/Saraba-only tools and test
+  plans removed. Found 43 GB in another Claude session's scratch folder (Destruction Derby project): not ours,
+  left for the user.
+- Title screen fully English (checked on screen): logo, "Eternal Jura" / "Iscandar Movie Collection",
+  Movies / Library / Make Save Data / Eternal Jura buttons, "Translation by shadwolf-labs" top left.
+- Save title in English (same length; not yet seen on a memory card screen).
+- Gallery menu: sheet, atlas and sprite table found (NOTES.md); not redrawn yet.
+
+**Next step**: gallery menu atlas; first battle screens; remaining DATA00 lists; Jura intro caption picture.
