@@ -24,7 +24,7 @@ def u32(b, o):
     return struct.unpack_from("<I", b, o)[0]
 
 
-def piece_refs(d, sources, fidx=0):
+def piece_refs(d, sources, fidx=0, slack=0):
     """{(sector, count): [(source name, offset)]} for every (fidx, sector, count) entry whose piece size fits
     (fidx = the file's number in the program's file table: DATA00 0, DATA05 12)."""
     out = collections.defaultdict(list)
@@ -33,7 +33,7 @@ def piece_refs(d, sources, fidx=0):
             f, sec, cnt = struct.unpack_from("<IHH", b, o)
             if f == fidx and cnt and sec * 2048 + 4 <= len(d):
                 sz = u32(d, sec * 2048)
-                if (cnt - 1) * 2048 < sz <= cnt * 2048:
+                if (cnt - 1 - slack) * 2048 < sz <= cnt * 2048:   # slack: tables may load extra sectors
                     out[(sec, cnt)].append((name, o))
     return out
 

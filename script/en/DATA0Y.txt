@@ -1,0 +1,21 @@
+# DATA0Y: warp, Wave-Motion Gun and resource-mining callouts in the Jura battles (voiced: Y_STR), keyed by the Japanese.
+時間曲線走査開始。/空間歪曲装置準備よし。	Time-curve scan started./Space distortion device ready.
+出力、１２０％を維持。	Holding output at 120%.
+時間曲線同調……/空間歪曲装置作動開始……/……ワープ‼‼	Time curve synchronized.../Space distortion device on.../...Warp!!
+重力反応あり‼/航行用安全装置が作動‼/……ワープアウトします‼	Gravity reading!/Navigation safety device on!/...Warping out!
+障害物反応あり‼/航行用安全装置が作動‼/……ワープアウトします‼	Obstacle detected!/Navigation safety device on!/...Warping out!
+ん⁉　イレギュラーです‼/理由は不明ですが、航行用安全装置/が作動中‼/……ワープアウトします‼	Huh?! Something's wrong! For some reason the safety device tripped!/...Warping out!
+通常空間を確認‼/ワープアウト成功‼	Normal space confirmed!/Warp-out successful!
+波動砲へエネルギー回路接続。/タキオン粒子、出力上昇‼	Wave-Motion Gun circuit on./Tachyon output rising!
+総員、対ショック、対閃光防御‼	Brace for shock and flash!
+シアーロック解除‼/内圧、限界へ‼	Safety lock released!/Pressure at the limit!
+総員、一日待機。/みんなゆっくり休んでくれ。	All hands, stand by for a day./Everyone, get some rest.
+よし、一日待機だ。/すまんが、技術班だけは真田さんの/指示にしたがって資源の採掘を行っ/てくれ。	All right, we'll stand by for a day. Sorry, tech crew: mine resources as Mr. Sanada directs.
+敵襲です‼	Enemy attack!
+くそ…休ませてもくれないわけか‼/全艦に警報を鳴らせ‼/……総員、戦闘配置‼	Damn... no rest for us!/Sound the alarm on all decks!/...All hands, battle stations!
+……いかん‼/採掘はいったん切り上げよう‼/作業にあたっている者を全て呼び戻/すぞ‼	...No good!/Let's stop the mining for now!/Call back everyone working/out there!
+光学測定の結果が出た……/残念だが、この星にはこれといった/資源はないようだ。	The optical scan is in... I'm afraid this planet has no useful resources.
+光学測定の結果が出た……有用な金/属資源の存在が確認できたぞ。▼一日時間をもらえれば、充分な量の/資源を採掘できるはずだ。	The scan is in... we've found useful metal resources.▼Give me one day, and we can mine plenty of them.
+……輸送船、降下‼/資源採掘を開始‼	...Transport ship, descend!/Begin mining resources!
+よし、資源採掘が終了したぞ。	Good, the mining is finished.
+ふう……/資源採掘、なんとか終了です。	Phew... we managed to finish the mining.

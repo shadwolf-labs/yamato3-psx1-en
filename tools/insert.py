@@ -155,18 +155,18 @@ def fit(en, ja, where, problems):
     return text
 
 
-def insert_data00(tr, d0, d3, problems):
+def insert_data00(tr, d0, d3, problems, fname="DATA00.DAT", fidx=0, own=None):
     """English for DATA00 messages: appended at the end of the message's piece, its pointer (relative to the
     innermost block, tools/data00.py) rewritten; the grown piece goes to the end of DATA03 and every reference
     {0, sector, count} to it (in DATA00 and the program) becomes {3, new sector, count}.
     Returns [(program offset, new entry)]."""
     import data00
-    mine = {o: v for (f, o), v in tr.items() if f == "DATA00.DAT"}
+    mine = {o: v for (f, o), v in tr.items() if f == fname}
     if not mine:
         return []
-    orig = open(data00.D00, "rb").read()
+    orig = open(os.path.join(paths.DISCDIR, "D", fname), "rb").read()
     src = data00.sources()
-    refs = data00.piece_refs(orig, src)
+    refs = data00.piece_refs(orig, src, fidx)
     res = data00.resolve(orig, refs, sorted(mine))
     by_piece = {}
     for o, (en, where) in sorted(mine.items()):
@@ -179,11 +179,11 @@ def insert_data00(tr, d0, d3, problems):
     for (ps, pz), items in sorted(by_piece.items()):
         sec0, cnt0 = ps // 2048, (pz + 2047) // 2048
         where_refs = refs[(sec0, cnt0)]
-        other = sorted({n for n, _ in where_refs} - {"DATA00.DAT", "SLPS_029.52"})
+        other = sorted({n for n, _ in where_refs} - {"DATA00.DAT", "SLPS_029.52", fname})
         if other:
             problems.append("DATA00 piece %06x is also referenced from %s (not moved)" % (ps, ", ".join(other)))
             continue
-        piece = bytearray(orig[ps:ps + pz])
+        piece = bytearray((d0 if fname == "DATA00.DAT" else own if own is not None else orig)[ps:ps + pz])
         for o, en, where, bs, pp in items:
             text = fit(en, orig[o:o + 8192], where, problems)
             while len(piece) % 4:
@@ -196,9 +196,11 @@ def insert_data00(tr, d0, d3, problems):
         for n, ro in where_refs:
             if n == "DATA00.DAT":
                 struct.pack_into("<IHH", d0, ro, 3, sec, cnt)
+            elif n == fname and own is not None:
+                struct.pack_into("<IHH", own, ro, 3, sec, cnt)
             else:
                 prog_refs.append((ro, (3, sec, cnt)))
-        print("DATA00 piece %06x: %d messages, %d -> %d bytes, DATA03 sector %d (%d references)"
+        print(fname[:6] + " piece %06x: %d messages, %d -> %d bytes, DATA03 sector %d (%d references)"
               % (ps, len(items), pz, len(piece), sec, len(where_refs)))
     return prog_refs
 
@@ -271,7 +273,20 @@ def main():
             nblk += 1
             print("%s block %06x: %d messages, main %d -> %d bytes, DATA03 sector %d (%d table entries)"
                   % (fname, bo, len(mine), size, len(main_), sec, len(ents)))
+    import gallery                         # the movie gallery's Iscandar scenes (DATA05); first, because pieces
+    import data00                          # it moves are listed in DATA00 tables that insert_data00 may copy
+    d05 = open(os.path.join(dd, "D", "DATA05.DAT"), "rb").read()
+    gp = []
+    d05, gedits = gallery.build(d05, gp, data00.piece_refs(d05, data00.sources(), 12, slack=1))
+    d05 = bytearray(d05)
+    for n, ro, ent in gedits:
+        struct.pack_into("<IHH", d0 if n == "DATA00.DAT" else d05, ro, *ent)
+    files["D/DATA05.DAT"] = bytes(d05)
+    for pr in gp:
+        print("GALLERY", pr)
     prog_refs = insert_data00(tr, d0, d3, problems)
+    d0y = bytearray(open(os.path.join(dd, "D", "DATA0Y.DAT"), "rb").read())
+    prog_refs += insert_data00(tr, d0, d3, problems, "DATA0Y.DAT", 5, d0y)
     for pr in problems:
         print("PROBLEM", pr)
     if name == "--check":
@@ -288,14 +303,10 @@ def main():
     for o, ent in prog_refs:
         struct.pack_into("<IHH", prog2, o, *ent)
     files.update({"D/DATA00.DAT": bytes(d0), "D/DATA03.DAT": bytes(d3), "SLPS_029.52": bytes(prog2)})
-    import gallery                         # the movie gallery's Iscandar scenes (DATA05)
-    gp = []
-    files["D/DATA05.DAT"] = gallery.build(open(os.path.join(dd, "D", "DATA05.DAT"), "rb").read(), gp)
-    for pr in gp:
-        print("GALLERY", pr)
     nloops = 0
-    for b in ("DATA0Z.DAT", "DATA0Y.DAT"):   # typing speed in the story/callout files (Japanese text left)
-        data, n = type_speed(open(os.path.join(dd, "D", b), "rb").read())
+    for b, data0 in (("DATA0Z.DAT", open(os.path.join(dd, "D", "DATA0Z.DAT"), "rb").read()),
+                     ("DATA0Y.DAT", bytes(d0y))):   # typing speed in the story/callout files
+        data, n = type_speed(data0)
         if n:
             files["D/" + b] = data
             nloops += n

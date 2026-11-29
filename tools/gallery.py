@@ -26,7 +26,7 @@ import paths
 PAL = 0x3827
 LINE = 16
 MAXLINES = 4
-PAIR_LIMIT = 100   # Iscandar 60 (144-cell cache); this engine's cache to be checked
+PAIR_LIMIT = int(os.environ.get('YM_PAIRS', '200'))   # Iscandar 60 (144-cell cache); here 160 checked clean (captures/c1)
 
 
 def split_pages(lines, maxlines):
@@ -112,8 +112,75 @@ def load_en():
     return en
 
 
-def build(d05, problems):
-    """Return DATA05 with the gallery English written in."""
+def place(pb, items, msgs, en, ptrs, ps):
+    """Write the English of one piece into pb (the piece's bytes, possibly with extra room at the end; offsets in
+    pb are relative to the piece start ps on disc). Returns (problems, placed, moved, used bytes)."""
+    probs = []
+    placed = moved = 0
+    end = len(pb)
+    tail = (len(bytes(pb).rstrip(b"\0")) + 3) & ~3
+    segs, fixed, todo = [], [], []
+    for o in sorted(items):
+        if o not in en:
+            continue
+        r = o - ps
+        slot = 12 * len(msgs[o]) + 4
+        b = encode(en[o], msgs[o])
+        pp = ptrs.get("%06x" % o)
+        if pp and ps <= pp[3] < ps + end and ps <= pp[2] <= o:    # pointer must be inside this piece
+            pb[r:r + slot] = bytes(slot)
+            segs.append([r, r + slot])
+            todo.append((o, b))
+        else:
+            fixed.append((r, b, slot, o))
+    for r, b, slot, o in fixed:          # no pointer: must stay in its own place
+        if len(b) <= slot:
+            pb[r:r + slot] = b + bytes(slot - len(b))
+            placed += 1
+        else:
+            probs.append("gallery %06x: English too long for its place and no pointer to move it" % o)
+    segs.append([tail, end])
+    segs.sort()
+    merged = []                       # join areas that touch (or are separated only by zero padding)
+    for sg in segs:
+        if merged and sg[0] - merged[-1][1] <= 8 and not any(pb[merged[-1][1]:sg[0]]):
+            merged[-1][1] = max(merged[-1][1], sg[1])
+        else:
+            merged.append(list(sg))
+    segs = merged
+    top = tail
+    for o, b in sorted(todo, key=lambda t: -len(t[1])):   # largest first, first fit, never before its base
+        p = ptrs["%06x" % o]
+        base, at = p[2] - ps, p[3] - ps
+        for sg in segs:
+            a0 = max(sg[0], base)
+            if sg[1] - a0 >= len(b):
+                pb[a0:a0 + len(b)] = b
+                if a0 != o - ps:
+                    moved += 1
+                else:
+                    placed += 1
+                struct.pack_into("<I", pb, at, a0 - base)      # pointer relative to its block
+                if sg[1] == end:
+                    top = max(top, a0 + len(b))
+                if a0 == sg[0]:
+                    sg[0] = a0 + len(b)
+                else:                 # used the middle of a segment: keep both sides free
+                    segs.append([a0 + len(b), sg[1]])
+                    sg[1] = a0
+                    segs.sort()
+                break
+        else:
+            probs.append("gallery %06x: no room in its piece (%d bytes)" % (o, len(b)))
+    return probs, placed, moved, top
+
+
+GROW = 0x4000          # extra room given to a piece that is moved to the end of DATA05
+
+
+def build(d05, problems, refs=None):
+    """Return (DATA05 with the gallery English written in, [(file, offset, (12, sector, count))] reference
+    changes for pieces that had to move to the end of DATA05). refs: tools/data00.piece_refs(DATA05, ..., 12)."""
     import data00
     d = bytearray(d05)
     msgs = {o: recs for o, recs in json.load(open(os.path.join(paths.ROOT, "work", "sjis_messages.json")))["DATA05.DAT"]}
@@ -131,7 +198,8 @@ def build(d05, problems):
             pieces.setdefault((ptrs[k][0], ptrs[k][1]), []).append(o)
         else:
             pieces.setdefault(("loose", o), []).append(o)
-    placed = moved = 0
+    placed = moved = grown = 0
+    edits = []
     for key, items in sorted(pieces.items(), key=lambda kv: str(kv[0])):
         if key[0] == "loose":
             o = items[0]
@@ -144,64 +212,36 @@ def build(d05, problems):
                     problems.append("gallery %06x: no piece found and English too long for its place" % o)
             continue
         ps, pz = key
-        end = ps + (pz + 2047) // 2048 * 2048
-        tail = (ps + len(bytes(d[ps:end]).rstrip(b"\0")) + 3) & ~3
-        segs = []                         # free areas: the old messages' places and the spare room at the end
-        fixed = []
-        todo = []
-        for o in sorted(items):
-            if o not in en:
+        nsec = (pz + 2047) // 2048
+        size0 = data00.u32(d, ps)        # the size word (may be less than what the tables load)
+        pb = bytearray(d[ps:ps + nsec * 2048])
+        probs, a, b, top = place(pb, items, msgs, en, ptrs, ps)
+        ent = (ps // 2048, nsec)
+        movable = refs is not None and ent in refs and             all(n in ("DATA00.DAT", "DATA05.DAT") for n, _ in refs[ent]) and len(refs[ent]) >= 2
+        if probs and movable:            # retry with room to spare, the piece moved to the end of DATA05
+            pb = bytearray(d[ps:ps + nsec * 2048]) + bytes(GROW)
+            probs, a, b, top = place(pb, items, msgs, en, ptrs, ps)
+            if not probs:
+                new = (top + 2047) // 2048
+                struct.pack_into("<I", pb, 0, max(size0, (top + 3) & ~3))
+                while len(d) % 2048:
+                    d.append(0)
+                sec = len(d) // 2048
+                d += pb[:new * 2048]
+                edits += [(n, ro, (12, sec, new)) for n, ro in refs[ent]]
+                grown += 1
+                placed += a
+                moved += b
                 continue
-            slot = 12 * len(msgs[o]) + 4
-            b = encode(en[o], msgs[o])
-            pp = ptrs.get("%06x" % o)
-            if pp and ps <= pp[3] < end and ps <= pp[2] <= o:    # pointer must be inside this piece
-                d[o:o + slot] = bytes(slot)
-                segs.append([o, o + slot])
-                todo.append((o, b))
-            else:
-                fixed.append((o, b, slot))
-        for o, b, slot in fixed:          # no pointer: must stay in its own place
-            if len(b) <= slot:
-                d[o:o + slot] = b + bytes(slot - len(b))
-                placed += 1
-            else:
-                problems.append("gallery %06x: English too long for its place and no pointer to move it" % o)
-        segs.append([tail, end])
-        segs.sort()
-        merged = []                       # join areas that touch (or are separated only by zero padding)
-        for sg in segs:
-            if merged and sg[0] - merged[-1][1] <= 8 and not any(d[merged[-1][1]:sg[0]]):
-                merged[-1][1] = max(merged[-1][1], sg[1])
-            else:
-                merged.append(list(sg))
-        segs = merged
-        top = tail
-        for o, b in todo:                 # first fit, in address order, never before the pointer's base
-            p = ptrs["%06x" % o]
-            for sg in segs:
-                a0 = max(sg[0], p[2])
-                if sg[1] - a0 >= len(b):
-                    d[a0:a0 + len(b)] = b
-                    if a0 != o:
-                        struct.pack_into("<I", d, p[3], a0 - p[2])   # pointer relative to its block
-                        moved += 1
-                    else:
-                        placed += 1
-                    if sg[1] == end:
-                        top = max(top, a0 + len(b))
-                    sg[0] = a0 + len(b) if a0 == sg[0] else sg[0]
-                    if a0 != sg[0]:       # used the middle/end of a segment: keep the part before it free
-                        segs.append([a0 + len(b), sg[1]])
-                        sg[1] = a0
-                        segs.sort()
-                    break
-            else:
-                problems.append("gallery %06x: no room in its piece (%d bytes)" % (o, len(b)))
-        if top - ps > pz:                 # size word covers what we used (same sectors)
-            struct.pack_into("<I", d, ps, (top - ps + 3) & ~3)
-    print("gallery: %d messages in place, %d moved inside their piece" % (placed, moved))
-    return bytes(d)
+        problems += probs
+        placed += a
+        moved += b
+        if top > size0:                  # size word covers what we used (same sectors)
+            struct.pack_into("<I", pb, 0, (top + 3) & ~3)
+        d[ps:ps + nsec * 2048] = pb[:nsec * 2048]
+    print("gallery: %d messages in place, %d moved inside their piece, %d pieces moved to the end" %
+          (placed, moved, grown))
+    return bytes(d), edits
 
 
 def prepare():
@@ -211,8 +251,8 @@ def prepare():
     import data00
     d = open(os.path.join(paths.DISCDIR, "D", "DATA05.DAT"), "rb").read()
     msgs = [o for o, _ in json.load(open(os.path.join(paths.ROOT, "work", "sjis_messages.json")))["DATA05.DAT"]]
-    refs = data00.piece_refs(d, data00.sources(), 12)
-    real = sorted({(s * 2048, data00.u32(d, s * 2048)) for s, c in refs})
+    refs = data00.piece_refs(d, data00.sources(), 12, slack=1)
+    real = sorted({(s * 2048, c * 2048) for s, c in refs})      # what the game loads: count sectors
     scan = {}
     for s in range(len(d) // 2048):
         sz = data00.u32(d, s * 2048)
