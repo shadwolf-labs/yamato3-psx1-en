@@ -219,7 +219,8 @@ def main():
     names = name_table(prog)
     tr = load_tsv()
     import title3                          # English title logo (pictures in DATA00)
-    d0 = bytearray(title3.patch(open(os.path.join(dd, "D", "DATA00.DAT"), "rb").read()))
+    import gallerymenu                     # gallery menu list (picture atlas in DATA00)
+    d0 = bytearray(gallerymenu.patch(title3.patch(open(os.path.join(dd, "D", "DATA00.DAT"), "rb").read())))
     # memory-card save title (Shift-JIS header, 6 copies in DATA00): same length, "ＦＩＬＥ" at the same place
     ja_t = "宇宙戦艦ヤマト　〜永遠のジュラ編〜　　ＦＩＬＥ".encode("shift_jis")
     en_t = "ＹＡＭＡＴＯ　Ｊｕｒａ　Ｓｔｏｒｙ　　ＦＩＬＥ".encode("shift_jis")

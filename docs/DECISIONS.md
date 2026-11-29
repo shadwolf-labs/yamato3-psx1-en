@@ -22,3 +22,4 @@ Decisions made while working unattended, each with how to reverse it. Decisions 
 | 2026-11-29 | Credit "Translation by shadwolf-labs" painted into the title background, top left (no code) | bottom is taken by the copyright; no hook needed | CREDIT in tools/title3.py |
 | 2026-11-29 | Copyright line on the title left in Japanese | legal notice, not game text | - |
 | 2026-11-29 | Save title "ＹＡＭＡＴＯ　Ｊｕｒａ　Ｓｔｏｒｙ　　ＦＩＬＥ" (same length, FILE in the same place); the ready-made Iscandar/Saraba save titles left as those games write them | the game might write a number at a fixed place; Iscandar/Saraba translations kept their Japanese save names | tools/insert.py (save title) |
+| 2026-11-29 | Gallery list titles shortened to fit each atlas piece (e.g. "Pluto to Mars", "Junk", "Prep", "Course: Solar") | each piece is only as wide as its Japanese (12 px per character) | PIECES in tools/gallerymenu.py |
