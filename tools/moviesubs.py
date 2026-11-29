@@ -1,19 +1,20 @@
-r"""Movie subtitles, drawn by the game during playback (NOTES.md "Movie subtitles"), ported from Iscandar.
+r"""Movie subtitles, drawn by the game during playback (NOTES.md "Movie subtitles"), ported from Saraba
+(Game 2 tools/moviesubs.py), which ported them from Iscandar. Game 3 addresses found with tools/match.py.
 
-The movie player ($80132A18) decodes 24-bit frames in 16-pixel strips with the MDEC; a DMA callback uploads each
-strip with LoadImage (`jal` at $8013314C). The graphics chip cannot draw on 24-bit pictures, so the text is
+The movie player ($80134B5C) decodes 24-bit frames in 16-pixel strips with the MDEC; a DMA callback uploads each
+strip with LoadImage (`jal` at $801352B4). The graphics chip cannot draw on 24-bit pictures, so the text is
 written into each strip's pixels in RAM just before the upload:
 
-  MOVSTART  (replaces `jal $80165650` at $80132A3C, start of a movie): frame counter = 0, picks this movie's
-            subtitle list by disc * 256 + file number (0x250($gp) = index in this disc's file table).
-  MOVFRAME  (replaces `jal $80133B3C` at $80132D08, once per frame in the main loop): counts frames; when the
+  MOVSTART  (replaces `jal $8014E63C` at $80134B80, start of a movie): frame counter = 0, picks this movie's
+            subtitle list by file number (0x278($gp) = index in the program's file table).
+  MOVFRAME  (replaces `jal $80135CA4` at $80134E50, once per frame in the main loop): counts frames; when the
             subtitle changes, renders it into MASK: 320x32 pixels, 2 bits each (0 = picture, 1 = black outline,
             2 = white letter), letters from the 8x15 font (tools/font8.py, as in Iscandar).
   SUBSLICE  (replaces `jal LoadImage` at $8013314C): copies MASK's pixels for this strip into the strip's rows
             BANDY..BANDY+31 (3 bytes per pixel, 48 bytes per row), then jumps to LoadImage.
 
-Subtitles: script/movies.json {"M01": [[start, end, "English"], ...]} (times "m:ss.s" or seconds; 15 frames a
-second). Lines are wrapped at 38 letters, at most 2 lines. A movie name may be on several discs (OPEN00).
+Subtitles: script/movies.json {"C22": [[start, end, "English"], ...]} (times "m:ss.s" or seconds; 15 frames a
+second), the Iscandar list (44 of the 45 movies are the same files). Lines are wrapped at 38 letters, at most 2.
 """
 import json
 import os
@@ -33,12 +34,11 @@ TCX, TCY = 768, 497
 TSX, TSY = 32, 4     # on screen
 
 HOOKS = {  # address: (original word, our label)
-    0x80132A3C: (0x0C059594, "MOVSTART"),   # jal $80165650 near the start of the movie player $80132A18
-    0x80132D08: (0x0C04CECF, "MOVFRAME"),   # jal $80133B3C, once per frame in the main loop
-    0x8013314C: (0x0C059665, "SUBSLICE"),   # jal LoadImage in the strip upload callback
+    0x80134B80: (0x0C05398F, "MOVSTART"),   # jal $8014E63C near the start of the movie player $80134B5C
+    0x80134E50: (0x0C04D729, "MOVFRAME"),   # jal $80135CA4, once per frame in the main loop
+    0x801352B4: (0x0C053A60, "SUBSLICE"),   # jal LoadImage ($8014E980) in the strip upload callback
 }
-GPMOVIE = 0x250      # file number of the movie (Iscandar: 0x234); 0x254 = its frame count
-DISCBYTE = 0x801C545B
+GPMOVIE = 0x278      # file number of the movie (Saraba 0x250, Iscandar 0x234); 0x27C = its frame count
 
 ASM = r"""
 MOVSTART:                   # a0 belongs to $80165650: keep it
@@ -56,12 +56,7 @@ MOVSTART:                   # a0 belongs to $80165650: keep it
     sw zero, 0(t0)
     la t5, CURCNT
     sw zero, 0(t5)
-    lw t1, GPMOVIE(gp)      # file number of this movie (index in this disc's file table)
-    lui t2, 0x801c
-    lbu t2, 0x545b(t2)      # disc (0-2): key = disc * 256 + file number
-    nop
-    sll t2, t2, 8
-    addu t1, t1, t2
+    lw t1, GPMOVIE(gp)      # file number of this movie (index in the program's file table) = key
     la t2, SUBDIR
     ori t4, zero, 0xffff
 MS_L:
@@ -82,13 +77,13 @@ MS_N:
     b MS_L
     addiu t2, t2, 8
 MS_DONE:
-    j 0x80165650            # what the hook replaced (a0 = 0 is set in the delay slot before our jump)
+    j 0x8014e63c            # what the hook replaced (a0 = 0 is set in the delay slot before our jump)
     nop
 
 MOVFRAME:
     addiu sp, sp, -24
     sw ra, 16(sp)
-    jal 0x80133b3c          # what we replaced
+    jal 0x80135ca4          # what we replaced
     nop
     jal SUBTICK
     nop
@@ -403,7 +398,7 @@ SS_NROW:
     bne t6, zero, SS_ROW
     nop
 SS_GO:
-    j 0x80165994            # LoadImage
+    j 0x8014e980            # LoadImage
     nop
 
     .align 2
@@ -443,12 +438,12 @@ def frames(t):
 
 
 def keys_of(name, tables):
-    """[disc * 256 + file number] for every disc whose file table has this movie"""
+    """[file number] of this movie in the program's file table"""
     out = []
     for disc, names in tables.items():
         for k, n in enumerate(names):
             if n.rsplit(".", 1)[0].upper() == name.upper():
-                out.append((disc - 1) * 256 + k)
+                out.append(k)
     if not out:
         raise ValueError("movie %s not on any disc" % name)
     return out
@@ -473,7 +468,7 @@ def wrap(text, width=WIDTH):
 def tables(program):
     """disc -> file names of the program's per-disc file tables (24-byte entries: u32 kind, name)"""
     out = {}
-    for disc, o in ((1, 0x81D50), (2, 0x82230), (3, 0x82710)):
+    for disc, o in ((1, 0x6B490),):
         names = []
         while struct.unpack_from("<I", program, o)[0] in (1, 2):
             names.append(program[o + 4:o + 24].split(b"\0")[0].decode().split("\\")[-1])

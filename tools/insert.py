@@ -288,6 +288,11 @@ def main():
     for o, ent in prog_refs:
         struct.pack_into("<IHH", prog2, o, *ent)
     files.update({"D/DATA00.DAT": bytes(d0), "D/DATA03.DAT": bytes(d3), "SLPS_029.52": bytes(prog2)})
+    import gallery                         # the movie gallery's Iscandar scenes (DATA05)
+    gp = []
+    files["D/DATA05.DAT"] = gallery.build(open(os.path.join(dd, "D", "DATA05.DAT"), "rb").read(), gp)
+    for pr in gp:
+        print("GALLERY", pr)
     nloops = 0
     for b in ("DATA0Z.DAT", "DATA0Y.DAT"):   # typing speed in the story/callout files (Japanese text left)
         data, n = type_speed(open(os.path.join(dd, "D", b), "rb").read())

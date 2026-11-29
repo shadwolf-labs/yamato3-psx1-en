@@ -4,7 +4,7 @@
 Sheets:
 - Script: every message (work/script_ja.txt from tools/dumpscript.py): file, offset, Japanese, English
   (empty until translated), where the same text first appears. "/" = new line, "▼" = wait for a button.
-- Movies: English subtitles reused from the Iscandar translation (script/movies_iscandar.json; 44 of the 45
+- Movies: English subtitles reused from the Iscandar translation (script/movies.json; 44 of the 45
   movies are identical to Iscandar's).
 """
 import json
@@ -52,7 +52,7 @@ def main():
         ws.append([n, f, off, where(f), t, "", "" if same == ref else same])
         ws.cell(ws.max_row, 5).alignment = Alignment(wrap_text=True)
     ws = sheet(wb, "Movies", ["Movie", "Start", "End", "English (from Iscandar, checked by ear there)"], [10, 10, 10, 80])
-    subs = json.load(open(os.path.join(paths.ROOT, "script", "movies_iscandar.json"), encoding="utf8"))
+    subs = json.load(open(os.path.join(paths.ROOT, "script", "movies.json"), encoding="utf8"))
     for name, lines in subs.items():
         if isinstance(lines, list):
             for row in lines:

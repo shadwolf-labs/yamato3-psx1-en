@@ -24,13 +24,14 @@ def u32(b, o):
     return struct.unpack_from("<I", b, o)[0]
 
 
-def piece_refs(d, sources):
-    """{(sector, count): [(source name, offset)]} for every (0, sector, count) entry whose piece size fits."""
+def piece_refs(d, sources, fidx=0):
+    """{(sector, count): [(source name, offset)]} for every (fidx, sector, count) entry whose piece size fits
+    (fidx = the file's number in the program's file table: DATA00 0, DATA05 12)."""
     out = collections.defaultdict(list)
     for name, b in sources.items():
         for o in range(0, len(b) - 8, 4):
             f, sec, cnt = struct.unpack_from("<IHH", b, o)
-            if f == 0 and cnt and sec * 2048 + 4 <= len(d):
+            if f == fidx and cnt and sec * 2048 + 4 <= len(d):
                 sz = u32(d, sec * 2048)
                 if (cnt - 1) * 2048 < sz <= cnt * 2048:
                     out[(sec, cnt)].append((name, o))
@@ -64,18 +65,20 @@ def resolve(d, refs, msgs):
         if not own:
             out[o] = None
             continue
-        ps, pz = own[0]
-        if ps not in nested:
-            nested[ps] = blocks_in(d, ps, pz)
-        cands = [(ps, pz)] + sorted([b for b in nested[ps] if b[0] <= o < b[0] + b[1]], key=lambda b: b[1])
         found = None
-        for bs, bz in reversed(cands):   # innermost first
-            rel = struct.pack("<I", o - bs)
-            hits = [k for k in range(bs, bs + bz, 4) if d[k:k + 4] == rel]
-            if len(hits) == 1:
-                found = (ps, pz, bs, hits[0])
-                break
-            if len(hits) > 1:
+        for ps, pz in sorted(own, reverse=True):   # nearest piece first (with several candidates some are false)
+            if ps not in nested:
+                nested[ps] = blocks_in(d, ps, pz)
+            cands = [(ps, pz)] + sorted([b for b in nested[ps] if b[0] <= o < b[0] + b[1]], key=lambda b: b[1])
+            for bs, bz in reversed(cands):   # innermost first
+                rel = struct.pack("<I", o - bs)
+                hits = [k for k in range(bs, bs + bz, 4) if d[k:k + 4] == rel]
+                if len(hits) == 1:
+                    found = (ps, pz, bs, hits[0])
+                    break
+                if len(hits) > 1:
+                    break
+            if found:
                 break
         out[o] = found
     return out
