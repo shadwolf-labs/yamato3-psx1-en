@@ -202,8 +202,26 @@ def titles(d, sp):
         piece(d, o + 64)
 
 
+ANALYZER = (124, 48, 180, 60)   # image #1: アナライザー in the crew pop-up lists (white 15, shadow 14) -> Analyzer
+                                # (Saraba commit 3930d2f; the same pixels in Game 3)
+
+
+def analyzer(d):
+    from PIL import Image, ImageDraw, ImageFont
+    u0, v0, u1, v1 = ANALYZER
+    f = ImageFont.truetype(os.path.join(HERE, "fonts", "DejaVuSans-Bold.ttf"), 10)
+    m = Image.new("L", (u1 - u0, v1 - v0), 0)
+    ImageDraw.Draw(m).text((1 - f.getbbox("Analyzer")[0], 1 - f.getbbox("A")[1]), "Analyzer", font=f, fill=255)
+    for y in range(v1 - v0):
+        for x in range(u1 - u0):
+            on = m.getpixel((x, y)) >= 110
+            sh = x and y and m.getpixel((x - 1, y - 1)) >= 110
+            put(d, u0 + x, v0 + y, 15 if on else (14 if sh else 0))
+
+
 def build(d0):
     d = bytearray(d0)
+    analyzer(d)
     fix_names(d)
     words(d)
     SPANS.update(save_load(d))

@@ -263,3 +263,14 @@ panels, save/load screens, later battles.
   piece is DATA00 {0, 1763, 48} in a small DATA00 list at $60C (with {0,160,11} and the scene block {0,1578,24});
   the code reading that list was not found by a constant search (indexed access). Not pursued further.
 - Suggestion to the user: look at the results screen when playing the first battle during review.
+
+## 2026-11-29 - Analyzer picture; battle controls worked out (test_t22)
+- User found アナライザー still Japanese in the Others crew pop-up: Saraba had fixed the same picture (commit
+  3930d2f); ported (tools/uisheet.py analyzer()), checked on screen after a power-on run of test_t22
+  (captures/tour/an22_crew.png). Also ported Saraba's seedless table search (msgtables.seeds): no new texts here.
+- Note: the build reads Saraba's script/data00_en.json live, so its later wording changes reach Game 3 builds.
+- User suspected a broken menu ("only Main 1"): checked on the ORIGINAL disc - same single 第一主砲 hint box, same
+  behaviour. Battle controls seen: course mode Left/Right turns the arrow, Circle launches ("Yamato, launch!"), the
+  ship sails to the blue hex in real time and the guns fire by themselves; on the battle map the cursor + Circle
+  fires at an enemy in range, Circle with the cursor on the Yamato brings back the team wheel (original disc).
+- test_t21 kept while the user plays it; test_t22 is the newest.

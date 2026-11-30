@@ -182,7 +182,7 @@ def analyse(name, d):
         return pickle.load(open(cache, "rb"))
     L = [int(o, 16) for f, o, t in (l.rstrip(NL).split(TAB, 2) for l in
          open(os.path.join(paths.ROOT, "work", "script_ja.txt"), encoding="utf8")) if f == name + ".DAT"]
-    T = msgtables.find(d, set(L))
+    T = msgtables.find(d, set(L) | msgtables.seeds(d))   # seeds: messages the text scan missed
     if name == "DATA00":
         R = regions(d)
     else:   # no file table known: a table's messages and the zero bytes after them up to their sector's end

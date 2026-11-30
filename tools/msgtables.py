@@ -90,3 +90,19 @@ if __name__ == "__main__":
                                                    encoding="utf8"), ensure_ascii=False)
     for u in unk[:40]:
         print(u)
+
+
+def seeds(d):
+    """every position where a run of records starts (not right after another record): seeds for find() that do
+    not depend on the text scan (Saraba commit 3930d2f: it missed e.g. mission briefing panels)"""
+    import numpy as np
+    w = np.frombuffer(d[:len(d) // 4 * 4], dtype="<u4")
+    idx = np.arange(len(w) - 3)
+    fl = w[idx] & 0xFFFF
+    code = (w[idx] >> 16).astype(np.int32)
+    code = np.where(code >= 0x8000, code - 0x10000, code)
+    pal = w[idx + 2] >> 16
+    rec = ((fl == 0) | (fl == 0x10)) & (code % 18 == 0) & (pal == 0x3820)
+    prev = np.zeros_like(rec)
+    prev[3:] = rec[:-3]
+    return set(int(x) for x in np.nonzero(rec & ~prev)[0] * 4)
