@@ -242,3 +242,11 @@ panels, save/load screens, later battles.
   "Space Battleship Yamato / The Faraway Planet Iscandar"). The last four need a memory card holding saves:
   not seen on screen yet (Redux runs have no card).
 - test_t18 deleted (replaced by test_t19).
+
+## 2026-11-29 - Leftover pictures traced (test_t20)
+- Traced every leftover Japanese picture piece to the screens that use it (NOTES "Leftover Japanese pictures").
+  Only 戦績 is used (battle results screen header) -> "RESULTS" (tools/resultsheet.py; preview checked, the
+  screen itself needs a won battle: not seen yet). Ship types, パトロール, 読, 込: no screen uses them.
+- Game 2 ported the small battle subtitles and confirmed the same measurements; its "FONT:" text-replacement
+  warning does not apply here (labels FONT and BFONT assemble to different addresses).
+- test_t20 runs into the battle (Redux, from the pre-battle checkpoint). test_t19 deleted.

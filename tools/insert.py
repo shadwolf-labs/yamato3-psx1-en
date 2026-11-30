@@ -228,7 +228,9 @@ def main():
     import uisheet                         # battle interface pictures (team wheel letters, Boost, titles), as Saraba
     import mapname                         # star map title (picture)
     import savesheet                       # make-save-data / memory card screen titles and game names
-    pb = (lambda b: savesheet.build(mapname.patch(uisheet.build(banners.build(b))))) if "UI" in pics else (lambda b: b)
+    import resultsheet                     # battle results header 戦績
+    pb = ((lambda b: resultsheet.build(savesheet.build(mapname.patch(uisheet.build(banners.build(b))))))
+          if "UI" in pics else (lambda b: b))
     d0 = bytearray(pb(p00(gallerymenu.patch(title3.patch(open(os.path.join(dd, "D", "DATA00.DAT"), "rb").read())))))
     # memory-card save title (Shift-JIS header, 6 copies in DATA00): same length, "ＦＩＬＥ" at the same place
     ja_t = "宇宙戦艦ヤマト　〜永遠のジュラ編〜　　ＦＩＬＥ".encode("shift_jis")

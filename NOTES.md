@@ -244,3 +244,14 @@ MODE2/2352 data track, no CD audio, 739,878,048 bytes (314,574 sectors), md5 f71
   docs/handoff_game2_battle_subs.md.
 - Testing new code from an older save state: tools/redux/drive.lua `load` puts the new block at $801EEC00 and
   `poke` sets the hook calls (labels move): captures/t17/plan.lua.
+
+## Leftover Japanese pictures: which screens use them (2026-11-29)
+- Method: search every file (DATA*.DAT, program) for 32-byte sprite entries (tpage at +0, screen box at +8,
+  uv u0 v0 u1 v1 u1-1 v1-1 at +24) whose uv lies inside the Japanese piece; sheets located by matching video
+  memory rows to DATA00 (image #2 = tpage 12, the tpage-14 sheet at DATA00 $11280, results sheet $38A258 tpage 31).
+- Used: 戦績 only - results screen header (piece $371800, entries $3759BC + shadow $3759DC) -> "RESULTS"
+  (tools/resultsheet.py). Also 0x15B7D8 uses only "TEAM" of "TEAM パトロール".
+- Not used by any sprite table: allied ship types 高速輸送空母 / アンドロメダ / 主力戦巡洋 (image #2 x 176-256,
+  y 32-68), 読 / 込, パトロール - left over from Saraba's sheets (no allied ships in Jura's battle). Assumed unused:
+  the program could still build such uv itself (not checked).
+- Star map title and save screen pictures: tools/mapname.py, tools/savesheet.py.
