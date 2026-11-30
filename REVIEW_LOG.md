@@ -23,12 +23,15 @@ credit). Choose the bottom menu item
   on the card for the caption), then Jura's scene with Dessler.
 | Scene | Build | Status | Notes |
 |---|---|---|---|
-| Title: SPACE BATTLESHIP YAMATO line | t21 | pending | user: "missing Space Battleship Yamato logo"; then "should be bigger", "very rough looking" -> redrawn |
+| Title: SPACE BATTLESHIP YAMATO line | t21 | APPROVED | user: "missing Space Battleship Yamato logo"; then "should be bigger", "very rough looking" -> redrawn |
 | Eternal Jura title subtitle | t13 | APPROVED | "great! I like the green and the tildes" |
-| NEW GAME notice | t21 | pending | |
+| NEW GAME notice | t21 | APPROVED | |
 | Siren Planet card | t6p | APPROVED | "looked great"; the caption shows by itself, no button needed (my instructions were wrong) |
-| Jura 0, Jura 1 | t21 | pending | from review 1 |
+| Jura 0, Jura 1 | t21 | APPROVED | from review 1 |
 | Title: subtitle lines | t13 | TO FIX -> fixed in t14 | user: same size for both lines, "&" between them (the menu serves both) |
 | Dialogue text colour | t13 | TO FIX -> fixed in t14 | user: light grey (same as the box border) hard to read, make it white |
 
 Battle menus: user asks to follow how Saraba (Game 2) handled them (same engine), for consistency.
+Review 2 result (test_t21, 2026-11-29): user "all looks great!" - title line, NEW GAME notice, Jura 0-1, first
+battle (menus, small bottom-left voice subtitles, star map) approved. Results screen not seen yet (battle not won:
+user didn't find how to move) - second try running.
