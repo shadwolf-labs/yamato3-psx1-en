@@ -273,7 +273,7 @@ panels, save/load screens, later battles.
   behaviour. Battle controls seen: course mode Left/Right turns the arrow, Circle launches ("Yamato, launch!"), the
   ship sails to the blue hex in real time and the guns fire by themselves; on the battle map the cursor + Circle
   fires at an enemy in range, Circle with the cursor on the Yamato brings back the team wheel (original disc).
-- test_t21 kept while the user plays it; test_t22 is the newest.
+- test_t22 is the newest; test_t21 deleted after the user finished with it.
 
 ## 2026-11-29 - "Yamato won't move" (user, playing test_t21)
 - User: after a course the Yamato turns but never moves, even after waiting a day. Suspected the menu change.
