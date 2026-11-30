@@ -274,3 +274,11 @@ panels, save/load screens, later battles.
   ship sails to the blue hex in real time and the guns fire by themselves; on the battle map the cursor + Circle
   fires at an enemy in range, Circle with the cursor on the Yamato brings back the team wheel (original disc).
 - test_t21 kept while the user plays it; test_t22 is the newest.
+
+## 2026-11-29 - "Yamato won't move" (user, playing test_t21)
+- User: after a course the Yamato turns but never moves, even after waiting a day. Suspected the menu change.
+- Checked in Redux with identical presses (course, arrow right, Circle, watch 40 s): test_t22, test_t22 built
+  without the DATA00 menu change (YM_SKIP=D00), and the ORIGINAL disc - all three behave the same: "launch",
+  the ship turns, a blue hex appears ahead, the ship stays put. So not caused by the translation.
+- My earlier claims that the ship "moved" were wrong (it only turned); how movement really works is unknown.
+  Also wrong: F10 is fast-forward in this DuckStation (screenshot = F12).
