@@ -33,7 +33,8 @@ which uses the same engine; the movie subtitles come from Iscandar (44 of 45 mov
     Iscandar/Saraba (titles matched to those translations if possible).
 13. **Whole-game checks**: memory, glyph cache, 1x/2x CD speed, real-hardware rules, play-through.
 14. **Release**: disc checked against Redump, xdelta patch, README with title-screen screenshots, public repo
-    github.com/shadwolf-labs/yamato3-psx1-en, v1.0 - when you say the game is done.
+    github.com/shadwolf-labs/yamato3-psx1-en, v1.0 - when you say the game is done. The README must not mention
+    the first battle being unwinnable (user, 2026-11-30).
 
 ## Decisions made by the user (2026-11-28)
 1. English title: Space Battleship Yamato: The Tracks of Heroes; "The Tracks of Heroes" goes into the title graphic.
