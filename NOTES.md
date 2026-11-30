@@ -255,3 +255,20 @@ MODE2/2352 data track, no CD audio, 739,878,048 bytes (314,574 sectors), md5 f71
   y 32-68), 読 / 込, パトロール - left over from Saraba's sheets (no allied ships in Jura's battle). Assumed unused:
   the program could still build such uv itself (not checked).
 - Star map title and save screen pictures: tools/mapname.py, tools/savesheet.py.
+
+## Whole-game checks (2026-11-30)
+- Memory: game heap $80010000-$80100000 = chain of blocks {next, prev, size words | bit 31 used}, ending with
+  next = 0; free = the top (end of the chain to $80100000) + gaps. Translated Jura scenes grow by up to 17 KB
+  (block 8, $3A3800); least free heap seen during the three biggest (blocks 8 / 21 / 25, jump discs, dumps every
+  15 s): 371 / 285 / 214 KB. The first battle fills the heap to the top (checked earlier): untouched by us.
+  (tools/heapwalk.py still has Saraba's globals; the walk above is the Game 3 one.)
+- Real hardware: our code $801EEC00-$801FB000 (46.5 of 50 KB used), above the program's variables (cleared
+  $80181270-$801EEB30 at start-up); stack measured down to $801FFB50 (~19 KB margin). EXE 1,030,144 bytes.
+  The assembler rejects load-delay hazards. Subtitle texture uploaded with LoadImage before DrawOTag; the drawing
+  list link we add is undone the next frame.
+- CD timing: all user play-throughs ran in DuckStation at default (real console) CD timing; Redux runs too.
+- Gallery captions found by a whole-picture search (box 16 + letters 15/0, only indices <= 16): 3 more than
+  Iscandar's list (Officer Academy, Earth Fleet Command, 144 days later / Milky Way, Orion). The same pictures
+  are on Iscandar's disc (DATA11 sectors 845, 848, 4537) and are not in its caption list: probably still
+  Japanese in the Iscandar translation (not changed: other project).
+- DATA0V sector 3051 (サーベラー caption, a Saraba picture) is referenced by nothing: unused leftover.
