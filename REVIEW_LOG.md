@@ -39,3 +39,13 @@ Follow-up (2026-11-29): user approved everything except the results screen, whic
 won't move in the first battle. Checked: the ORIGINAL disc behaves the same (same presses, Redux), so it is not
 caused by the translation. RESULTS header: picture checked in the data only, never seen on screen.
 | Battle results screen (RESULTS) | t22 | NOT REACHABLE | ship won't move; same on the original disc |
+
+## Review 3 (pending): picture captions (found after Game 2's scene-card report)
+- test_t24/Yamato3_t24.cue: Movies -> Play All: prologue card (date, time, fleet, flagship EIYU, Pluto sector),
+  then Mars / Mars Observation Base / Near the Martian Polar Cap (Iscandar's English).
+- test_t24e/Yamato3_t24e.cue (jump disc): Eternal Jura, NEW GAME plays the last two scenes: ending credits
+  (Voice / Production / Creator & Supervisor) and the "Now on Sale!!" advert.
+| Scene | Build | Status | Notes |
+|---|---|---|---|
+| Gallery prologue + Mars captions | t24 | pending | |
+| Jura ending credits + advert | t24e | pending | |

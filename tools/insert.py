@@ -260,6 +260,9 @@ def main():
     for fname in sorted({f for f, _ in tr} & {"DATA0Z.DAT"}):
         p = os.path.join(dd, "D", fname)
         d = open(p, "rb").read()
+        if fname == "DATA0Z.DAT" and "UI" in pics:
+            import endcards                # Jura ending credits / advert pictures (their sprites are in a block
+            d = endcards.patch(d)          # main part, which is copied to DATA03 below)
         fidx = names.index(fname)
         for bo, size in blocks(d):
             mine = sorted((o, v) for (f, o), v in tr.items() if f == fname and bo <= o < bo + size)
@@ -345,7 +348,12 @@ def main():
     nloops = 0
     if "0V" in pics:
         files["D/DATA0V.DAT"] = pictures3.patch_data0v(open(os.path.join(dd, "D", "DATA0V.DAT"), "rb").read())
-    pz = pictures3.patch_data0z if "0Z" in pics else (lambda b: b)
+    pz0 = pictures3.patch_data0z if "0Z" in pics else (lambda b: b)
+    if "UI" in pics:
+        import endcards
+        pz = lambda b: endcards.patch(pz0(b))
+    else:
+        pz = pz0
     for b, data0 in (("DATA0Z.DAT", pz(open(os.path.join(dd, "D", "DATA0Z.DAT"), "rb").read())),
                      ("DATA0Y.DAT", bytes(d0y))):   # typing speed in the story/callout files
         data, n = type_speed(data0)

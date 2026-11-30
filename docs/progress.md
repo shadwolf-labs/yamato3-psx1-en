@@ -300,3 +300,8 @@ panels, save/load screens, later battles.
   -> Iscandar's English pixels (hash-checked); prologue card (DATA11 sector 241, reworded) redrawn. Checked on
   screen in Play All (test_t23, captures/pa23_z.png, pa23_z2.png): prologue lines, Mars, Mars Observation Base.
   The later ones (Pluto base, Balan, Octopus...) are written the same way, not yet seen on screen.
+- Jura ending credit cards and the "now on sale" advert in English (tools/endcards.py; pieces re-shared within
+  their pictures). Checked on screen with jump disc test_t24e (--start 25; captures/end24_z.png).
+- tools/capfind3.py: finds below-row-224 caption boxes in every picture list (gallery's DATA11 ones).
+- Title-menu note for runs from captures/b17/title.sstate: menu presses need ~180 frames between them.
+- test_t24 = everything (review disc); test_t24e = jump to the Jura ending; t22/t23 deleted.
