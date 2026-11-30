@@ -226,7 +226,8 @@ def main():
     p00 = pictures3.patch_data00 if "00" in pics else (lambda b: b)
     import banners                         # MISSION banner (picture), Saraba's English
     import uisheet                         # battle interface pictures (team wheel letters, Boost, titles), as Saraba
-    pb = (lambda b: uisheet.build(banners.build(b))) if "UI" in pics else (lambda b: b)
+    import mapname                         # star map title (picture)
+    pb = (lambda b: mapname.patch(uisheet.build(banners.build(b)))) if "UI" in pics else (lambda b: b)
     d0 = bytearray(pb(p00(gallerymenu.patch(title3.patch(open(os.path.join(dd, "D", "DATA00.DAT"), "rb").read())))))
     # memory-card save title (Shift-JIS header, 6 copies in DATA00): same length, "ＦＩＬＥ" at the same place
     ja_t = "宇宙戦艦ヤマト　〜永遠のジュラ編〜　　ＦＩＬＥ".encode("shift_jis")

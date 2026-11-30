@@ -218,3 +218,17 @@ panels, save/load screens, later battles.
   battle (captures/b17). test_t16 deleted.
 - Hand-over for Game 2: docs/handoff_game2_battle_subs.md (user passes the prompt).
 - Next: the remaining battle screens, save/load screens, review 2 on test_t17.
+
+## 2026-11-29 - Rest of the first battle's screens (test_t18)
+- Toured every team from a team-menu checkpoint (tools/redux/plans/tour.lua; captures/tour/*_sheet.png) with the
+  glyph log: Battle (Fire Guns list Main 1-3 / Sub 1-2 / All Guns, W-M Gun), Nav (Course, Warp, Crew -> transfer
+  to Emergency Helm with its picture and "Yamato turn speed up."), Tech (Fix -> Pick Repair screen "46cm Shock
+  Gun x3", Dmg/Cond; Make list Depth Charges / Multi-Warhead Torp. / Long-Range Missile / Repair Unit Alpha /
+  W-M Energy Pack), Comms (Comms, Star Map), Others (Boost, Wait -> "All hands, stand by for a day."). All
+  English; the only non-English glyph drawn was the game's full-width % in "Dmg: 0%" (fine).
+- Found and fixed: the Star Map's place name is part of the map picture (DATA00 $87F854): サイレンの星 ->
+  "Siren Planet" (tools/mapname.py), checked on screen (captures/tour/m18_z.png).
+- Seen in video memory but not on screen yet (pictures, also still Japanese in Saraba): allied ship-type pieces
+  (アンドロメダ, 高速輸送空母, 主力戦艦, 巡洋艦... in interface image #2), 戦績 (results sheet), パトロール, 移. Their
+  screens need allies / a won battle: next.
+- Comms orders did nothing here (no allies in this battle). test_t17 deleted (replaced by test_t18).
