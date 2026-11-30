@@ -208,3 +208,13 @@ its tab row ("It's reckless, but no choice." over Others/Boost). Options: keep, 
 **Not yet seen**: comms orders, crew move confirmation, fighter launch, production, enemy lists, map info
 panels, save/load screens, later battles.
 **Next**: review with the user; then the remaining battle screens and the make-save-data screen.
+
+## 2026-11-29 - Battle voice subtitles moved (test_t17)
+- User compared mockups (top / middle / small bottom-left) and chose small bottom-left, 8 px font, outline only;
+  Game 2 asked to raise it 12 px (clears its Comms bar) - user approved there.
+- Built: tools/smallfont.py (+ fonts/small8.bin), new drawing code in tools/voicesubs.py (own clock, BRENDER).
+- Checked in Redux: from the pre-battle checkpoint with the new code loaded, the battle voice lines show bottom-left
+  (ink x 8, bottom y 181); 3-line texts checked with a test-only text swap. test_t17 runs from power-on into the
+  battle (captures/b17). test_t16 deleted.
+- Hand-over for Game 2: docs/handoff_game2_battle_subs.md (user passes the prompt).
+- Next: the remaining battle screens, save/load screens, review 2 on test_t17.
