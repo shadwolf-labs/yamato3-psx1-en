@@ -232,3 +232,13 @@ panels, save/load screens, later battles.
   (アンドロメダ, 高速輸送空母, 主力戦艦, 巡洋艦... in interface image #2), 戦績 (results sheet), パトロール, 移. Their
   screens need allies / a won battle: next.
 - Comms orders did nothing here (no allies in this battle). test_t17 deleted (replaced by test_t18).
+
+## 2026-11-29 - Save / load / option screens (test_t19)
+- Toured Make Save Data, Jura LOAD GAME and OPTION (glyph log clean): load screen ("Load", memory card slots,
+  messages) and option screen (OPTION, DEFAULT, VIBRATION, VOICE / SCENARIO, ANIMATION, OK) already English.
+- Fixed: the save screen's picture sheet (DATA00 $B297E4; tools/savesheet.py): ゲームタイトル -> "Game Title"
+  (checked on screen, captures/tour/sd19_z.png), セーブデータ -> "Save Data", フォーマット -> "Format", and the
+  names of the other two games shown for their saves ("Farewell to Space Battleship Yamato / Soldiers of Love",
+  "Space Battleship Yamato / The Faraway Planet Iscandar"). The last four need a memory card holding saves:
+  not seen on screen yet (Redux runs have no card).
+- test_t18 deleted (replaced by test_t19).
