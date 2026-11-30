@@ -284,3 +284,15 @@ panels, save/load screens, later battles.
   Also wrong: F10 is fast-forward in this DuckStation (screenshot = F12).
 - User: everything else approved; the results screen can't be reached ("the game is broken"). Logged as not
   reachable; the RESULTS picture stays as built (checked in the data only).
+
+## 2026-11-29 - Scene caption cards (Game 2's find) - present here too
+- Ported Game 2's caption scan (tools/capscan2.py, capsheet.py, capsheet2.py; one disc, all DATA files): 135
+  candidates (DATA00 18, DATA05 50, DATA0Z 67); 44 rendered (captures/capr_0.png, capr_1.png).
+- Jura ending (DATA0Z scene block 26, $889800): staff credit cards in an 8-bit picture strip: 声の出演 / 井上喜久子,
+  原作・総設定・監修 / 松本零士, 制作 (captures/capr_kanji.png).
+- Movie gallery (Iscandar scenes, DATA05): place/date captions still Japanese, seen on screen (captures/end22,
+  "Play All" was entered by mistake): 西暦2199年8月21日 / 地球時間16時56分, 冥王星宙域 S-16エリア,
+  地球防衛軍第32日本艦隊, 旗艦・M-21741式指揮戦艦「えいゆう」, 火星, 同・観測基地, 火星極冠付近. Wording differs from
+  Iscandar's own captions (地球連合 / 司令戦艦225号), so Iscandar's English (../tools/captions.py) is the style guide,
+  not a drop-in. DATA05 candidates are not located by capsheet2 (no story scene blocks there): to do.
+- test_t22e (jump to Jura blocks 25-26) built for the ending; its run entered the gallery instead (menu path).
