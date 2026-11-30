@@ -31,7 +31,36 @@ PRO_LINES = [  # (row0, row1, col0, col1, English)
     (160, 173, 2, 238, "Flagship: M-21741 Command Battleship EIYU"),   # 旗艦・M-21741式指揮戦艦「えいゆう」
     (177, 189, 4, 150, "Pluto Sector, Area S-16"),              # 冥王星宙域 S-16エリア
 ]
-PRO_RAMP = {4: 14, 3: 10, 2: 7, 1: 4}   # level -> index (palette 600: 1 dark .. 14 bright, 15 clear)
+PRO_RAMP = {4: 14, 3: 10, 2: 7, 1: 4}
+# Captions Iscandar's list does not have (its finder only looked below row 224); found by a whole-picture search
+# (box 16 + letters, only indices <= 16). (image pixel offset in DATA11, W, row0, row1, col0, col1, English);
+# box 16, letters 15 or 0 (0 if the box holds any 0, as Iscandar's strip_box), greys 4/8/12
+EXTRA = [
+    (9211196, 248, 200, 227, 152, 247, "144 days later\nMilky Way, Orion"),   # 同・144日後 / 銀河系・オリオン
+                                                                           # (DATA11 sector 4483, image x576)
+    (1698060, 244, 36, 55, 160, 235, "Officer Academy"),       # 士官学校 (DATA11 sector 829, image x640)
+    (1698060, 244, 60, 79, 72, 227, "Earth Fleet Command"),    # 同・地球艦隊司令部 (Iscandar's term; 同 dropped)
+]
+
+
+def render_multi(text, width, height):
+    """centred lines (Iscandar's captions.render_line for two-line strips) -> levels 0-4"""
+    from PIL import Image, ImageDraw, ImageFont
+    size = height
+    while True:
+        f = ImageFont.truetype(TTF, size * 3)
+        m = Image.new("L", (width * 3, height * 3), 0)
+        dr = ImageDraw.Draw(m)
+        bb = dr.multiline_textbbox((0, 0), text, font=f, align="center", spacing=0)
+        if bb[2] - bb[0] <= (width - 6) * 3 and bb[3] - bb[1] <= (height - 5) * 3:
+            break
+        size -= 1
+    dr.multiline_text(((width * 3 - (bb[2] - bb[0])) // 2 - bb[0], (height * 3 - (bb[3] - bb[1])) // 2 - bb[1]),
+                      text, font=f, fill=255, align="center", spacing=0)
+    m = m.resize((width, height), Image.LANCZOS)
+    p = m.load()
+    return [[4 if c >= 150 else 3 if c >= 95 else 2 if c >= 55 else 1 if c >= 28 else 0
+             for c in (p[x, y] for x in range(width))] for y in range(height)]   # level -> index (palette 600: 1 dark .. 14 bright, 15 clear)
 
 
 def fit(text, width, height):
@@ -82,6 +111,15 @@ def patch(d11):
                         d[img + r * W + c] = e["fg"] if v >= 2 else e["bg"]
                     else:
                         d[img + r * W + c] = e["bg"] if v == 0 else e["fg"] if v == 4 else GREY[v]
+    for img, W, r0, r1, c0, c1, text in EXTRA:
+        box = [d[img + r * W + c] for r in range(r0, r1 + 1) for c in range(c0, c1 + 1)]
+        assert max(box) <= 16 and box.count(16) > len(box) // 3, text
+        fg = 0 if 0 in box else 15
+        px = render_multi(text, c1 - c0 + 1, r1 - r0 + 1)
+        for i, r in enumerate(range(r0, r1 + 1)):
+            for j, c in enumerate(range(c0, c1 + 1)):
+                v = px[i][j]
+                d[img + r * W + c] = 16 if v == 0 else fg if v == 4 else GREY[v]
     assert struct.unpack_from("<HHHH", d, 241 * 2048 + 4 + 12 + 4)[:4] == (640, 256, 62, 192)
     groups = {}                        # one size per row group (the two top lines; the three bottom lines)
     for r0, r1, c0, c1, text in PRO_LINES:
