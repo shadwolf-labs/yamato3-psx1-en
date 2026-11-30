@@ -305,3 +305,13 @@ panels, save/load screens, later battles.
 - tools/capfind3.py: finds below-row-224 caption boxes in every picture list (gallery's DATA11 ones).
 - Title-menu note for runs from captures/b17/title.sstate: menu presses need ~180 frames between them.
 - test_t24 = everything (review disc); test_t24e = jump to the Jura ending; t22/t23 deleted.
+
+## 2026-11-30 - Checks: voices, captions, memory, hardware, script
+- 15 battle voice clips without subtitles: Whisper large-v2 / large-v3 (+ a pass with battle words as prompt).
+  Subtitled 5: "Right behind us!", "Commence firing!", "Fire!", "Return fire!", "Ahead slow!". 8 are screams;
+  V:11284, V:11062 unclear (no two passes agree) - left. Saraba has the same 13 clips empty (same recordings).
+- Gallery: 3 more captions (whole-picture search). Long Play All recording on test_t25 (captures/pa25) running.
+- Memory: least free heap in the three biggest translated scenes 214-371 KB (NOTES "Whole-game checks").
+- Real-hardware review written up (NOTES). Script spreadsheet regenerated: 1,569 / 1,569 messages with English,
+  plus Gallery, Battle voices and Pictures sheets.
+- test_t26 = everything so far (replaces t24/t25 once checked).

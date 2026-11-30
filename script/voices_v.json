@@ -1,5 +1,5 @@
 {
-"_": "Battle voice subtitles (V_STR clips, key V:sector). 540 clips are the same recordings as Saraba (Game 2 script/voices_v.json, copied); V:1662 and V:1695 are new here.",
+"_": "Battle voice subtitles (V_STR clips, key V:sector). 540 clips are the same recordings as Saraba (Game 2 script/voices_v.json, copied); V:1662 and V:1695 are new here. 2026-11-30: 5 of the 15 empty clips transcribed with Whisper (large-v2, large-v3, large-v3 with a battle-word prompt; kept only where the unprompted passes agree): V:3183 V:11407 V:11507 V:11520 V:469. Still empty: 8 screams, V:11284 and V:11062 (unclear).",
 "V:0": [
 [
 "0:00.0",
@@ -204,7 +204,13 @@
 "Full speed ahead!"
 ]
 ],
-"V:469": [],
+"V:469": [
+[
+"0:00.0",
+"0:02.2",
+"Ahead slow!"
+]
+],
 "V:483": [
 [
 "0:00.0",
@@ -1090,7 +1096,13 @@
 "Enemy astern!"
 ]
 ],
-"V:3183": [],
+"V:3183": [
+[
+"0:00.0",
+"0:01.9",
+"Right behind us!"
+]
+],
 "V:3195": [
 [
 "0:00.0",
@@ -3470,7 +3482,13 @@
 "Commencing attack!"
 ]
 ],
-"V:11407": [],
+"V:11407": [
+[
+"0:00.0",
+"0:02.2",
+"Commence firing!"
+]
+],
 "V:11421": [
 [
 "0:00.0",
@@ -3506,8 +3524,20 @@
 "Fire!"
 ]
 ],
-"V:11507": [],
-"V:11520": [],
+"V:11507": [
+[
+"0:00.0",
+"0:02.0",
+"Fire!"
+]
+],
+"V:11520": [
+[
+"0:00.0",
+"0:02.1",
+"Return fire!"
+]
+],
 "V:11533": [
 [
 "0:00.0",
