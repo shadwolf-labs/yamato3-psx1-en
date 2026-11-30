@@ -256,3 +256,10 @@ panels, save/load screens, later battles.
   in a battle (captures/s21_zoom.png). test_t20 deleted. Game 2 copies the new small8.bin.
 - Sent (via the user) a note asking Game 2 whether it has translated the shared sheet's ship-type names,
   パトロール, 読/込; Game 3 will mirror its wording (unused here).
+
+## 2026-11-29 - Results screen: not reached by auto-play
+- Tried to reach the battle results screen (RESULTS header): firing from the team menu only aims (enemies out of
+  range); winning needs real play over many turns (Game 2 also found auto-play cannot win a battle). The results
+  piece is DATA00 {0, 1763, 48} in a small DATA00 list at $60C (with {0,160,11} and the scene block {0,1578,24});
+  the code reading that list was not found by a constant search (indexed access). Not pursued further.
+- Suggestion to the user: look at the results screen when playing the first battle during review.
