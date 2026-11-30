@@ -296,3 +296,7 @@ panels, save/load screens, later battles.
   Iscandar's own captions (地球連合 / 司令戦艦225号), so Iscandar's English (../tools/captions.py) is the style guide,
   not a drop-in. DATA05 candidates are not located by capsheet2 (no story scene blocks there): to do.
 - test_t22e (jump to Jura blocks 25-26) built for the ending; its run entered the gallery instead (menu path).
+- Gallery captions done (tools/gallerycaps.py): 19 Iscandar captions found pixel-identical in DATA11 (by content)
+  -> Iscandar's English pixels (hash-checked); prologue card (DATA11 sector 241, reworded) redrawn. Checked on
+  screen in Play All (test_t23, captures/pa23_z.png, pa23_z2.png): prologue lines, Mars, Mars Observation Base.
+  The later ones (Pluto base, Balan, Octopus...) are written the same way, not yet seen on screen.

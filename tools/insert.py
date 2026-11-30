@@ -315,6 +315,8 @@ def main():
     for n, ro, ent in gedits:
         struct.pack_into("<IHH", d0 if n == "DATA00.DAT" else d05, ro, *ent)
     files["D/DATA05.DAT"] = bytes(d05)
+    import gallerycaps                     # gallery scenes' place / date captions (pictures in DATA11)
+    files["D/DATA11.DAT"] = gallerycaps.patch(open(os.path.join(dd, "D", "DATA11.DAT"), "rb").read())
     for pr in gp:
         print("GALLERY", pr)
     skip = os.environ.get("YM_SKIP", "").split(",")      # testing: leave out "D00" / "D0Y" text
