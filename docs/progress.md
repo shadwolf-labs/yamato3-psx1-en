@@ -282,3 +282,5 @@ panels, save/load screens, later battles.
   the ship turns, a blue hex appears ahead, the ship stays put. So not caused by the translation.
 - My earlier claims that the ship "moved" were wrong (it only turned); how movement really works is unknown.
   Also wrong: F10 is fast-forward in this DuckStation (screenshot = F12).
+- User: everything else approved; the results screen can't be reached ("the game is broken"). Logged as not
+  reachable; the RESULTS picture stays as built (checked in the data only).

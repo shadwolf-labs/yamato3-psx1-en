@@ -35,3 +35,7 @@ Battle menus: user asks to follow how Saraba (Game 2) handled them (same engine)
 Review 2 result (test_t21, 2026-11-29): user "all looks great!" - title line, NEW GAME notice, Jura 0-1, first
 battle (menus, small bottom-left voice subtitles, star map) approved. Results screen not seen yet (battle not won:
 user didn't find how to move) - second try running.
+Follow-up (2026-11-29): user approved everything except the results screen, which can't be reached: the Yamato
+won't move in the first battle. Checked: the ORIGINAL disc behaves the same (same presses, Redux), so it is not
+caused by the translation. RESULTS header: picture checked in the data only, never seen on screen.
+| Battle results screen (RESULTS) | t22 | NOT REACHABLE | ship won't move; same on the original disc |
