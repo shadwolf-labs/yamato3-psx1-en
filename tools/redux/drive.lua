@@ -7,6 +7,7 @@
 --   { frame = N, state = "name" }                save a PCSX-Redux save state (name.sstate, gzip, loadable in the GUI)
 --   { frame = N, pc = true }                    print pc, ra, sp, v0, a0
 --   { frame = N, poke = 0x80123456, value = V, size = 2 }  write memory (little-endian)
+--   { frame = N, load = "file", addr = 0x80123456 }   copy a file into memory (test only)
 --   { frame = N, bp = ADDR, max = N, a0bytes = N }  log calls (registers; a0bytes: memory at a0, or at register `reg`); needs -debugger
 --   { frame = N, quit = true }                   stop
 -- YM_LOAD (optional): a save state to load before frame 1. Frames are vertical blanks (60 a second).
@@ -91,6 +92,16 @@ ym_drive = PCSX.Events.createEventListener("GPU::Vsync", function()
                 local a = bit.band(s.poke, 0x1FFFFF)
                 for i = 0, (s.size or 2) - 1 do mem[a + i] = bit.band(bit.rshift(s.value, 8 * i), 0xFF) end
                 print(string.format("F%d poke %08x = %x", frame, s.poke, s.value))
+            end
+            if s.load then  -- copy a file into main memory at s.addr (test only: new code into an older state)
+                local f = Support.File.open(s.load, "READ")
+                local data = f:read(f:size())
+                f:close()
+                local mem = ffi.cast("uint8_t*", PCSX.getMemPtr())
+                local a = bit.band(s.addr, 0x1FFFFF)
+                local str = tostring(data)
+                for i = 1, #str do mem[a + i - 1] = string.byte(str, i) end
+                print(string.format("F%d load %s at %08x (%d bytes)", frame, s.load, s.addr, #str))
             end
             if s.bp then
                 -- breakpoint: print where it was hit (pc, ra, a0-a3, sp) up to s.max times; needs -debugger

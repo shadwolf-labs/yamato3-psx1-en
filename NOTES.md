@@ -236,3 +236,11 @@ MODE2/2352 data track, no CD audio, 739,878,048 bytes (314,574 sectors), md5 f71
   "Destroy the enemy fleet!!", DATA00 $682C6C); tools/uisheet.py (interface sheet = Saraba's: image #1 at
   sector 33 + 35456, #2 at + 68224; wheel letters B N T C O, Boost, crew names, OPTION/ITEM/STEER/AUTO FIRE/
   ESCAPE/TARGET, Save / Load titles at $31DD68 / $3DE6C, $312244).
+
+## Battle voice subtitles, small bottom-left (2026-11-29)
+- tools/voicesubs.py: own clock + lookup in SUBDRAW, BRENDER draws the line into the 4-bit 256x32 texture with
+  the small font (tools/smallfont.py, fonts/small8.bin) and a black outline; sprite at (7,152): ink ends at y 181
+  / outline 182, x 8. Up to 3 lines, wrapped at 130 px at build time. Hand-over for Game 2:
+  docs/handoff_game2_battle_subs.md.
+- Testing new code from an older save state: tools/redux/drive.lua `load` puts the new block at $801EEC00 and
+  `poke` sets the hook calls (labels move): captures/t17/plan.lua.
