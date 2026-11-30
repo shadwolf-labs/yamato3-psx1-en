@@ -315,3 +315,6 @@ panels, save/load screens, later battles.
 - Real-hardware review written up (NOTES). Script spreadsheet regenerated: 1,569 / 1,569 messages with English,
   plus Gallery, Battle voices and Pictures sheets.
 - test_t26 = everything so far (replaces t24/t25 once checked).
+- Scene pass: every Jura scene pair 2-25 played by jump disc in Redux (12 runs, --start 2,4,...,24, ~130
+  presses each, glyph log): no hang, 0 non-English characters drawn, English on every box (captures/scenes,
+  captures/scenes_overview.png). The jump discs were deleted after their runs.
