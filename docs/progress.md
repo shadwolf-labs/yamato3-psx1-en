@@ -318,3 +318,7 @@ panels, save/load screens, later battles.
 - Scene pass: every Jura scene pair 2-25 played by jump disc in Redux (12 runs, --start 2,4,...,24, ~130
   presses each, glyph log): no hang, 0 non-English characters drawn, English on every box (captures/scenes,
   captures/scenes_overview.png). The jump discs were deleted after their runs.
+- Gallery Play All recorded ~20 min of play on test_t26 (captures/pa26; the run hit its time limit): seen in English
+  "7 days later", "Earth Command Medical Center", "Pluto", and the new "Earth Fleet Command" / "Officer Academy"
+  (shown together; now one size, test_t27). Later captions (Balan, Octopus, Orion...) not reached: same method.
+- test_t27 = everything (review disc); test_t24e = ending jump disc; t24-t26 deleted.

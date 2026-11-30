@@ -43,18 +43,21 @@ EXTRA = [
 ]
 
 
-def render_multi(text, width, height):
-    """centred lines (Iscandar's captions.render_line for two-line strips) -> levels 0-4"""
+def render_multi(text, width, height, size=None, fit_only=False):
+    """centred lines (Iscandar's captions.render_line for two-line strips) -> levels 0-4 (fit_only: the size)"""
     from PIL import Image, ImageDraw, ImageFont
-    size = height
+    fixed = size is not None
+    size = size or height
     while True:
         f = ImageFont.truetype(TTF, size * 3)
         m = Image.new("L", (width * 3, height * 3), 0)
         dr = ImageDraw.Draw(m)
         bb = dr.multiline_textbbox((0, 0), text, font=f, align="center", spacing=0)
-        if bb[2] - bb[0] <= (width - 6) * 3 and bb[3] - bb[1] <= (height - 5) * 3:
+        if fixed or (bb[2] - bb[0] <= (width - 6) * 3 and bb[3] - bb[1] <= (height - 5) * 3):
             break
         size -= 1
+    if fit_only:
+        return size
     dr.multiline_text(((width * 3 - (bb[2] - bb[0])) // 2 - bb[0], (height * 3 - (bb[3] - bb[1])) // 2 - bb[1]),
                       text, font=f, fill=255, align="center", spacing=0)
     m = m.resize((width, height), Image.LANCZOS)
@@ -111,11 +114,14 @@ def patch(d11):
                         d[img + r * W + c] = e["fg"] if v >= 2 else e["bg"]
                     else:
                         d[img + r * W + c] = e["bg"] if v == 0 else e["fg"] if v == 4 else GREY[v]
+    sizes = {}                         # captions of one picture are shown together: one size (the smallest fit)
+    for img, W, r0, r1, c0, c1, text in EXTRA:
+        sizes[img] = min(sizes.get(img, 99), render_multi(text, c1 - c0 + 1, r1 - r0 + 1, fit_only=True))
     for img, W, r0, r1, c0, c1, text in EXTRA:
         box = [d[img + r * W + c] for r in range(r0, r1 + 1) for c in range(c0, c1 + 1)]
         assert max(box) <= 16 and box.count(16) > len(box) // 3, text
         fg = 0 if 0 in box else 15
-        px = render_multi(text, c1 - c0 + 1, r1 - r0 + 1)
+        px = render_multi(text, c1 - c0 + 1, r1 - r0 + 1, sizes[img])
         for i, r in enumerate(range(r0, r1 + 1)):
             for j, c in enumerate(range(c0, c1 + 1)):
                 v = px[i][j]
