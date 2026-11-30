@@ -40,3 +40,8 @@ instead of the MASK -> texture conversion; everything else keeps the current pat
   menu open) at the bottom left; a test-only build swapped in 3-line texts ("Stern torpedo guidance unit /
   repaired. Accuracy / restored.") - captures/s17_sheet.png, captures/s17m_sheet.png.
 - Full run from power-on of test_t17 into the battle: see docs/progress.md.
+
+## Update 2026-11-29: round "o"
+Game 2 found that at 8 px "o" read like "a" ("Andramada"). Fixed in `tools/smallfont.py` (FIX table: o = .###. /
+##.## / ##.## / .###., advance unchanged) and `fonts/small8.bin` re-rendered; checked on screen (test_t21,
+captures/s21_zoom.png: "Hold together, engine!", "Output at 120 percent."). Only the "o" bytes changed.

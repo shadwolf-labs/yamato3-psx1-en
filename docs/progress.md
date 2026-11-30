@@ -250,3 +250,9 @@ panels, save/load screens, later battles.
 - Game 2 ported the small battle subtitles and confirmed the same measurements; its "FONT:" text-replacement
   warning does not apply here (labels FONT and BFONT assemble to different addresses).
 - test_t20 runs into the battle (Redux, from the pre-battle checkpoint). test_t19 deleted.
+
+## 2026-11-29 - Small subtitle font: round "o" (test_t21)
+- Game 2 reported "o" and "a" looked alike at 8 px; "o" redrawn round (tools/smallfont.py FIX), checked on screen
+  in a battle (captures/s21_zoom.png). test_t20 deleted. Game 2 copies the new small8.bin.
+- Sent (via the user) a note asking Game 2 whether it has translated the shared sheet's ship-type names,
+  パトロール, 読/込; Game 3 will mirror its wording (unused here).

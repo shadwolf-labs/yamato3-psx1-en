@@ -20,6 +20,9 @@ THR = 100          # ink threshold (same as the mockup the user chose)
 SPACE = 3
 GAP = 1            # empty columns after each letter's ink
 CHARS = [chr(c) for c in range(0x20, 0x7F)]
+# hand fixes (rows 0-8; the advance is kept): at 8 px "o" came out almost like "a" (Game 2 found it: "Andromeda"
+# read "Andramada"); a round o, its right side one column further out
+FIX = {"o": [".....", ".....", ".....", ".###.", "##.##", "##.##", ".###.", ".....", "....."]}
 
 
 def render():
@@ -39,6 +42,8 @@ def render():
                 for y in range(ROWS):
                     rows[y] = sum(1 << (7 - (x - x0)) for x in range(x0, x1) if m.getpixel((x, y)))
                 adv = x1 - x0 + GAP
+        if c in FIX:
+            rows = [sum(1 << (7 - i) for i, ch in enumerate(r) if ch == "#") for r in FIX[c]]
         out += bytes(rows) + bytes([adv])
     return bytes(out)
 

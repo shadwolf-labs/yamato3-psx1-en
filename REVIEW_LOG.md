@@ -17,17 +17,17 @@ credit). Choose the bottom menu item
 | Jura 1 | t5 | pending | |
 
 ## Review 2 (pending): the fixes from review 1
-- test_t20/Yamato3_t20.cue (replaces t13-t19; results header in English; save screen titles in English; star map title in English; battle voice subtitles small at the bottom left (user choice C); battle menus in English the Saraba way; S of SPACE no longer cut; first-battle freeze fixed and checked from power-on into the battle; battle voice subtitles built, not yet seen) (t8 replaced t7: bigger "SPACE BATTLESHIP YAMATO", smoother logo letters, user request): title, then Eternal Jura: "~ Eternal Jura ~" under the logo; NEW GAME: the notice in
+- test_t21/Yamato3_t21.cue (replaces t13-t20; round o in the battle subtitles; results header in English; save screen titles in English; star map title in English; battle voice subtitles small at the bottom left (user choice C); battle menus in English the Saraba way; S of SPACE no longer cut; first-battle freeze fixed and checked from power-on into the battle; battle voice subtitles built, not yet seen) (t8 replaced t7: bigger "SPACE BATTLESHIP YAMATO", smoother logo letters, user request): title, then Eternal Jura: "~ Eternal Jura ~" under the logo; NEW GAME: the notice in
   English, then scenes 0 and 1 (still to review from review 1).
 - test_t6p/Yamato3_t6p.cue (jump disc): Eternal Jura, NEW GAME goes straight to the Siren Planet card (press a button
   on the card for the caption), then Jura's scene with Dessler.
 | Scene | Build | Status | Notes |
 |---|---|---|---|
-| Title: SPACE BATTLESHIP YAMATO line | t20 | pending | user: "missing Space Battleship Yamato logo"; then "should be bigger", "very rough looking" -> redrawn |
+| Title: SPACE BATTLESHIP YAMATO line | t21 | pending | user: "missing Space Battleship Yamato logo"; then "should be bigger", "very rough looking" -> redrawn |
 | Eternal Jura title subtitle | t13 | APPROVED | "great! I like the green and the tildes" |
-| NEW GAME notice | t20 | pending | |
+| NEW GAME notice | t21 | pending | |
 | Siren Planet card | t6p | APPROVED | "looked great"; the caption shows by itself, no button needed (my instructions were wrong) |
-| Jura 0, Jura 1 | t20 | pending | from review 1 |
+| Jura 0, Jura 1 | t21 | pending | from review 1 |
 | Title: subtitle lines | t13 | TO FIX -> fixed in t14 | user: same size for both lines, "&" between them (the menu serves both) |
 | Dialogue text colour | t13 | TO FIX -> fixed in t14 | user: light grey (same as the box border) hard to read, make it white |
 
