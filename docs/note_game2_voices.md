@@ -13,5 +13,5 @@ disc 1 V_STR.DAT (check discs 2-3 use the same sectors).
 | V:12451 | V:11520 | 応撃せよ / 撃て | Return fire! | 2.1 s |
 | V:469 | V:469 | 微速前進 (heard 味噌クゼンシン) | Ahead slow! | 2.2 s |
 
-Left without in Game 3 (no two passes agree): Game 2 V:12215 (Game 3 V:11284), Game 2 V:11993 (Game 3 V:11062).
+Left without in Game 3: Game 2 V:12215 (Game 3 V:11284) and Game 2 V:11993 (Game 3 V:11062) - the user listened: a yell and a sneeze, no speech.
 The other 8 empty clips are screams. Format in voices_v.json: [["0:00.0", "0:01.9", "Right behind us!"]].

@@ -322,3 +322,4 @@ panels, save/load screens, later battles.
   "7 days later", "Earth Command Medical Center", "Pluto", and the new "Earth Fleet Command" / "Officer Academy"
   (shown together; now one size, test_t27). Later captions (Balan, Octopus, Orion...) not reached: same method.
 - test_t27 = everything (review disc); test_t24e = ending jump disc; t24-t26 deleted.
+- User listened to the two unclear voice clips (V:11284, V:11062): a yell and a sneeze, no speech. All battle voice speech is now subtitled.
