@@ -48,7 +48,7 @@ caused by the translation. RESULTS header: picture checked in the data only, nev
 | Scene | Build | Status | Notes |
 |---|---|---|---|
 | Gallery prologue + Mars captions | t27 | pending | |
-| Jura ending credits + advert | t24e | pending | |
+| Jura ending credits + advert | t24e | APPROVED | "All looked great"; asked whether the credits are really that short (yes: the original has only these three cards) |
 
 ## Review 4 (pending): Jura story, scenes 2-3
 - test_r2/Yamato3_r2.cue (jump disc): Eternal Jura -> NEW GAME plays scene blocks 2 and 3 straight away.
