@@ -334,3 +334,4 @@ panels, save/load screens, later battles.
 - https://github.com/shadwolf-labs/yamato3-psx1-en/releases/tag/v1.0 (public repo created; patch + README.txt;
   download md5 matches). README: no mention of unseen/untested parts or the unwinnable battle (user).
 - work/release/check.bin/.cue = the released disc (for playing).
+- Clean-up after 1.0 (user OK): test_t28, test_t24e, work/en and capture folders deleted (summary sheets and captures/keep kept). Discs: test_r12 (review), work/release/check.cue (released disc).
