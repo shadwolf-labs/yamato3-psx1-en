@@ -272,3 +272,11 @@ MODE2/2352 data track, no CD audio, 739,878,048 bytes (314,574 sectors), md5 f71
   are on Iscandar's disc (DATA11 sectors 845, 848, 4537) and are not in its caption list: probably still
   Japanese in the Iscandar translation (not changed: other project).
 - DATA0V sector 3051 (サーベラー caption, a Saraba picture) is referenced by nothing: unused leftover.
+
+## Gallery ending credits (2026-11-30)
+- END00 (Iscandar's ending, file 64 here) has a burned-in staff roll. Ported from the Iscandar project
+  (commit 6f4799c there): its timed English (script/movies.json END00, "[box]" prefix) and the black-box code in
+  tools/moviesubs.py (BOXHW/BOXY0). Code block grown to 54 KB ($801EEC00-$801FC000): $801FB000-$801FC000 is zero
+  in all 100 memory dumps, the stack never seen below $801FFB50.
+- Checked from power-on on test_t28 (captures/endcred2): Movies -> 57 x Down -> Ending Credits; English boxes in
+  step with the cards and the scroll. Runs from an older save state keep the old code (no subtitles): not a bug.

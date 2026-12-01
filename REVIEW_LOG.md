@@ -41,13 +41,14 @@ caused by the translation. RESULTS header: picture checked in the data only, nev
 | Battle results screen (RESULTS) | t22 | NOT REACHABLE | ship won't move; same on the original disc |
 
 ## Review 3 (pending): picture captions (found after Game 2's scene-card report)
-- test_t27/Yamato3_t27.cue: Movies -> Play All: prologue card (date, time, fleet, flagship EIYU, Pluto sector),
+- test_t28/Yamato3_t28.cue: Movies -> Play All: prologue card (date, time, fleet, flagship EIYU, Pluto sector),
   then Mars / Mars Observation Base / Near the Martian Polar Cap (Iscandar's English).
 - test_t24e/Yamato3_t24e.cue (jump disc): Eternal Jura, NEW GAME plays the last two scenes: ending credits
   (Voice / Production / Creator & Supervisor) and the "Now on Sale!!" advert.
 | Scene | Build | Status | Notes |
 |---|---|---|---|
-| Gallery prologue + Mars captions | t27 | pending | |
+| Gallery prologue + Mars captions | t28 | pending | |
+| Gallery Ending Credits (English staff list) | t28 | pending | last entry of the Movies list |
 | Jura ending credits + advert | t24e | APPROVED | "All looked great"; asked whether the credits are really that short (yes: the original has only these three cards) |
 
 ## Review 4: Jura story

@@ -24,7 +24,8 @@ ORIG_BASE = 0x80100000
 # memory snapshot (title, movies, library, story, battles). The game's own heap ($80010000-$80100000) stays whole:
 # the story's first battle fills it to the top (shrinking it froze that battle).
 BASE = 0x801EEC00
-RESERVE = 0x801FB000 - BASE  # 50 KB; 20 KB left below the stack top ($801FFFF0)
+RESERVE = 0x801FC000 - BASE  # 54 KB (was 50; +4 KB for the ending credits, 2026-11-30): $801FB000-$801FC000 zero in
+# all 100 memory dumps; the stack was never seen below $801FFB50 (~15 KB margin)
 
 # (address, original word, new word, why)
 PATCHES = [

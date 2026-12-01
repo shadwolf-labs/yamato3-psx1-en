@@ -27,6 +27,7 @@ ENABLED = os.environ.get("YM_MOVIESUBS") != "0"   # YM_MOVIESUBS=0 builds withou
 FPS = 15
 BANDY = 184          # first picture row of the subtitle band (picture is 224 rows)
 WIDTH = 38
+BOX = "[box]"        # subtitle text starting with this is drawn on a black box (ending credits; from Iscandar)
 TITLE_WIDTH = 31     # title-screen voice subtitles: 256-pixel texture
 TDIV = 2             # title frames per subtitle tick (the title runs at 30 a second; ticks are 15 a second)
 TVX, TVY = 832, 480  # title subtitle texture (4-bit, 64 x 32 halfwords) and palette in video memory
@@ -153,18 +154,30 @@ MF_CLR:
     sll t3, v0, 3
     addu t2, t2, t3
     lw s2, 4(t2)            # text
+    la t1, BOXHW
+    sw zero, 0(t1)
+    lbu t5, 0(s2)
+    addiu t6, zero, 1
+    bne t5, t6, MF_NOBOX
     nop
+    lbu t5, 1(s2)           # byte 1 + half width: black box behind the text (ending credits, from Iscandar)
+    addiu s2, s2, 2
+    sw t5, 0(t1)
+MF_NOBOX:
     move t4, s2
     addiu s3, zero, 16      # one line: lower row
 MF_SCAN:
     lbu t5, 0(t4)
     nop
-    beq t5, zero, MF_LINE
+    beq t5, zero, MF_Y0
     addiu t4, t4, 1
     addiu t6, zero, 10
     bne t5, t6, MF_SCAN
     nop
     move s3, zero           # two lines: start at the top
+MF_Y0:
+    la t6, BOXY0
+    sw s3, 0(t6)
 MF_LINE:
     move t4, s2
     move t7, zero
@@ -272,6 +285,36 @@ MF_ONEXT:
     sltiu t8, s6, 32
     bne t8, zero, MF_OY
     nop
+    la t1, BOXHW            # box: every pixel not drawn yet, in the text's rows and width -> black
+    lw s4, 0(t1)
+    nop
+    beq s4, zero, MF_BOXDONE
+    nop
+    la t1, BOXY0
+    lw s6, 0(t1)
+    nop
+    addiu s6, s6, -1
+    bgez s6, MF_BY
+    nop
+    move s6, zero
+MF_BY:
+    addiu s7, zero, 160
+    subu s7, s7, s4
+MF_BX:
+    move a0, s7
+    jal SETBLACK
+    move a1, s6
+    addiu s7, s7, 1
+    addiu t8, zero, 160
+    addu t8, t8, s4
+    slt t8, s7, t8
+    bne t8, zero, MF_BX
+    nop
+    addiu s6, s6, 1
+    sltiu t8, s6, 32
+    bne t8, zero, MF_BY
+    nop
+MF_BOXDONE:
     addiu t1, zero, 1
     la t2, MASKON
     sw t1, 0(t2)
@@ -415,6 +458,10 @@ RCENTER:
 SFLIP:
     .word 0
     .align 2
+BOXHW:
+    .word 0
+BOXY0:
+    .word 0
 FRAMEN:
     .word 0
 CURIDX:
@@ -491,8 +538,10 @@ def data_asm(program):
         for k, (a, b, text) in enumerate(subs[movie]):
             src += "    .half %d, %d\n    .word ST_%s_%d\n" % (frames(a), frames(b), movie, k)
         for k, (a, b, text) in enumerate(subs[movie]):
-            t = wrap(text, WIDTH)
-            src += "ST_%s_%d:\n    .byte %s, 0\n" % (movie, k, ", ".join(str(ord(c)) for c in t))
+            box = text.startswith(BOX)
+            t = wrap(text[len(BOX):] if box else text, WIDTH)
+            pre = [1, max(len(x) for x in t.split("\n")) * 4 + 6] if box else []   # byte 1, box half width
+            src += "ST_%s_%d:\n    .byte %s, 0\n" % (movie, k, ", ".join(str(c) for c in pre + [ord(c) for c in t]))
     return src
 
 

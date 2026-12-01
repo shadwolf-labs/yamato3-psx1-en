@@ -712,5 +712,287 @@
    "77.26",
    "Yes. We're home."
   ]
+ ],
+ "END00": [
+  [
+   "5.00",
+   "9.00",
+   "[box]Creator, World Design & Supervision:\nLeiji Matsumoto"
+  ],
+  [
+   "9.00",
+   "13.00",
+   "[box]Main Programmer: Ikuya Mochida"
+  ],
+  [
+   "13.00",
+   "18.00",
+   "[box]Programmers:\nKenji Nishida, Jun Horikawa"
+  ],
+  [
+   "18.00",
+   "20.00",
+   "[box]System Design: Hidekazu Funakoshi"
+  ],
+  [
+   "20.00",
+   "22.00",
+   "[box]3D Modeling:\nJunji Kawamoto, Toru Mizomoto"
+  ],
+  [
+   "22.00",
+   "26.00",
+   "[box]3D Graphics: Ryoko Inoue,\nHiroki Shiroma, Nozomi Taniguchi"
+  ],
+  [
+   "26.00",
+   "30.00",
+   "[box]2D Graphics:\nRieko Doi, Michiaki Takahashi"
+  ],
+  [
+   "30.00",
+   "34.00",
+   "[box]Sound Effects & Music:\nKen Kojima (DTC), Atsushi Migaki"
+  ],
+  [
+   "34.00",
+   "36.60",
+   "[box]Scenario: Takehiko Kishi\nMechanical Design: Kazutaka Miyatake"
+  ],
+  [
+   "36.60",
+   "38.00",
+   "[box]Character Design: Keisuke Masunaga"
+  ],
+  [
+   "38.00",
+   "40.00",
+   "[box]Cast\nSusumu Kodai: Koichi Yamadera"
+  ],
+  [
+   "40.00",
+   "42.00",
+   "[box]Yuki Mori: Yoko Asagami\nJuzo Okita: Goro Naya"
+  ],
+  [
+   "42.00",
+   "44.70",
+   "[box]Daisuke Shima: Isao Sasaki\nShiro Sanada: Takeshi Aono"
+  ],
+  [
+   "44.70",
+   "46.00",
+   "[box]Sakezo Sado: Ichiro Nagai"
+  ],
+  [
+   "46.00",
+   "50.00",
+   "[box]Hikozaemon Tokugawa: Ichiro Nagai\nAnalyzer: Kenichi Ogata"
+  ],
+  [
+   "50.00",
+   "52.00",
+   "[box]Kenjiro Ota: Yoshito Yasuhara"
+  ],
+  [
+   "52.00",
+   "54.70",
+   "[box]Yoshikazu Aihara: Shinji Nomura\nYasuo Nambu: Kazuo Hayashi"
+  ],
+  [
+   "54.70",
+   "56.00",
+   "[box]Saburo Kato: Akira Kamiya"
+  ],
+  [
+   "56.00",
+   "58.70",
+   "[box]Starsha: Miyuki Ueda\nMamoru Kodai: Taichiro Hirokawa"
+  ],
+  [
+   "58.70",
+   "60.00",
+   "[box]Dessler: Masato Ibu"
+  ],
+  [
+   "60.00",
+   "62.70",
+   "[box]Hiss: Keisuke Yamashita\nSchulz: Takeshi Obayashi"
+  ],
+  [
+   "62.70",
+   "64.00",
+   "[box]Domel: Osamu Kobayashi"
+  ],
+  [
+   "64.00",
+   "66.70",
+   "[box]Gamilas Soldier: Kazuyuki Ishikawa\nYamato Crew A: Bansui Hirota"
+  ],
+  [
+   "66.70",
+   "68.00",
+   "[box]Yamato Crew B: Toshiaki Doi"
+  ],
+  [
+   "68.00",
+   "73.00",
+   "[box]Producers: Hisaya Yabusaki (BEC),\nHiroaki Hori (BEC)"
+  ],
+  [
+   "73.00",
+   "80.00",
+   "[box]Director: Takehiko Kishi"
+  ],
+  [
+   "82.93",
+   "86.23",
+   "[box]Sound Production: Astro Vision\nSound Engineer: Hiroyuki Keitora"
+  ],
+  [
+   "86.33",
+   "89.49",
+   "[box]Recording: Theatre Echo, Abaco Studio"
+  ],
+  [
+   "89.59",
+   "93.05",
+   "[box]CG Producer: Junichi Doi (PD Inc.)\nCG Director: Kazutomo Hara (PD Inc.)"
+  ],
+  [
+   "93.15",
+   "95.36",
+   "[box]CG Visuals (PD Inc.):\nShohei Muramatsu, Toyokazu Shinofuji"
+  ],
+  [
+   "95.46",
+   "99.18",
+   "[box]Miki Hinata, Miho Hayashi,\nYasuhiro Hanafusa, Yuri Kawada"
+  ],
+  [
+   "99.28",
+   "102.75",
+   "[box]Animation Direction: Yuji Asada\nAnimation Supervisor: Keisuke Masunaga"
+  ],
+  [
+   "102.85",
+   "105.66",
+   "[box]Key Animation: Keisuke Masunaga,\nMasaaki Iwane, Hiromi Naganawa"
+  ],
+  [
+   "105.76",
+   "109.18",
+   "[box]In-Betweens: Ashi Productions\nShanghai Hongqiao Animation: Jiao Lili"
+  ],
+  [
+   "109.28",
+   "111.53",
+   "[box]Kino Production: Yoshiko Ando,\nMidori Saito, Masami Mori"
+  ],
+  [
+   "111.63",
+   "113.83",
+   "[box]Eriko Nomura, Junichi Hanma,\nTakamasa Ishikawa, Shunsuke Kondo"
+  ],
+  [
+   "113.93",
+   "116.18",
+   "[box]Azusa Oikawa, Naoyasu Shimada,\nTatsunori Ozawa, Mayumi Tamura"
+  ],
+  [
+   "116.28",
+   "118.05",
+   "[box]Natsuko Chiba, Yoshiaki Honda"
+  ],
+  [
+   "118.15",
+   "120.36",
+   "[box]Studio Cockpit: Yoko Kosone,\nSatsuki Muramatsu, Takehiro Matsumoto"
+  ],
+  [
+   "120.46",
+   "122.70",
+   "[box]Mariko Aikawa, Tomomichi Katsube,\nChinatsu Ueno, Hiromi Suzuki"
+  ],
+  [
+   "122.80",
+   "125.66",
+   "[box]Noriko Kai, Tsuyoshi Hondate,\nKayo Oshima, Noriko Sugiyama"
+  ],
+  [
+   "125.76",
+   "129.18",
+   "[box]Digital Compositing: Yuji Asada\nProduction Manager: Masahiko Watanabe"
+  ],
+  [
+   "129.28",
+   "132.75",
+   "[box]Color Design: Takehiro Ishikawa\nColor Assignment: Takehiro Ishikawa"
+  ],
+  [
+   "132.85",
+   "134.44",
+   "[box]Digital Ink & Paint:\nTakehiro Ishikawa, Toshiyuki Matsuda"
+  ],
+  [
+   "134.54",
+   "136.79",
+   "[box]Nobuyuki Eguchi, Mayumi Oikawa,\nMaki Okubo, Ikiro Tanaka"
+  ],
+  [
+   "136.89",
+   "139.79",
+   "[box]Hideki Kanai, Eriko Tsuchiya,\nNozomi Kawai, Taichi Sasaki"
+  ],
+  [
+   "139.89",
+   "141.57",
+   "[box]Ending & Package Art: Keisuke Masunaga"
+  ],
+  [
+   "141.67",
+   "143.83",
+   "[box]Ending Ink & Paint:\nTakehiro Ishikawa, Ippei Kobayashi"
+  ],
+  [
+   "143.93",
+   "145.66",
+   "[box]Package Ink & Paint: Takehiro Ishikawa"
+  ],
+  [
+   "145.76",
+   "147.44",
+   "[box]Special Thanks:\nMikito Someya (Bandai Visual)"
+  ],
+  [
+   "147.54",
+   "151.31",
+   "[box]Masaaki Kayumi, Naoyoshi Kitatani,\nYoshiaki Seo, Azumi Nishimura"
+  ],
+  [
+   "151.41",
+   "154.18",
+   "[box]Game Concept: Bandai Co., Ltd.\nBEC Co., Ltd. Section 3"
+  ],
+  [
+   "154.28",
+   "155.92",
+   "[box]CG Movies: PD Inc."
+  ],
+  [
+   "156.02",
+   "158.31",
+   "[box]Digital Animation:\nStudio Cockpit, Studio Peacock"
+  ],
+  [
+   "158.41",
+   "160.05",
+   "[box]Game Development:\nVingt-et-un Systems Corporation"
+  ],
+  [
+   "160.15",
+   "167.33",
+   "[box]Development Assistance:\nNK System Co., Ltd."
+  ]
  ]
 }
