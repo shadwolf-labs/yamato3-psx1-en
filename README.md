@@ -46,7 +46,7 @@ Apply the patch to the Redump dump of the game:
 
 | Your copy (Redump) | Patch |
 |---|---|
-| `Uchuu Senkan Yamato - Eiyuu no Kiseki (Japan).bin` | `Uchuu Senkan Yamato - Eiyuu no Kiseki (Japan) [English 1.0].xdelta` |
+| `Uchuu Senkan Yamato - Eiyuu no Kiseki (Japan).bin` | `Uchuu.Senkan.Yamato.-.Eiyuu.no.Kiseki.Japan.English.1.0.xdelta` |
 
 Apply it to the `.bin` with [Delta Patcher](https://github.com/marco-calautti/DeltaPatcher) or another xdelta
 patcher, and keep your `.cue` next to the patched `.bin`. The patch refuses a file that is not the right dump.
