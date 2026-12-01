@@ -50,9 +50,12 @@ caused by the translation. RESULTS header: picture checked in the data only, nev
 | Gallery prologue + Mars captions | t27 | pending | |
 | Jura ending credits + advert | t24e | APPROVED | "All looked great"; asked whether the credits are really that short (yes: the original has only these three cards) |
 
-## Review 4 (pending): Jura story, scenes 2-3
-- test_r2/Yamato3_r2.cue (jump disc): Eternal Jura -> NEW GAME plays scene blocks 2 and 3 straight away.
+## Review 4: Jura story
+- Scenes 2-11 play before the first battle: the user has seen them repeatedly while playing from NEW GAME
+  ("I've already seen repeatedly"), no notes given -> treated as seen; review continues from scene 12.
+- test_r12/Yamato3_r12.cue (jump disc): Eternal Jura -> NEW GAME plays scene blocks 12 and 13.
 | Scene | Build | Status | Notes |
 |---|---|---|---|
-| Jura 2 | r2 | pending | |
-| Jura 3 | r2 | pending | |
+| Jura 2-11 | t13-t21 | SEEN | played through repeatedly, no notes |
+| Jura 12 | r12 | pending | |
+| Jura 13 | r12 | pending | |
