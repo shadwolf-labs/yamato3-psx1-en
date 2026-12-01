@@ -15,14 +15,23 @@ public class W {
 New-Item -ItemType Directory -Force $Work | Out-Null
 $copy = Join-Path $Work ([IO.Path]::GetFileName($Source))
 Copy-Item $Source $copy -Force
+(Get-Item $copy).IsReadOnly = $false   # a read-only copy makes Delta Patcher write "<name>PATCHED.bin" instead
 $p = Start-Process $Exe -PassThru
 Start-Sleep -Seconds 4
 $root = [System.Windows.Automation.AutomationElement]::RootElement
 $pc = New-Object System.Windows.Automation.PropertyCondition([System.Windows.Automation.AutomationElement]::ProcessIdProperty, $p.Id)
-$win = $root.FindFirst([System.Windows.Automation.TreeScope]::Children, $pc)
-$all = $win.FindAll([System.Windows.Automation.TreeScope]::Descendants, [System.Windows.Automation.Condition]::TrueCondition)
-$edits = @($all | Where-Object { $_.Current.ClassName -eq "Edit" })
-$apply = $all | Where-Object { $_.Current.Name -eq "Apply patch" } | Select-Object -First 1
+# wait until the window and its controls exist (slow to appear when the computer is busy)
+for ($i = 0; $i -lt 60; $i++) {
+  $win = $root.FindFirst([System.Windows.Automation.TreeScope]::Children, $pc)
+  if ($win) {
+    $all = $win.FindAll([System.Windows.Automation.TreeScope]::Descendants, [System.Windows.Automation.Condition]::TrueCondition)
+    $edits = @($all | Where-Object { $_.Current.ClassName -eq "Edit" })
+    $apply = $all | Where-Object { $_.Current.Name -eq "Apply patch" } | Select-Object -First 1
+    if ($edits.Count -ge 2 -and $apply) { break }
+  }
+  Start-Sleep -Seconds 1
+}
+if (-not $apply) { "Delta Patcher window not found"; Stop-Process -Id $p.Id -Force; exit 1 }
 [W]::SendMessage([IntPtr]$edits[0].Current.NativeWindowHandle, 0x000C, [IntPtr]::Zero, $copy) | Out-Null    # WM_SETTEXT
 [W]::SendMessage([IntPtr]$edits[1].Current.NativeWindowHandle, 0x000C, [IntPtr]::Zero, $Patch) | Out-Null
 Start-Sleep -Seconds 1
@@ -31,6 +40,7 @@ Start-Sleep -Seconds 1
 $msg = $null
 for ($i = 0; $i -lt 900 -and -not $msg; $i++) {
   Start-Sleep -Seconds 1
+  if ($p.HasExited) { $msg = "(Delta Patcher was closed before its result could be read)"; break }
   $wins = $root.FindAll([System.Windows.Automation.TreeScope]::Children, $pc)
   foreach ($w in $wins) {
     if ($w.Current.Name -ne "Delta Patcher" -or $wins.Count -gt 1) {
@@ -41,7 +51,7 @@ for ($i = 0; $i -lt 900 -and -not $msg; $i++) {
   }
 }
 "Delta Patcher says: $msg"
-Stop-Process -Id $p.Id -Force
+if (-not $p.HasExited) { Stop-Process -Id $p.Id -Force }
 $h1 = (Get-FileHash $copy -Algorithm MD5).Hash
 $h2 = (Get-FileHash $Expected -Algorithm MD5).Hash
 "patched md5  $h1"

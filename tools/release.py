@@ -14,7 +14,6 @@ import shutil
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import build
 import paths
 import vcdiff
 
@@ -67,31 +66,35 @@ def make(src, tgt, log=print):
     return bytes(out)
 
 
-# Redump source of each version (checked against Redump's PlayStation DAT, 2026-11-28). Each version is built
-# from its own disc: run once per version (YM_VER=rev0 / rev1).
-SOURCES = {
-    "rev0": ("Uchuu Senkan Yamato - Haruka naru Hoshi Iscandar (Japan)", "946e26166319fe14db27ac784ebba119"),
-    "rev1": ("Uchuu Senkan Yamato - Haruka naru Hoshi Iscandar (Japan) (Rev 1)", "6a90f1721c6176d42c6a3ac35f5d538d"),
-}
+# Redump dump of Eiyuu no Kiseki (one version). Its md5 is checked before patching.
+TITLE = "Uchuu Senkan Yamato - Eiyuu no Kiseki (Japan)"
+MD5 = "f716bef3c3ff2dbf722d9a62bf2930ba"
 
 
 def main():
+    import subprocess
     version = sys.argv[1] if len(sys.argv) > 1 else "test"
-    title, md5 = SOURCES[paths.VER]
-    src = open(paths.BIN, "rb").read()
-    assert hashlib.md5(src).hexdigest() == md5, "not the Redump dump: " + paths.BIN
-    cue = build.build("release_" + paths.VER, release=True)
+    src = open(paths.BIN, "rb").read() if hasattr(paths, "BIN") else open(paths.bin_path(), "rb").read()
+    assert hashlib.md5(src).hexdigest() == MD5, "not the Redump dump"
+    name = "release"
+    r = subprocess.run([sys.executable, "-X", "utf8", os.path.join(paths.ROOT, "tools", "insert.py"), name],
+                       capture_output=True, text=True, encoding="utf8")
+    assert r.returncode == 0 and "PROBLEM" not in r.stdout and "TEST DISC" not in r.stdout, r.stdout[-2000:] + r.stderr
+    cue = os.path.join(paths.ROOT, "test_" + name, "Yamato3_%s.cue" % name)
     tgt = open(cue[:-4] + ".bin", "rb").read()
     out = os.path.join(paths.ROOT, "work", "release")
     os.makedirs(out, exist_ok=True)
-    print("%s translated disc: %d bytes, crc32 %08X, md5 %s, sha1 %s" % (paths.VER, len(tgt), zlib.crc32(tgt),
+    print("translated disc: %d bytes, crc32 %08X, md5 %s, sha1 %s" % (len(tgt), zlib.crc32(tgt),
           hashlib.md5(tgt).hexdigest(), hashlib.sha1(tgt).hexdigest()))
+    print("original:        %d bytes, crc32 %08X, md5 %s, sha1 %s" % (len(src), zlib.crc32(src),
+          hashlib.md5(src).hexdigest(), hashlib.sha1(src).hexdigest()))
     patch = make(src, tgt)
     assert vcdiff.apply(src, patch) == tgt, "patch does not reproduce the disc"
-    name = "%s [English %s].xdelta" % (title, version)
-    open(os.path.join(out, name), "wb").write(patch)
-    print("patch %s: %.1f MB; applied to the Redump dump it gives the translated disc" % (name, len(patch) / 1e6))
-    shutil.copyfile(cue[:-4] + ".bin", os.path.join(out, "check_%s.bin" % paths.VER))   # for testing in patchers
+    pname = "%s [English %s].xdelta" % (TITLE, version)
+    open(os.path.join(out, pname), "wb").write(patch)
+    print("patch %s: %.1f MB; applied to the Redump dump it gives the translated disc" % (pname, len(patch) / 1e6))
+    shutil.copyfile(cue[:-4] + ".bin", os.path.join(out, "check.bin"))   # for testing in patchers / playing
+    open(os.path.join(out, "check.cue"), "w").write('FILE "check.bin" BINARY\n  TRACK 01 MODE2/2352\n    INDEX 01 00:00:00\n')
     shutil.rmtree(os.path.dirname(cue))
 
 

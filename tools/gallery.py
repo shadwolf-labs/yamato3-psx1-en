@@ -102,10 +102,11 @@ def encode(en, ja_recs):
 
 
 def load_en():
-    """{offset: English} for DATA05: Iscandar's English (work/isc_en.json) plus script/en/gallery.json for the
-    few lines that differ from Iscandar's Japanese."""
+    """{offset: English} for DATA05: Iscandar's English (script/en/gallery_isc.json = tools/iscmatch.py's
+    work/isc_en.json, English only, kept in the repo) plus script/en/gallery.json for the few lines that differ
+    from Iscandar's Japanese."""
     en = {int(k.split(":")[1], 16): v for k, v in
-          json.load(open(os.path.join(paths.ROOT, "work", "isc_en.json"), encoding="utf8")).items()}
+          json.load(open(os.path.join(paths.ROOT, "script", "en", "gallery_isc.json"), encoding="utf8")).items()}
     p = os.path.join(paths.ROOT, "script", "en", "gallery.json")
     if os.path.exists(p):
         en.update({int(k, 16): v for k, v in json.load(open(p, encoding="utf8")).items() if not k.startswith("_")})

@@ -39,7 +39,8 @@ import msgtables
 import paths
 import pairfont
 
-EN_SARABA = os.path.join(paths.ROOT, "..", "Game 2", "script", "data00_en.json")
+EN_SARABA = os.path.join(HERE, "..", "script", "en", "data00_saraba.json")   # Saraba's wording for the texts
+# both games share, frozen from ../Game 2/script/data00_en.json (2026-11-30, for the release: no outside files)
 EN_OWN = os.path.join(HERE, "..", "script", "en", "DATA00.txt")
 
 
