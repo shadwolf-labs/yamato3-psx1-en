@@ -280,3 +280,10 @@ MODE2/2352 data track, no CD audio, 739,878,048 bytes (314,574 sectors), md5 f71
   in all 100 memory dumps, the stack never seen below $801FFB50.
 - Checked from power-on on test_t28 (captures/endcred2): Movies -> 57 x Down -> Ending Credits; English boxes in
   step with the cards and the scroll. Runs from an older save state keep the old code (no subtitles): not a bug.
+
+## Kept checkpoints (captures/keep, 2026-11-30 clean-up)
+- title_t17.sstate (title screen, our build; menu presses need ~180 frames apart), prebattle_t17.sstate (just
+  before the first battle), teammenu_t22.sstate (battle team menu), title_original / prebattle_original /
+  teammenu_original (original disc), user_battle_stuck.sav (user's DuckStation save in the first battle).
+- States hold the code block of the disc they were made with: test new code from power-on, or load the new block
+  into memory (drive.lua `load`). Older capture folders were deleted (results are in these notes / progress).

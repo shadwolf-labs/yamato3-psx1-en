@@ -324,3 +324,4 @@ panels, save/load screens, later battles.
 - test_t27 = everything (review disc); test_t24e = ending jump disc; t24-t26 deleted.
 - User listened to the two unclear voice clips (V:11284, V:11062): a yell and a sneeze, no speech. All battle voice speech is now subtitled.
 - Gallery Ending Credits subtitled in English (from the Iscandar project), checked on screen (test_t28). test_t27 deleted; test_t28 = review disc.
+- Clean-up (user OK): captures 1.9 GB -> 254 MB (checkpoints kept in captures/keep); test_t6p deleted. Discs: test_t28 (review), test_r12 (scenes 12-13), test_t24e (ending).
